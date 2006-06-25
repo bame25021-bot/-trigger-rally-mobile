@@ -1,0 +1,29 @@
+This package was debianized by Stefan Potyra <sistpoty@ubuntu.com> on
+Fri, 17 Feb 2006 00:16:05 +0100.
+
+It was downloaded from http://www.positro.net/trigger/#downloads
+
+Copyright (C) 2004-2006 Jasmine Langridge and Richard Langridge.
+
+
+License:
+
+    Trigger is released under the GPL (see gpl.txt in
+    source package, or http://www.gnu.org/licenses/gpl.txt ).
+
+    NO WARRANTY WHATSOEVER.
+
+    --
+
+    This program is free software; you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, version 2 of the License.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+
+On Debian systems, the complete text of the GNU General Public License 
+(version 2) can be found in `/usr/share/common-licenses/GPL-2'.

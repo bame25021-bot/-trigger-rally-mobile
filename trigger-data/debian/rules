@@ -1,0 +1,79 @@
+#!/usr/bin/make -f
+# -*- makefile -*-
+
+# Uncomment this to turn on verbose mode.
+#export DH_VERBOSE=1
+
+# must match DATADIR of trigger package.
+DATADIR=usr/share/trigger-data
+# package name
+PACKAGE=trigger-data
+# top-level dirs that are installed
+INSTALLDIRS=events\
+	fonts\
+	maps\
+	materials\
+	plugins\
+	sounds\
+	textures\
+	vehicles
+
+# top-level files that are installed
+INSTALLFILES=crap.obj\
+	trigger.config.defs
+
+clean:
+	dh_testdir
+	dh_testroot
+	dh_clean --exclude=vehicles/seat/seat.vehicle.orig
+
+install: 
+	dh_testdir
+	dh_testroot
+	dh_clean --exclude=vehicles/seat/seat.vehicle.orig
+	dh_installdirs
+
+	# manually installing all files
+	for i in $(INSTALLFILES); do\
+		cp $$i debian/$(PACKAGE)/$(DATADIR); \
+	done
+	for i in $(INSTALLDIRS); do\
+		cp -r $$i debian/$(PACKAGE)/$(DATADIR); \
+	done
+
+binary-arch: build install
+
+binary-indep: build install
+	dh_testdir
+	dh_testroot
+	dh_installchangelogs 
+	dh_installdocs
+	dh_compress
+	dh_fixperms
+	dh_installdeb
+	dh_gencontrol
+	dh_md5sums
+	dh_builddeb
+
+# we don't build anything!
+build:
+
+# just for convenience...
+#
+# directory where the .orig.tar.gz should reside... either relative to
+# top-src-dir or an absolute path.
+ORIGTARLOCATION=../tarballs/
+get-orig-source:
+	UPSTREAMURL=$(shell uscan --dehs | grep upstream-url | cut -f 2 -d\> | cut -f 1 -d\<);\
+	UPSTREAMVERSION=$(shell uscan --dehs | grep debian-mangled-uversion | cut -f 2 -d\> | cut -f 1 -d\<);\
+	p=$$(pwd);\
+	cd $(ORIGTARLOCATION);\
+	wget $${UPSTREAMURL};\
+	bunzip2 trigger-$${UPSTREAMVERSION}-data.tar.bz2;\
+	gzip -9 trigger-$${UPSTREAMVERSION}-data.tar;\
+	ln -s trigger-$${UPSTREAMVERSION}-data.tar.gz $(PACKAGE)_$${UPSTREAMVERSION}.orig.tar.gz;\
+	cd $$p
+
+
+binary: binary-indep binary-arch
+.PHONY: binary-indep binary-arch binary install build get-orig-source

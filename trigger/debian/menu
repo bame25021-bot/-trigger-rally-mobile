@@ -1,0 +1,5 @@
+?package(trigger):needs="X11"\
+  section="Games/Arcade"\
+  title="Trigger"\
+  command="/usr/games/trigger"\
+  icon="/usr/share/icons/hicolor/32x32/apps/trigger.xpm"

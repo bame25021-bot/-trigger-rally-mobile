@@ -1,0 +1,13 @@
+[Desktop Entry]
+Encoding=UTF-8
+Name=Trigger
+GenericName=Trigger
+Icon=trigger.xpm
+Comment=3D rally racing car game
+Comment[de_DE]=3D Rally-Autorennen
+Exec=/usr/games/trigger
+Terminal=false
+StartupNotify=false
+Type=Application
+TryExec=/usr/games/trigger
+Categories=3DGraphics;Game;ActionGame;

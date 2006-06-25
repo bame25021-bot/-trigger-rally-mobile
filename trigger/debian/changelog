@@ -1,0 +1,11 @@
+trigger (0.5.2-1) unstable; urgency=low
+
+  * Initial release (closes: #270405).
+  * Patched src/glew/Jamfile to fix up include directory.
+  * Took Reinhard Tartler's patch to configure.ac which adds support
+    for libalut-dev. Reran autotools to make it work.
+  * Ported src/pengine/audio.{cpp|h} to new freealut semantics, as the
+    compatibility functions won't work any longer.
+
+ -- Stefan Potyra <sistpoty@ubuntu.com>  Sun, 14 May 2006 22:18:14 +0200
+

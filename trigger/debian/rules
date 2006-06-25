@@ -1,0 +1,112 @@
+#!/usr/bin/make -f
+# -*- makefile -*-
+
+# Uncomment this to turn on verbose mode.
+#export DH_VERBOSE=1
+
+# These are used for cross-compiling and for saving the configure script
+# from having to guess our platform (since we know it already)
+DEB_HOST_GNU_TYPE   ?= $(shell dpkg-architecture -qDEB_HOST_GNU_TYPE)
+DEB_BUILD_GNU_TYPE  ?= $(shell dpkg-architecture -qDEB_BUILD_GNU_TYPE)
+
+# location of datafiles
+DATADIR=/usr/share/trigger-data
+# name of package
+PACKAGE=trigger
+# what manpages to build?
+MANPAGES=debian/trigger.6
+
+CFLAGS = -Wall -g
+
+ifneq (,$(findstring noopt,$(DEB_BUILD_OPTIONS)))
+	CFLAGS += -O0
+else
+	CFLAGS += -O2
+endif
+
+# rule to build manpages
+$(MANPAGES): $(addsuffix .sgml,$(MANPAGES))
+	docbook-to-man $< > $@
+
+# need automake1.9 as b-d and this rule to build autotools-stuff during
+# package build.
+# config.status-rule must also depend on configure, and configure must
+# be older than configure.ac
+
+#configure: configure.ac
+#	./autogen.sh
+
+config.status: configure
+	dh_testdir
+	CFLAGS="$(CFLAGS) -Wl,-z,defs" ./configure --host=$(DEB_HOST_GNU_TYPE) --build=$(DEB_BUILD_GNU_TYPE) --prefix=/usr --mandir=\$${prefix}/share/man --infodir=\$${prefix}/share/info --datadir=$(DATADIR)
+
+
+build: build-stamp
+
+build-stamp: config.status
+	dh_testdir
+	jam
+	touch build-stamp
+
+clean:
+	dh_testdir
+	dh_testroot
+	rm -f build-stamp 
+
+	# Add here commands to clean up after the build process.
+	-jam distclean
+	$(RM) $(MANPAGES)
+	dh_clean 
+
+install: build $(MANPAGES)
+	dh_testdir
+	dh_testroot
+	dh_clean -k 
+	dh_installdirs
+	# yay, we do it by hand :)
+	cp trigger debian/$(PACKAGE)/usr/games
+	# icons
+	cp debian/trigger_32.xpm debian/$(PACKAGE)/usr/share/icons/hicolor/32x32/apps/trigger.xpm
+	cp debian/trigger_64.xpm debian/$(PACKAGE)/usr/share/icons/hicolor/64x64/apps/trigger.xpm
+
+
+binary-indep: build install
+
+binary-arch: build install
+	dh_testdir
+	dh_testroot
+	dh_installchangelogs 
+	dh_installdocs
+	# manually install desktop file
+	cp debian/trigger.desktop debian/$(PACKAGE)/usr/share/applications/
+	dh_desktop
+	dh_installmenu
+	dh_installman $(MANPAGES)
+	dh_link
+	dh_strip
+	dh_compress
+	dh_fixperms
+	dh_installdeb
+	dh_shlibdeps
+	dh_gencontrol
+	dh_md5sums
+	dh_builddeb
+
+# just for convenience...
+#
+# directory where the .orig.tar.gz should reside... either relative to
+# top-src-dir or an absolute path.
+ORIGTARLOCATION ?= ../tarballs/
+get-orig-source:
+	UPSTREAMURL=$(shell uscan --dehs | grep upstream-url | cut -f 2 -d\> | cut -f 1 -d\<);\
+	UPSTREAMVERSION=$(shell uscan --dehs | grep debian-mangled-uversion | cut -f 2 -d\> | cut -f 1 -d\<);\
+	p=$$(pwd);\
+	cd $(ORIGTARLOCATION);\
+	wget $${UPSTREAMURL};\
+	bunzip2 $(PACKAGE)-$${UPSTREAMVERSION}-src.tar.bz2;\
+	gzip -9 $(PACKAGE)-$${UPSTREAMVERSION}-src.tar;\
+	ln -s $(PACKAGE)-$${UPSTREAMVERSION}-src.tar.gz $(PACKAGE)_$${UPSTREAMVERSION}.orig.tar.gz;\
+	cd $$p
+
+binary: binary-indep binary-arch
+.PHONY: build clean binary-indep binary-arch binary install get-orig-source
