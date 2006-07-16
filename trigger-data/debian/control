@@ -3,8 +3,8 @@ Section: games
 Priority: optional
 Maintainer: Debian Games Team <pkg-games-devel@lists.alioth.debian.org>
 Build-Depends: debhelper (>= 5.0.0)
-Standards-Version: 3.6.2
-Uploaders: Stefan Potyra <sistpoty@ubuntu.com>
+Standards-Version: 3.7.2
+Uploaders: Stefan Potyra <sistpoty@ubuntu.com>, Gonéri Le Bouder <goneri@rulezlan.org>
 
 Package: trigger-data
 Architecture: all

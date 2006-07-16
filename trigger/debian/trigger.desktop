@@ -5,6 +5,7 @@ GenericName=Trigger
 Icon=trigger.xpm
 Comment=3D rally racing car game
 Comment[de_DE]=3D Rally-Autorennen
+Comment[fr_FR]=un jeu de rally en 3D
 Exec=/usr/games/trigger
 Terminal=false
 StartupNotify=false
