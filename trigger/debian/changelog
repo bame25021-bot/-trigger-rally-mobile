@@ -1,7 +1,7 @@
 trigger (0.5.2-1)  UNRELEASED; urgency=low
 
   [ Eddy Petrişor ]
-  * Added Roamnian translation to desktop file
+  * Added Romanian translation to desktop file
 
   [ Stefan Potyra ]
   * Initial release (closes: #270405).
