@@ -17,6 +17,6 @@ trigger (0.5.2-1)  UNRELEASED; urgency=low
   * Standards-Version: 3.7.2
   * add buiddepends on cdbs because of simple-patchsys
   * add 20_fix_build_with_gcc4.1.patch
+  * french translation in the desktop file
 
- -- Stefan Potyra <sistpoty@ubuntu.com>  Sun, 14 May 2006 22:18:14 +0200
-
+ -- Stefan Potyra <sistpoty@ubuntu.com>  Wed, 19 Jul 2006 00:31:13 +0200
