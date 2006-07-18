@@ -1,3 +1,9 @@
+trigger (0.5.2-2) UNRELEASED; urgency=low
+
+  * Added Roamnian translation to desktop file
+
+ -- Eddy Petrişor <eddy.petrisor@gmail.com>  Tue, 18 Jul 2006 10:19:06 +0300
+
 trigger (0.5.2-1) unstable; urgency=low
 
   * Initial release (closes: #270405).
