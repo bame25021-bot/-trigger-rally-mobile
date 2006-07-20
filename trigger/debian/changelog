@@ -1,10 +1,9 @@
 trigger (0.5.2-1) unstable; urgency=low
 
-
- [ Eddy Petrişor ]
+  [ Eddy Petrisor ]
   * Added Romanian translation to desktop file
 
- [ Stefan Potyra ]
+  [ Stefan Potyra ]
   * Initial release (closes: #270405).
   * Patched src/glew/Jamfile to fix up include directory.
   * Took Reinhard Tartler's patch to configure.ac which adds support
@@ -12,7 +11,7 @@ trigger (0.5.2-1) unstable; urgency=low
   * Ported src/pengine/audio.{cpp|h} to new freealut semantics, as the
     compatibility functions won't work any longer.
 
-[ Gonéri Le Bouder ]
+  [ Gonéri Le Bouder ]
   * create the patches directory
   * add myself in uploader
   * Standards-Version: 3.7.2
@@ -20,4 +19,7 @@ trigger (0.5.2-1) unstable; urgency=low
   * add 20_fix_build_with_gcc4.1.patch
   * french translation in the desktop file
 
- -- Stefan Potyra <sistpoty@ubuntu.com>  Wed, 19 Jul 2006 00:31:13 +0200
+  [ Alexander Schmehl ]
+  * fixing debian/changelog (dpkg-parsechangelog didn't liked it)
+
+ -- Alexander Schmehl <alex@schmehl.info>  Thu, 20 Jul 2006 11:10:26 +0200
