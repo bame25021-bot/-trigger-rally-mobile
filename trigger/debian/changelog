@@ -1,6 +1,6 @@
 trigger (0.5.2-1) unstable; urgency=low
 
-  [ Eddy Petrisor ]
+  [ Eddy Petrişor ]
   * Added Romanian translation to desktop file
 
   [ Stefan Potyra ]
@@ -14,7 +14,7 @@ trigger (0.5.2-1) unstable; urgency=low
     any longer, but rather only the filename from it, since it breaks
     when loading images otherwise.
 
-  [ Goneri Le Bouder ]
+  [ Gonéri Le Bouder ]
   * create the patches directory
   * add myself in uploader
   * Standards-Version: 3.7.2
