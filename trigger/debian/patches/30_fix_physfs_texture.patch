@@ -1,0 +1,33 @@
+--- trigger-0.5.2.orig/src/pengine/texture.cpp
++++ trigger-0.5.2/src/pengine/texture.cpp
+@@ -66,16 +66,21 @@
+ 	if (PUtil::isDebugLevel(DEBUGLEVEL_TEST))
+ 		PUtil::outLog() << "Loading image \"" << filename << "\"" << std::endl;
+ 
+-	// PhysFS / SDL integration with SDL_rwops
+ 	
+-	PHYSFS_file *pfile = PHYSFS_openRead(filename.c_str());
+-	
+-	if (pfile == null) {
+-		throw MakePException (filename + ", PhysFS: " + PHYSFS_getLastError ());
++	// find out the directory prefix of the file
++	const char *prefix = PHYSFS_getRealDir(filename.c_str());
++	if (! prefix) {
++		throw MakePException(filename + ", PhysFS: " + PHYSFS_getLastError ());
++	}
++
++	// append the filename to it
++	std::string realname = std::string(prefix) + "/" + filename;
++	
++	SDL_RWops *rwops = SDL_RWFromFile(realname.c_str(), "r");
++	if (! rwops) {
++		throw MakePException("Error with " + filename + ": "
++				     + SDL_GetError());
+ 	}
+-	
+-	SDL_RWops *rwops = PUtil::allocPhysFSops(pfile);
+-	
+ 	SDL_Surface *img = IMG_Load_RW(rwops, 1); // this closes file and frees rwops
+ 	
+ 	if (!img) {
+
