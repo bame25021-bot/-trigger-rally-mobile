@@ -3,6 +3,7 @@ trigger (0.5.2-1) unstable; urgency=low
   [ Eddy Petrisor ]
   * Added Romanian translation to desktop file
 
+  
   [ Stefan Potyra ]
   * Initial release (closes: #270405).
   * Patched src/glew/Jamfile to fix up include directory.
@@ -11,7 +12,7 @@ trigger (0.5.2-1) unstable; urgency=low
   * Ported src/pengine/audio.{cpp|h} to new freealut semantics, as the
     compatibility functions won't work any longer.
 
-  [ Gonéri Le Bouder ]
+  [ Goneri Le Bouder ]
   * create the patches directory
   * add myself in uploader
   * Standards-Version: 3.7.2
@@ -22,4 +23,4 @@ trigger (0.5.2-1) unstable; urgency=low
   [ Alexander Schmehl ]
   * fixing debian/changelog (dpkg-parsechangelog didn't liked it)
 
- -- Alexander Schmehl <alex@schmehl.info>  Thu, 20 Jul 2006 11:10:26 +0200
+ -- Alexander Schmehl <tolimar@debian.org>  Thu, 20 Jul 2006 11:10:26 +0200
