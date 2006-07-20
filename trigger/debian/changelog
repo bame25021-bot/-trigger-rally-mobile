@@ -1,9 +1,10 @@
-trigger (0.5.2-1)  UNRELEASED; urgency=low
+trigger (0.5.2-1) unstable; urgency=low
 
-  [ Eddy Petrişor ]
+
+ [ Eddy Petrişor ]
   * Added Romanian translation to desktop file
 
-  [ Stefan Potyra ]
+ [ Stefan Potyra ]
   * Initial release (closes: #270405).
   * Patched src/glew/Jamfile to fix up include directory.
   * Took Reinhard Tartler's patch to configure.ac which adds support
@@ -11,7 +12,7 @@ trigger (0.5.2-1)  UNRELEASED; urgency=low
   * Ported src/pengine/audio.{cpp|h} to new freealut semantics, as the
     compatibility functions won't work any longer.
 
-  [ Gonéri Le Bouder ]
+[ Gonéri Le Bouder ]
   * create the patches directory
   * add myself in uploader
   * Standards-Version: 3.7.2
