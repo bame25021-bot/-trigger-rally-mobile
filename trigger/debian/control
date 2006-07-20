@@ -4,7 +4,7 @@ Priority: optional
 Maintainer: Debian Games Team <pkg-games-devel@lists.alioth.debian.org>
 Build-Depends: debhelper (>= 5.0.0), jam, libopenal-dev, libalut-dev, libphysfs-dev, libsdl-image1.2-dev, docbook-to-man, cdbs
 Standards-Version: 3.7.2
-Uploaders: Stefan Potyra <sistpoty@ubuntu.com>, Gonéri Le Bouder <goneri@rulezlan.org> 
+Uploaders: Stefan Potyra <sistpoty@ubuntu.com>, Gonéri Le Bouder <goneri@rulezlan.org>, Alexander Schmehl <tolimar@debian.org>
 
 Package: trigger
 Architecture: any
