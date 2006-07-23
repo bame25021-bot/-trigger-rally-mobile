@@ -4,13 +4,14 @@ trigger (0.5.2-2) UNRELEASED; urgency=low
   * NOT RELEASED YET
 
   [ Stefan Potyra ]
-  * Removed the workaround patch for directly reading from files 
+  * Removed the workaround patch for directly reading from files
     instead of using the libphysfs-layer.
   * Add a patch to src/pengine/physfs_rw.cpp to fix seeking.
     Thus any data or plugin can be loaded from zip files again
     (closes: #379372).
+  * Add a note how to install plugins in README.Debian. 
 
- -- Stefan Potyra <sistpoty@ubuntu.com>  Sun, 23 Jul 2006 17:03:55 +0200
+ -- Stefan Potyra <sistpoty@ubuntu.com>  Sun, 23 Jul 2006 17:28:59 +0200
 
 trigger (0.5.2-1) unstable; urgency=low
 

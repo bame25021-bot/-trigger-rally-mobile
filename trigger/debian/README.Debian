@@ -1,0 +1,10 @@
+Note on installing plugins:
+
+If you want to install any plugins, like new levels on 
+<http://www.positro.net/trigger/>, it's sufficient to copy the zip
+files into your ~/.trigger directory.
+
+Alternately you can install them into /usr/share/trigger-data/, but 
+be warned that future versions might contain new levels as well.
+
+ -- Stefan Potyra <sistpoty@ubuntu.com>  Sun, 23 Jul 2006 17:03:55 +0200
