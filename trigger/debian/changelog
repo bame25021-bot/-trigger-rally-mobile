@@ -9,9 +9,13 @@ trigger (0.5.2-2) UNRELEASED; urgency=low
   * Add a patch to src/pengine/physfs_rw.cpp to fix seeking.
     Thus any data or plugin can be loaded from zip files again
     (closes: #379372).
-  * Add a note how to install plugins in README.Debian. 
+  * Add a note how to install plugins in README.Debian.
+  * Properly patch the interaction between freealut and physfs, thus
+    sound files can also be loaded from zip plugins again.
+  * debian/patches: split up patches against the build system from
+    patches against the sourcecode.
 
- -- Stefan Potyra <sistpoty@ubuntu.com>  Sun, 23 Jul 2006 17:28:59 +0200
+ -- Stefan Potyra <sistpoty@ubuntu.com>  Sun, 23 Jul 2006 18:17:18 +0200
 
 trigger (0.5.2-1) unstable; urgency=low
 
