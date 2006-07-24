@@ -1,7 +1,4 @@
-trigger (0.5.2-2) UNRELEASED; urgency=low
-
-  [ Alexander Schmehl ]
-  * NOT RELEASED YET
+trigger (0.5.2-2) unstable; urgency=low
 
   [ Stefan Potyra ]
   * Removed the workaround patch for directly reading from files
@@ -14,6 +11,7 @@ trigger (0.5.2-2) UNRELEASED; urgency=low
     sound files can also be loaded from zip plugins again.
   * debian/patches: split up patches against the build system from
     patches against the sourcecode.
+
 
  -- Stefan Potyra <sistpoty@ubuntu.com>  Sun, 23 Jul 2006 18:17:18 +0200
 
