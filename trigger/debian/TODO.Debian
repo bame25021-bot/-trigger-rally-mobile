@@ -1,0 +1,9 @@
+Non-urgent, maybe with the next upstream release:
+* debian/rules: set DATADIR to /usr/share/games/trigger-data 
+* update trigger-data
+* add conflicts against older trigger-data
+* update README.Debian
+
+Wishlist:
+* load plugins from /usr/local/games/trigger-plugins, not quite sure if that's
+actually an improvement over /usr/share/games/trigger-data/plugins
