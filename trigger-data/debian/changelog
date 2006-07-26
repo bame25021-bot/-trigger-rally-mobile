@@ -1,8 +1,12 @@
 trigger-data (0.5.2-2) UNRELEASED; urgency=low
 
+  [ Alexander Schmehl ]
   * NOT RELEASED YET
 
- -- Alexander Schmehl <alex@schmehl.info>  Thu, 20 Jul 2006 18:34:47 +0200
+  [ Stefan Potyra ]
+  * Move trigger.config.defs to /etc, since it's a config file.
+
+ -- Stefan Potyra <sistpoty@ubuntu.com>  Wed, 26 Jul 2006 17:10:14 +0200
 
 trigger-data (0.5.2-1) unstable; urgency=low
 

@@ -19,8 +19,11 @@ INSTALLDIRS=events\
 	vehicles
 
 # top-level files that are installed
-INSTALLFILES=crap.obj\
-	trigger.config.defs
+# FIXME is this needed?
+INSTALLFILES=crap.obj
+# top-level files that go to /etc and are linked to 
+# DATADIR
+LINKEDCONFFILES=trigger.config.defs
 
 clean:
 	dh_testdir
@@ -40,6 +43,11 @@ install:
 	for i in $(INSTALLDIRS); do\
 		cp -r $$i debian/$(PACKAGE)/$(DATADIR); \
 	done
+	for i in $(LINKEDCONFFILES); do\
+		cp -r $$i debian/$(PACKAGE)/etc; \
+		dh_link etc/$$i $(DATADIR)/$$i; \
+	done
+
 
 binary-arch: build install
 
@@ -62,7 +70,7 @@ build:
 #
 # directory where the .orig.tar.gz should reside... either relative to
 # top-src-dir or an absolute path.
-ORIGTARLOCATION=../tarballs/
+ORIGTARLOCATION ?= ../tarballs/
 get-orig-source:
 	UPSTREAMURL=$(shell uscan --dehs | grep upstream-url | cut -f 2 -d\> | cut -f 1 -d\<);\
 	UPSTREAMVERSION=$(shell uscan --dehs | grep debian-mangled-uversion | cut -f 2 -d\> | cut -f 1 -d\<);\
