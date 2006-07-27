@@ -1,7 +1,7 @@
 Non-urgent, maybe with the next upstream release:
 * debian/rules: set DATADIR to /usr/share/games/trigger-data 
 * update trigger-data
-* add conflicts against older trigger-data
+* need a strict dependency on newer trigger-data.
 * update README.Debian
 
 Wishlist:
