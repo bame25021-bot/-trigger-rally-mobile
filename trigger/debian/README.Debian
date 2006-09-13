@@ -5,6 +5,6 @@ If you want to install any plugins, like new levels on
 files into your ~/.trigger directory.
 
 For a system wide installation, please copy plugins to 
-/usr/share/trigger-data/plugins.
+/usr/share/games/trigger/plugins.
 
  -- Stefan Potyra <sistpoty@ubuntu.com>  Wed, 26 Jul 2006 17:04:18 +0200

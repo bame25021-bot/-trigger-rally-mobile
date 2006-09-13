@@ -8,7 +8,7 @@ Uploaders: Stefan Potyra <sistpoty@ubuntu.com>, Gonéri Le Bouder <goneri@rulezl
 
 Package: trigger
 Architecture: any
-Depends: ${shlibs:Depends}, trigger-data (>= 0.5.2)
+Depends: ${shlibs:Depends}, trigger-data (>= 0.5.2-2)
 Description: free 3D rally racing car game
  Trigger is a free 3D rally car racing game. Fun for all the family! 
  You race a sequence of 6 courses, with increasing levels of difficulty.

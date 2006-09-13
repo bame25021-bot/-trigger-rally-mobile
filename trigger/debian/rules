@@ -12,7 +12,7 @@ DEB_HOST_GNU_TYPE   ?= $(shell dpkg-architecture -qDEB_HOST_GNU_TYPE)
 DEB_BUILD_GNU_TYPE  ?= $(shell dpkg-architecture -qDEB_BUILD_GNU_TYPE)
 
 # location of datafiles
-DATADIR=/usr/share/trigger-data
+DATADIR=/usr/share/games/trigger
 # name of package
 PACKAGE=trigger
 # what manpages to build?

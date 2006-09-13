@@ -3,6 +3,9 @@ trigger (0.5.2-3) UNRELEASED; urgency=low
   * Update the hint where to install plugins for all users in 
     README.Debian to a saner location.
 
+  [ Gonéri Le Bouder ]
+  * data file are in /usr/share/games/trigger
+
  -- Stefan Potyra <sistpoty@ubuntu.com>  Wed, 26 Jul 2006 17:04:18 +0200
 
 trigger (0.5.2-2) unstable; urgency=low
