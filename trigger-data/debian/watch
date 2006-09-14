@@ -1,4 +1,0 @@
-version=3
-
-#http://www.positro.net/trigger/download.php trigger-0\.(.*)-data\.tar\.bz2
-http://files.scapecaster.com/posit/trigger-(.*)-data\.tar\.bz2

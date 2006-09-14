@@ -1,6 +1,0 @@
-Minor, maybe with next upstream release of trigger:
-* install data to /usr/share/games/trigger-data
-
-Eventually, see trigger's TODO.Debian as well:
-* have the snowlevel extracted during build (to not 
-  mess up with user installed plugins)
