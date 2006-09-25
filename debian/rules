@@ -30,12 +30,7 @@ endif
 $(MANPAGES): $(addsuffix .sgml,$(MANPAGES))
 	docbook-to-man $< > $@
 
-# need automake1.9 as b-d and this rule to build autotools-stuff during
-# package build.
-# config.status-rule must also depend on configure, and configure must
-# be older than configure.ac
-
-configure: configure.ac
+configure: configure.ac apply-patches
 	./autogen.sh
 
 config.status: configure
