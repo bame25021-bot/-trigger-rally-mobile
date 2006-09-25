@@ -58,7 +58,7 @@ clean::
 	# Add here commands to clean up after the build process.
 	-jam distclean
 	$(RM) $(MANPAGES)
-	$(RM) configure
+	$(RM) configure mk/autoconf/sdl.m4 aclocal.m4 Jamconfig.in
 	dh_clean 
 
 install: build $(MANPAGES)

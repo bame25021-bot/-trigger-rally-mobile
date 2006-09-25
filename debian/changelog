@@ -19,11 +19,14 @@ trigger (0.5.2-3) UNRELEASED; urgency=low
     + Split 10_fix_build_with_openal.patch, to 05_Makefile.am.patch and
       10_src_glew_jamfile.patch, dropping generated configure from it.
       Finally the patches are more clean.
-    + Also delete configure during clean.
+    + Also delete configure, Jamconfig.in during clean (which are not
+      deleted by jam distclean).
+    + Delete mk/autoconf/sdl.m4, since we use the newer macro supplied 
+      by the debian sdl package instead.
   * Update 05_Makefile.am.patch to not link against zlib1g any longer,
     as trigger doesn't directly need any symbols from it.
 
- -- Stefan Potyra <sistpoty@ubuntu.com>  Mon, 25 Sep 2006 23:07:17 +0200
+ -- Stefan Potyra <sistpoty@ubuntu.com>  Tue, 26 Sep 2006 01:05:30 +0200
 
 trigger (0.5.2-2) unstable; urgency=low
 
