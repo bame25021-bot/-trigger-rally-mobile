@@ -1,0 +1,27 @@
+diff -Nur trigger-0.5.2/configure.ac trigger-0.5.2.new/configure.ac
+--- trigger-0.5.2/configure.ac	2006-01-14 11:09:19.000000000 +0100
++++ trigger-0.5.2.new/configure.ac	2006-09-25 23:06:12.000000000 +0200
+@@ -97,11 +97,11 @@
+ 	# assume UNIX system
+ 	*)
+ 	
+-	AX_FINDLIB([AUDIOLIB], [OpenAL], [OpenAL],
++	AX_FINDLIB([AUDIOLIB], [Alut], [Alut],
+ 		AX_LANG_PROGRAM([#include <AL/alut.h>], [alutInit(0,0);]),
+-		[], [-lopenal],
++		[], [-lopenal -lalut],
+ 		[],
+-		[AC_MSG_ERROR([Please install OpenAL])])
++		[AC_MSG_ERROR([Please install FreeALUT/OpenAL])])
+ 	
+ 	;;
+ 	
+@@ -109,7 +109,7 @@
+ 
+ AX_FINDLIB([PHYSFS], [PhysFS], [PhysFS],
+ 	AX_LANG_PROGRAM([#include <physfs.h>], [PHYSFS_init(0);]),
+-	[], [-lphysfs -lz],
++	[], [-lphysfs],
+ 	[],
+ 	[AC_MSG_ERROR([Please install PhysFS])])
+ 

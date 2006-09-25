@@ -35,8 +35,8 @@ $(MANPAGES): $(addsuffix .sgml,$(MANPAGES))
 # config.status-rule must also depend on configure, and configure must
 # be older than configure.ac
 
-#configure: configure.ac
-#	./autogen.sh
+configure: configure.ac
+	./autogen.sh
 
 config.status: configure
 	dh_testdir
@@ -58,6 +58,7 @@ clean::
 	# Add here commands to clean up after the build process.
 	-jam distclean
 	$(RM) $(MANPAGES)
+	$(RM) configure
 	dh_clean 
 
 install: build $(MANPAGES)

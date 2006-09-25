@@ -1,0 +1,12 @@
+--- trigger-0.5.2.orig/src/glew/Jamfile	2006-07-18 23:57:35.000000000 +0200
++++ trigger-0.5.2/src/glew/Jamfile	2006-07-18 23:58:53.000000000 +0200
+@@ -4,7 +4,7 @@
+ Library glew : [ Wildcard *.c *.cpp *.h ]
+                [ Wildcard GL : *.h ] ;
+ 
+-IncludeDir glew : GL ;
++IncludeDir glew : . ;
+ 
+ ExternalLibs glew : SDL SDLIMAGE SDLTTF AUDIOLIB GL PHYSFS ;
+ 
+
