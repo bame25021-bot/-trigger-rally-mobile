@@ -1,8 +1,7 @@
 Note on installing plugins:
 
-If you want to install any plugins, like new levels on 
-<http://www.positro.net/trigger/>, it's sufficient to copy the zip
-files into your ~/.trigger directory.
+If you want to install any plugins, like new levels, it's sufficient 
+to copy the zip files into your ~/.trigger directory.
 
 For a system wide installation, please copy plugins to 
 /usr/share/games/trigger/plugins.

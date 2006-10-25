@@ -1,33 +1,36 @@
-trigger (0.5.2-3) UNRELEASED; urgency=low
+trigger (0.5.2.1-1) UNRELEASED; urgency=low
 
   ATTENTION: needs updated trigger-data (0.5.2-2) with new
              datadirs uploaded together!
   (^ delete this before uploading ^)
 
-  * Update the hint where to install plugins for all users in
-    README.Debian to a saner location.
 
   [ Gonéri Le Bouder ]
   * data file are in /usr/share/games/trigger
 
   [ Stefan Potyra ]
+  * New upstream version.
+  * Dropped patches (since integrated upstream):
+    + 10_src_glew_jamfile.patch
+    + 15_fixup_physfs_alut_interaction.patch 
+    + 20_fix_build_with_gcc4.1.patch
+    + 30_physfs_sdl_interaction.patch
   * Update homepage in control-file to new sourceforge homepage.
   * Update watch file accordingly.
   * Run automake during building:
     + Add build-depends on automake1.9 | automaken.
     + Add rule to build configure script.
-    + Split 10_fix_build_with_openal.patch, to 05_Makefile.am.patch and
-      10_src_glew_jamfile.patch, dropping generated configure from it.
-      Finally the patches are more clean.
     + Also delete configure, Jamconfig.in during clean (which are not
       deleted by jam distclean).
     + Delete mk/autoconf/sdl.m4, since we use the newer macro supplied
       by the debian sdl package instead.
-  * Update 05_Makefile.am.patch to not link against zlib1g any longer,
+  * Add 05_Makefile.am.patch to not link against zlib1g any longer,
     as trigger doesn't directly need any symbols from it.
   * Make configure rule in debian/rules depend on apply-patches.
+  * Update the hint where to install plugins for all users in
+    README.Debian to a saner location.
 
- -- Stefan Potyra <sistpoty@ubuntu.com>  Tue, 26 Sep 2006 01:33:09 +0200
+ -- Stefan Potyra <sistpoty@ubuntu.com>  Wed, 25 Oct 2006 23:21:05 +0200
 
 trigger (0.5.2-2) unstable; urgency=low
 
