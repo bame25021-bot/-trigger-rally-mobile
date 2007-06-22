@@ -1,5 +1,5 @@
 ?package(trigger):needs="X11"\
   section="Games/Arcade"\
-  title="Trigger"\
-  command="/usr/games/trigger"\
-  icon="/usr/share/icons/hicolor/32x32/apps/trigger.xpm"
+  title="Trigger Rally"\
+  command="/usr/games/trigger-rally"\
+  icon="/usr/share/icons/hicolor/32x32/apps/trigger-rally.xpm"

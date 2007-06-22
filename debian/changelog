@@ -1,12 +1,8 @@
-trigger (0.5.2.1-1) UNRELEASED; urgency=low
-
-  ATTENTION: needs updated trigger-data (0.5.2-2) with new
-             datadirs uploaded together!
-  (^ delete this before uploading ^)
-
+trigger-rally (0.5.2.1-1) unstable; urgency=low
 
   [ Gonéri Le Bouder ]
   * data file are in /usr/share/games/trigger
+  * rename the package to trigger-data
 
   [ Stefan Potyra ]
   * New upstream version.
@@ -18,7 +14,7 @@ trigger (0.5.2.1-1) UNRELEASED; urgency=low
   * Update homepage in control-file to new sourceforge homepage.
   * Update watch file accordingly.
   * Run automake during building:
-    + Add build-depends on automake1.9 | automaken.
+    + Add build-depends on automake1.9.
     + Add rule to build configure script.
     + Also delete configure, Jamconfig.in during clean (which are not
       deleted by jam distclean).
