@@ -8,7 +8,7 @@ trigger-rally (0.5.2.1-1) unstable; urgency=low
   * New upstream version.
   * Dropped patches (since integrated upstream):
     + 10_src_glew_jamfile.patch
-    + 15_fixup_physfs_alut_interaction.patch 
+    + 15_fixup_physfs_alut_interaction.patch
     + 20_fix_build_with_gcc4.1.patch
     + 30_physfs_sdl_interaction.patch
   * Update homepage in control-file to new sourceforge homepage.
@@ -26,7 +26,11 @@ trigger-rally (0.5.2.1-1) unstable; urgency=low
   * Update the hint where to install plugins for all users in
     README.Debian to a saner location.
 
- -- Stefan Potyra <sistpoty@ubuntu.com>  Wed, 25 Oct 2006 23:21:05 +0200
+  [ Jon Dowland ]
+  * update menu section to "Games/Action" for menu policy transition.
+    Thanks Linas Žvirblis.
+
+ -- Jon Dowland <jon@alcopop.org>  Thu, 12 Jul 2007 12:07:37 +0100
 
 trigger (0.5.2-2) unstable; urgency=low
 
