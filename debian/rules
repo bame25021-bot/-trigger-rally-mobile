@@ -16,7 +16,7 @@ DATADIR=/usr/share/games/trigger-rally
 # name of package
 PACKAGE=trigger-rally
 # what manpages to build?
-MANPAGES=debian/trigger.6
+MANPAGES=debian/trigger-rally.6
 
 CFLAGS = -Wall -g
 
@@ -64,8 +64,8 @@ install: build $(MANPAGES)
 	# yay, we do it by hand :)
 	cp trigger debian/$(PACKAGE)/usr/games/trigger-rally
 	# icons
-	cp debian/trigger_32.xpm debian/$(PACKAGE)/usr/share/icons/hicolor/32x32/apps/trigger.xpm
-	cp debian/trigger_64.xpm debian/$(PACKAGE)/usr/share/icons/hicolor/64x64/apps/trigger.xpm
+	cp debian/trigger-rally_32.xpm debian/$(PACKAGE)/usr/share/icons/hicolor/32x32/apps/trigger-rally.xpm
+	cp debian/trigger-rally_64.xpm debian/$(PACKAGE)/usr/share/icons/hicolor/64x64/apps/trigger-rally.xpm
 
 
 binary-indep: build install
@@ -76,7 +76,7 @@ binary-arch: build install
 	dh_installchangelogs 
 	dh_installdocs
 	# manually install desktop file
-	cp debian/trigger.desktop debian/$(PACKAGE)/usr/share/applications/trigger-rally.desktop
+	cp debian/trigger-rally.desktop debian/$(PACKAGE)/usr/share/applications/trigger-rally.desktop
 	dh_desktop
 	dh_installmenu
 	dh_installman $(MANPAGES)
@@ -90,21 +90,5 @@ binary-arch: build install
 	dh_md5sums
 	dh_builddeb
 
-# just for convenience...
-#
-# directory where the .orig.tar.gz should reside... either relative to
-# top-src-dir or an absolute path.
-ORIGTARLOCATION ?= ../tarballs/
-get-orig-source:
-	UPSTREAMURL=$(shell uscan --dehs | grep upstream-url | cut -f 2 -d\> | cut -f 1 -d\<);\
-	UPSTREAMVERSION=$(shell uscan --dehs | grep debian-mangled-uversion | cut -f 2 -d\> | cut -f 1 -d\<);\
-	p=$$(pwd);\
-	cd $(ORIGTARLOCATION);\
-	wget $${UPSTREAMURL};\
-	bunzip2 $(PACKAGE)-$${UPSTREAMVERSION}-src.tar.bz2;\
-	gzip -9 $(PACKAGE)-$${UPSTREAMVERSION}-src.tar;\
-	ln -s $(PACKAGE)-$${UPSTREAMVERSION}-src.tar.gz $(PACKAGE)_$${UPSTREAMVERSION}.orig.tar.gz;\
-	cd $$p
-
 binary: binary-indep binary-arch
-.PHONY: build clean binary-indep binary-arch binary install get-orig-source
+.PHONY: build clean binary-indep binary-arch binary install

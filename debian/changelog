@@ -2,7 +2,7 @@ trigger-rally (0.5.2.1-1) unstable; urgency=low
 
   [ Gonéri Le Bouder ]
   * data file are in /usr/share/games/trigger
-  * rename the package to trigger-data
+  * rename the package to trigger-rally
 
   [ Stefan Potyra ]
   * New upstream version.
@@ -29,6 +29,12 @@ trigger-rally (0.5.2.1-1) unstable; urgency=low
   [ Jon Dowland ]
   * update menu section to "Games/Action" for menu policy transition.
     Thanks Linas Žvirblis.
+
+  [ Barry deFreese ]
+  * Add VCS and Homepage fields in control
+  * Fix up files for package rename
+  * Remove get-orig-source target from rules
+  * Add myself to uploaders
 
  -- Jon Dowland <jon@alcopop.org>  Thu, 12 Jul 2007 12:07:37 +0100
 
