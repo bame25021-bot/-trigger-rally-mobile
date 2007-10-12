@@ -1,4 +1,4 @@
-?package(trigger):needs="X11"\
+?package(trigger-rally):needs="X11"\
   section="Games/Action"\
   title="Trigger Rally"\
   command="/usr/games/trigger-rally"\
