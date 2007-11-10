@@ -12,7 +12,7 @@ trigger-rally (0.5.2.1-1) unstable; urgency=low
     + 20_fix_build_with_gcc4.1.patch
     + 30_physfs_sdl_interaction.patch
   * Update homepage in control-file to new sourceforge homepage.
-  * Update watch file accordingly.
+  * Update watch file accordingly (Closes: #449900).
   * Run automake during building:
     + Add build-depends on automake1.9.
     + Add rule to build configure script.
