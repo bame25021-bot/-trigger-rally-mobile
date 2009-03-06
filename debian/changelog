@@ -38,6 +38,7 @@ trigger-rally (0.5.2.1-1) UNRELEASED; urgency=low
     README.Debian to a saner location.
   * debian/control: With the other changes, this packages satisfies 
     policy 3.8.0.
+  * Remove extension for icon in desktop file.
 
   [ Jon Dowland ]
   * update menu section to "Games/Action" for menu policy transition.
@@ -49,7 +50,7 @@ trigger-rally (0.5.2.1-1) UNRELEASED; urgency=low
   * Remove get-orig-source target from rules
   * Add myself to uploaders
 
- -- Stefan Potyra <sistpoty@ubuntu.com>  Fri, 06 Mar 2009 21:29:46 +0100
+ -- Stefan Potyra <sistpoty@ubuntu.com>  Fri, 06 Mar 2009 21:52:39 +0100
 
 trigger (0.5.2-2) unstable; urgency=low
 
