@@ -27,6 +27,6 @@ Description: free 3D rally racing car game
 Package: trigger
 Architecture: any
 Depends: trigger-rally
-Description: transitional dummy package for trigger-data
+Description: transitional dummy package for trigger
  This is a transitional dummy package for trigger-rally, it can be safely
  removed.
