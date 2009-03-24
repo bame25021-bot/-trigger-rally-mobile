@@ -1,3 +1,10 @@
+trigger-rally (0.5.2.1-2) UNRELEASED; urgency=low
+
+  * Drop the comment about the CPU and the memory in the long
+    description
+
+ -- Gonéri Le Bouder <goneri@rulezlan.org>  Tue, 24 Mar 2009 20:56:02 +0100
+
 trigger-rally (0.5.2.1-1) unstable; urgency=low
 
   [ Ansgar Burchardt ]

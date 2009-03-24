@@ -19,10 +19,7 @@ Description: free 3D rally racing car game
  .
  Trigger is highly customisable, and it's easy to add new levels and vehicles.
  . 
- System Requirements: 
-   * 400 MHz CPU
-   * 64 MB Ram
-   * good OpenGL hardware accellerated video card (NVidia Geforce or better)
+ System Requirements a OpenGL accellerated video card.
 
 Package: trigger
 Architecture: any
