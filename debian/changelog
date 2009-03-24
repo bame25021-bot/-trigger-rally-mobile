@@ -1,4 +1,4 @@
-trigger-rally (0.5.2.1-1) UNRELEASED; urgency=low
+trigger-rally (0.5.2.1-1) unstable; urgency=low
 
   [ Ansgar Burchardt ]
   * Remove deprecated Encoding key from .desktop file
@@ -51,7 +51,7 @@ trigger-rally (0.5.2.1-1) UNRELEASED; urgency=low
   * Remove get-orig-source target from rules
   * Add myself to uploaders
 
- -- Stefan Potyra <sistpoty@ubuntu.com>  Fri, 06 Mar 2009 21:55:57 +0100
+ -- Barry deFreese <bdefreese@debian.org>  Tue, 24 Mar 2009 12:00:32 -0400
 
 trigger (0.5.2-2) unstable; urgency=low
 
