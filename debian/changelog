@@ -1,0 +1,33 @@
+trigger-rally-data (0.5.2-2) unstable; urgency=low
+
+  [ Stefan Potyra ]
+  * Move trigger.config.defs to /etc, since it's a config file.
+  * debian/rules: don't install crap.obj, not needed.
+  * debian/rules: cleanup
+  * debian/control: bump standards-version.
+
+  [ Gonéri Le Bouder ]
+  * data file are in /usr/share/games/trigger-rally
+  * watch file fixed since upstream files had been moved (Closes: #450395).
+
+  [ Cyril Brulebois ]
+  * Added XS-Vcs-Svn and XS-Vcs-Browser fields in the control file.
+
+  [ Barry deFreese ]
+  * Rename to trigger-rally-data since that is what trigger-rally deps on
+  * Add myself to uploaders.
+
+  [ Jon Dowland ]
+  * add Homepage: to source stanza
+
+  [ Ansgar Burchardt ]
+  * debian/control: Change XS-Vcs-* to Vcs-*
+  * Remove Homepage semi-field from description
+
+ -- Barry deFreese <bdefreese@debian.org>  Tue, 24 Mar 2009 12:13:11 -0400
+
+trigger-data (0.5.2-1) unstable; urgency=low
+
+  * Initial release.
+
+ -- Stefan Potyra <sistpoty@ubuntu.com>  Fri, 17 Feb 2006 01:30:11 +0100

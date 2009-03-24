@@ -1,0 +1,3 @@
+Eventually, see trigger's TODO.Debian as well:
+* have the snowlevel extracted during build (to not 
+  mess up with user installed plugins)
