@@ -77,7 +77,6 @@ binary-arch: build install
 	dh_installdocs
 	# manually install desktop file
 	cp debian/trigger-rally.desktop debian/$(PACKAGE)/usr/share/applications/trigger-rally.desktop
-	dh_desktop
 	dh_installmenu
 	dh_installman $(MANPAGES)
 	dh_link
