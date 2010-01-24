@@ -3,7 +3,7 @@ Section: games
 Priority: optional
 Maintainer: Debian Games Team <pkg-games-devel@lists.alioth.debian.org>
 Build-Depends: debhelper (>= 5.0.0), jam, libopenal-dev, libalut-dev, libphysfs-dev, libsdl-image1.2-dev, docbook-to-man, cdbs, automake (>= 1.9)
-Standards-Version: 3.8.0
+Standards-Version: 3.8.3
 Uploaders: Stefan Potyra <sistpoty@ubuntu.com>, Gonéri Le Bouder <goneri@rulezlan.org>, Alexander Reichle-Schmehl <tolimar@debian.org>, Barry deFreese <bdefreese@debian.org>
 Homepage: http://sourceforge.net/projects/trigger-rally
 Vcs-Svn: svn://svn.debian.org/svn/pkg-games/packages/trunk/trigger/
@@ -11,7 +11,7 @@ Vcs-Browser: http://svn.debian.org/wsvn/pkg-games/packages/trunk/trigger/?op=log
 
 Package: trigger-rally
 Architecture: any
-Depends: ${shlibs:Depends}, trigger-rally-data (>= 0.5.2-2)
+Depends: ${shlibs:Depends}, trigger-rally-data (>= 0.5.2-2), ${misc:Depends}
 Conflicts: trigger (<< 0.5.2.1)
 Description: free 3D rally racing car game
  Trigger is a free 3D rally car racing game. Fun for all the family! 
@@ -23,7 +23,7 @@ Description: free 3D rally racing car game
 
 Package: trigger
 Architecture: any
-Depends: trigger-rally
+Depends: trigger-rally, ${misc:Depends}
 Description: transitional dummy package for trigger
  This is a transitional dummy package for trigger-rally, it can be safely
  removed.
