@@ -4,7 +4,7 @@ Priority: optional
 Maintainer: Debian Games Team <pkg-games-devel@lists.alioth.debian.org>
 Build-Depends: debhelper (>= 5.0.0), jam, libopenal-dev, libalut-dev, libphysfs-dev, libsdl-image1.2-dev, docbook-to-man, cdbs, automake (>= 1.9)
 Standards-Version: 3.8.3
-Uploaders: Stefan Potyra <sistpoty@ubuntu.com>, Gonéri Le Bouder <goneri@rulezlan.org>, Alexander Reichle-Schmehl <tolimar@debian.org>, Barry deFreese <bdefreese@debian.org>
+Uploaders: Stefan Potyra <sistpoty@ubuntu.com>, Alexander Reichle-Schmehl <tolimar@debian.org>, Barry deFreese <bdefreese@debian.org>
 Homepage: http://sourceforge.net/projects/trigger-rally
 Vcs-Svn: svn://svn.debian.org/svn/pkg-games/packages/trunk/trigger/
 Vcs-Browser: http://svn.debian.org/wsvn/pkg-games/packages/trunk/trigger/?op=log
