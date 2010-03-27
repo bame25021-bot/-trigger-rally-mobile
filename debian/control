@@ -2,7 +2,7 @@ Source: trigger-rally
 Section: games
 Priority: optional
 Maintainer: Debian Games Team <pkg-games-devel@lists.alioth.debian.org>
-Build-Depends: debhelper (>= 5.0.0), jam, libopenal-dev, libalut-dev, libphysfs-dev, libsdl-image1.2-dev, docbook-to-man, cdbs, automake (>= 1.9)
+Build-Depends: debhelper (>= 5.0.0), jam, libopenal-dev, libalut-dev, libphysfs-dev, libsdl-image1.2-dev, docbook-to-man, automake (>= 1.9)
 Standards-Version: 3.8.3
 Uploaders: Stefan Potyra <sistpoty@ubuntu.com>, Alexander Reichle-Schmehl <tolimar@debian.org>, Barry deFreese <bdefreese@debian.org>
 Homepage: http://sourceforge.net/projects/trigger-rally
