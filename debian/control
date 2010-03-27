@@ -19,7 +19,7 @@ Description: free 3D rally racing car game
  .
  Trigger is highly customisable, and it's easy to add new levels and vehicles.
  . 
- System Requirements a OpenGL accellerated video card.
+ System Requirements an OpenGL accelerated video card.
 
 Package: trigger
 Architecture: any
