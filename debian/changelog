@@ -12,8 +12,9 @@ trigger-rally (0.5.2.1-2) UNRELEASED; urgency=low
   * debian/source/format, debian/patches, debian/rules: 
     convert to 3.0 (quilt).
   * debian/control: Drop b-d on cdbs.
+  * debian/control: wrap build-dependencies and Uploaders.
 
- -- Stefan Potyra <sistpoty@ubuntu.com>  Sat, 27 Mar 2010 19:43:37 +0100
+ -- Stefan Potyra <sistpoty@ubuntu.com>  Sat, 27 Mar 2010 20:09:27 +0100
 
 trigger-rally (0.5.2.1-1) unstable; urgency=low
 
