@@ -14,6 +14,7 @@ Standards-Version: 3.8.3
 Uploaders: Stefan Potyra <sistpoty@ubuntu.com>, 
  Alexander Reichle-Schmehl <tolimar@debian.org>, 
  Barry deFreese <bdefreese@debian.org>
+DM-Upload-Allowed: yes
 Homepage: http://sourceforge.net/projects/trigger-rally
 Vcs-Svn: svn://svn.debian.org/svn/pkg-games/packages/trunk/trigger/
 Vcs-Browser: http://svn.debian.org/wsvn/pkg-games/packages/trunk/trigger/?op=log
