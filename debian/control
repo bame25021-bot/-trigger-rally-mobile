@@ -9,7 +9,8 @@ Build-Depends: debhelper (>= 5.0.0),
  libphysfs-dev, 
  libsdl-image1.2-dev, 
  docbook-to-man, 
- automake (>= 1.9)
+ automake (>= 1.9),
+ libglew1.5-dev
 Standards-Version: 3.8.3
 Uploaders: Stefan Potyra <sistpoty@ubuntu.com>, 
  Alexander Reichle-Schmehl <tolimar@debian.org>, 
