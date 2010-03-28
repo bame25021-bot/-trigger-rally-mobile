@@ -1,7 +1,0 @@
-This package uses simple patchsys from cdbs.
-To get a fully patched source, please run:
-  make -f debian/rules apply-patches
-
-To edit a patch, you can use
-  cdbs-edit-patch <patch>
-where <patch> is a patch found in debian/patches.
