@@ -1,8 +1,8 @@
-# Description: trigger-rally ships an internal copy of glew. This patch forces
-#  trigger to use the system glew library.
-#  .
-#  It's not clean enough yet to be committed upstream, I'll work on this.
-# Author: Stefan Potyra <sistpoty@ubuntu.com>
+Description: trigger-rally ships an internal copy of glew. This patch forces
+ trigger to use the system glew library.
+ .
+ It's not clean enough yet to be committed upstream, I'll work on this.
+ Author: Stefan Potyra <sistpoty@ubuntu.com>
 Index: trigger-rally-0.5.2.1/autogen.sh
 ===================================================================
 --- trigger-rally-0.5.2.1.orig/autogen.sh	2010-03-28 15:52:27.155526849 +0200

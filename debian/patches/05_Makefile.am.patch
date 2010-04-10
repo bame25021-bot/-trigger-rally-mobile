@@ -1,6 +1,6 @@
-# Description: trigger-rally doesn't directly use any of the zlib symbols, 
-#  don't link against libz hence.
-# Origin: http://trigger-rally.svn.sourceforge.net/viewvc/trigger-rally/configure.ac?r1=1&r2=3
+Description: trigger-rally doesn't directly use any of the zlib symbols, 
+ don't link against libz hence.
+Origin: http://trigger-rally.svn.sourceforge.net/viewvc/trigger-rally/configure.ac?r1=1&r2=3
 diff -Nur trigger-0.5.2/configure.ac trigger-0.5.2.new/configure.ac
 --- trigger-0.5.2/configure.ac	2006-01-14 11:09:19.000000000 +0100
 +++ trigger-0.5.2.new/configure.ac	2006-09-25 23:06:12.000000000 +0200
