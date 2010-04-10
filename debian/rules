@@ -56,8 +56,7 @@ clean::
 	dh_testroot
 	rm -f build-stamp 
 
-	# Add here commands to clean up after the build process.
-	-jam distclean
+	if [ -f Jamconfig ]; then jam distclean; fi
 	$(RM) $(MANPAGES)
 	$(RM) configure mk/autoconf/sdl.m4 aclocal.m4 Jamconfig.in
 	dh_clean 
@@ -72,7 +71,6 @@ install: build $(MANPAGES)
 	# icons
 	cp debian/trigger-rally_32.xpm debian/$(PACKAGE)/usr/share/icons/hicolor/32x32/apps/trigger-rally.xpm
 	cp debian/trigger-rally_64.xpm debian/$(PACKAGE)/usr/share/icons/hicolor/64x64/apps/trigger-rally.xpm
-
 
 binary-indep: build install
 
