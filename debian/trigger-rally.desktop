@@ -11,4 +11,4 @@ Terminal=false
 StartupNotify=false
 Type=Application
 TryExec=/usr/games/trigger-rally
-Categories=3DGraphics;Game;ActionGame;
+Categories=Game;ActionGame;
