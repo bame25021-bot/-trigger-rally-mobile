@@ -18,11 +18,13 @@ trigger-rally (0.5.2.1-2) UNRELEASED; urgency=low
   * debian/control: Add libglew1.5-dev to build-depends.
   * debian/patches/10_system_glew.patch: Don't link against the internal
     copy of libglew, but rather use the system libglew.
+  * debian/rules: Remove shipped copy of glew to make sure it won't get
+    used during build.
   * debian/control: Improve wording in description.
   * debian/control: Make the transitional package arch:all.
   * debian/trigger-rally.desktop: Drop catagory 3DGraphics, LP: #532067.
 
- -- Stefan Potyra <sistpoty@ubuntu.com>  Sat, 10 Apr 2010 11:27:12 +0200
+ -- Stefan Potyra <sistpoty@ubuntu.com>  Sat, 10 Apr 2010 11:41:15 +0200
 
 trigger-rally (0.5.2.1-1) unstable; urgency=low
 
