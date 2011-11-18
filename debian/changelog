@@ -11,10 +11,7 @@ trigger-rally (0.6.0-1) UNRELEASED; urgency=low
   * shipped tinyxml should go
   * debian/control: fix description (it's not 6 courses any longer!)
   * Check if changes are needed for new standars-version (don't think so).
-  * Find out if /usr/bin is the new /usr/games (I recall there was some
-    discussion).
   * Test all new courses ... :)
-  * 
 
  -- Stefan Potyra <sistpoty@ubuntu.com>  Fri, 18 Nov 2011 21:52:23 +0100
 
