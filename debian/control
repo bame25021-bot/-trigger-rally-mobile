@@ -23,7 +23,7 @@ Vcs-Browser: http://svn.debian.org/wsvn/pkg-games/packages/trunk/trigger/?op=log
 
 Package: trigger-rally
 Architecture: any
-Depends: ${shlibs:Depends}, trigger-rally-data (>= 0.5.2-2), ${misc:Depends}
+Depends: ${shlibs:Depends}, trigger-rally-data (>= 0.6.0-1), ${misc:Depends}
 Conflicts: trigger (<< 0.5.2.1)
 Description: free 3D rally racing car game
  Trigger is a free 3D rally car racing game. Fun for all the family! 

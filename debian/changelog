@@ -11,11 +11,10 @@ trigger-rally (0.6.0-1) UNRELEASED; urgency=low
   * debian/control: add libtinyxml-dev to build-depends.
   * debian/rules: remove shipped tinyxml files before configuring the package.
   * debian/patches/20_system_tinyxml.patch: link against system tinyxml.
+  * debian/control: Update versioned depends against data files.
 
   [More work TODO...]
-  * shipped tinyxml should go
   * debian/control: fix description (it's not 6 courses any longer!)
-  * Check if changes are needed for new standars-version (don't think so).
   * Test all new courses ... :)
   * make changelog more readable.
 
