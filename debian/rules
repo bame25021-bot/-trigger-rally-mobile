@@ -44,7 +44,7 @@ config.status: configure
 		--datadir=$(DATADIR)
 
 
-build: build-stamp
+build: build-arch build-indep
 
 build-stamp: config.status
 	dh_testdir
@@ -93,5 +93,9 @@ binary-arch: build install
 	dh_md5sums
 	dh_builddeb
 
+build-arch: build-stamp
+build-indep: build-stamp
+
 binary: binary-indep binary-arch
-.PHONY: build clean binary-indep binary-arch binary install
+.PHONY: build clean binary-indep binary-arch binary install build-arch \
+	build-indep
