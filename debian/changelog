@@ -3,15 +3,17 @@ trigger-rally (0.6.0-1) UNRELEASED; urgency=low
   * New upstream release.
   * debian/patches/05_Makefile.am.patch: dropped, included upstream.
   * Refresh debian/patches/10_system_glew.patch.
-  * debian/control: drop transitional package
+  * debian/control:
+    + drop transitional package.
+    + bump Standards-Version to 3.9.2, no changes needed apart
+      from dropping the transitional package.
+    + add libtinyxml-dev to build-depends.
+    + Update versioned depends against data files.
   * debian/trigger-rally.6.sgml: Fix grammar error in copyright description.
-  * debian/rules: add build-arch/build-indep target.
-  * debian/control: bump Standards-Version to 3.9.2, no changes needed apart
-    from dropping the transitional package.
-  * debian/control: add libtinyxml-dev to build-depends.
-  * debian/rules: remove shipped tinyxml files before configuring the package.
+  * debian/rules:
+    + add build-arch/build-indep target.
+    + remove shipped tinyxml files before configuring the package.
   * debian/patches/20_system_tinyxml.patch: link against system tinyxml.
-  * debian/control: Update versioned depends against data files.
 
   [More work TODO...]
   * debian/control: fix description (it's not 6 courses any longer!)
