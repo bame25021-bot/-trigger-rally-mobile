@@ -9,18 +9,14 @@ trigger-rally (0.6.0-1) UNRELEASED; urgency=low
       from dropping the transitional package.
     + add libtinyxml-dev to build-depends.
     + Update versioned depends against data files.
+    + Update long description.
   * debian/trigger-rally.6.sgml: Fix grammar error in copyright description.
   * debian/rules:
     + add build-arch/build-indep target.
     + remove shipped tinyxml files before configuring the package.
   * debian/patches/20_system_tinyxml.patch: link against system tinyxml.
 
-  [More work TODO...]
-  * debian/control: fix description (it's not 6 courses any longer!)
-  * Test all new courses ... :)
-  * make changelog more readable.
-
- -- Stefan Potyra <sistpoty@ubuntu.com>  Fri, 18 Nov 2011 23:36:12 +0100
+ -- Stefan Potyra <sistpoty@ubuntu.com>  Fri, 25 Nov 2011 21:56:04 +0100
 
 trigger-rally (0.5.2.1-2) unstable; urgency=low
 

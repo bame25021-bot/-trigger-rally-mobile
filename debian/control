@@ -26,8 +26,13 @@ Architecture: any
 Depends: ${shlibs:Depends}, trigger-rally-data (>= 0.6.0-1), ${misc:Depends}
 Conflicts: trigger (<< 0.5.2.1)
 Description: free 3D rally racing car game
- Trigger is a free 3D rally car racing game. Fun for all the family! 
- You race a sequence of 6 courses, with increasing levels of difficulty.
+ Trigger is a free 3D rally car racing game. Fun for all the family!
+ .
+ Trigger comes with a number of challenges where you have to race several
+ tracks to finish each challenge.
+ .
+ When racing a track, you have to reach several locations marked by pulsating
+ rings in sequence. You win a race if you reach the last location in time.
  .
  Trigger is highly customisable, and it's easy to add new levels and vehicles.
  . 
