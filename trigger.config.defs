@@ -17,12 +17,30 @@
 		stereoeyeseparation="0.07"
 		stereoswapeyes="no"
 		/>
+		<!-- Possible values for stereo:
+			none
+			quadbuffer - use hardware stereo support
+			red-blue - anaglyph
+			red-green - anaglyph
+			red-cyan - anaglyph
+			yellow-blue - anaglyph
+		-->
 	
 	<parameters
-		drivingassist="0.15"
-		
+		drivingassist="0.15"		
 		enablesound="yes"
+        speedunit="mph"
+        speedstyle="analogue"
 		/>
+      <!-- Possible values for speedunit:
+           kph - Kilometres per hour
+           mph - Miles per hour
+
+           Possible values for speedstyle:
+           analogue - A dial showing speed
+           hybrid - The analogue dial with digital speed as well
+
+      -->
 	
 	<controls>
 		

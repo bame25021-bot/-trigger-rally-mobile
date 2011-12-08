@@ -1,3 +1,26 @@
+trigger-rally-data (0.6.0-1) unstable; urgency=low
+
+  * Team upload.
+
+  [ Stefan Potyra ]
+  * New upstream release.
+  * debian/source/format: Switch to 3.0 (quilt) to make use of the
+    upstream .tar.bz2 as is.
+  * debian/control:
+    + Add DM-Upload-Allowed: yes.
+    + Add ${misc:Depends}.
+    + Bump Standards-Version to 3.9.2 (no changes needed).
+  * debian/rules:
+    + Make some level data files non-executable.
+    + add build-arch and build-indep targets, that do not get anything
+      done, as there is nothing to be built.
+    + select xz as compression algorithm as this gives the best results.
+    + provide a compatibility link to work (at least somewhat) with
+      trigger-rally, version 0.5.2.1-2+b1.
+  * debian/TODO.debian: Removed. Doesn't match actual state.
+
+ -- Bruno "Fuddl" Kleinert <fuddl@debian.org>  Thu, 08 Dec 2011 16:52:32 +0100
+
 trigger-rally-data (0.5.2-2) unstable; urgency=low
 
   [ Stefan Potyra ]
