@@ -1,4 +1,4 @@
-trigger-rally (0.6.0-2) UNRELEASED; urgency=low
+trigger-rally (0.6.0-2) unstable; urgency=low
 
   [ Stefan Potyra ]
   * debian/rules:
@@ -18,7 +18,7 @@ trigger-rally (0.6.0-2) UNRELEASED; urgency=low
   * Removed myself from uploaders.
 
 
- -- Stefan Potyra <sistpoty@ubuntu.com>  Fri, 25 Nov 2011 22:38:47 +0100
+ -- Stefan Potyra <sistpoty@ubuntu.com>  Thu, 23 Jan 2014 22:44:13 +0100
 
 trigger-rally (0.6.0-1) unstable; urgency=low
 
