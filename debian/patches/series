@@ -1,2 +1,3 @@
 10_system_glew.patch
 20_system_tinyxml.patch
+30_autotools.patch

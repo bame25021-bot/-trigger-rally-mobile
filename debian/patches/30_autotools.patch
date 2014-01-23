@@ -1,0 +1,31 @@
+Description: Update autotools files not update by autogen.sh
+ This patch updates the autotools files (config.sub/config.guess)
+ shipped in mk/autoconf.
+ .
+ Author: Stefan Potyra <sistpoty@ubuntu.com>
+
+Index: trigger-rally-0.6.0/autogen.sh
+===================================================================
+--- trigger-rally-0.6.0.orig/autogen.sh	2014-01-23 21:48:28.000000000 +0100
++++ trigger-rally-0.6.0/autogen.sh	2014-01-23 21:52:30.675851846 +0100
+@@ -24,3 +24,20 @@
+ autoheader
+ 
+ autoconf
++
++# copy file $1 to directory $2
++copy_file() {
++  if [ ! -r "$1" ]; then
++    echo "$1 not readable/presenkt."
++  else
++    if [ ! -d "$2" ]; then
++      echo "$2: no directory."
++    else
++      echo "$1 --> $2"
++      cp "$1" "$2"
++    fi
++  fi
++}
++
++copy_file /usr/share/misc/config.sub mk/autoconf
++copy_file /usr/share/misc/config.guess mk/autoconf

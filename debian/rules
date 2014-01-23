@@ -79,7 +79,8 @@ install: build $(MANPAGES)
 	cp debian/trigger-rally_32.xpm debian/$(PACKAGE)/usr/share/icons/hicolor/32x32/apps/trigger-rally.xpm
 	cp debian/trigger-rally_64.xpm debian/$(PACKAGE)/usr/share/icons/hicolor/64x64/apps/trigger-rally.xpm
 
-binary-indep: build install
+# no indep package
+binary-indep:
 
 binary-arch: build install
 	dh_testdir
@@ -101,7 +102,8 @@ binary-arch: build install
 	dh_builddeb
 
 build-arch: build-stamp
-build-indep: build-stamp
+# no indep package
+build-indep:
 
 binary: binary-indep binary-arch
 .PHONY: build clean binary-indep binary-arch binary install build-arch \

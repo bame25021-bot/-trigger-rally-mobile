@@ -1,13 +1,22 @@
 trigger-rally (0.6.0-2) UNRELEASED; urgency=low
 
   [ Stefan Potyra ]
-  * Document changes here...
+  * debian/rules:
+    + Fix the binary-indep/build-indep rules: No package to build.
+  * debian/control:
+    + drop DM-Upload-Allowed field (obsolete).
+    + drop Conflicts against trigger (upgrades from oldstable not supported).
+    + Bump Standards-Version to 3.9.5, since all required changes
+      have been done.
+  * debian/patches/30_autotools.patch:
+    Refresh config.sub/config.guess if present (Closes: #727989).
 
   [ Evgeni Golov ]
   * Correct Vcs-* URLs to point to anonscm.debian.org
 
   [ Alexander Reichle-Schmehl ]
   * Removed myself from uploaders.
+
 
  -- Stefan Potyra <sistpoty@ubuntu.com>  Fri, 25 Nov 2011 22:38:47 +0100
 

@@ -12,10 +12,9 @@ Build-Depends: debhelper (>= 5.0.0),
  automake (>= 1.9),
  libglew1.5-dev,
  libtinyxml-dev
-Standards-Version: 3.9.2
+Standards-Version: 3.9.5
 Uploaders: Stefan Potyra <sistpoty@ubuntu.com>, 
  Barry deFreese <bdefreese@debian.org>
-DM-Upload-Allowed: yes
 Homepage: http://sourceforge.net/projects/trigger-rally
 Vcs-Svn: svn://anonscm.debian.org/pkg-games/packages/trunk/trigger/
 Vcs-Browser: http://anonscm.debian.org/viewvc/pkg-games/packages/trunk/trigger/
@@ -23,7 +22,6 @@ Vcs-Browser: http://anonscm.debian.org/viewvc/pkg-games/packages/trunk/trigger/
 Package: trigger-rally
 Architecture: any
 Depends: ${shlibs:Depends}, trigger-rally-data (>= 0.6.0-1), ${misc:Depends}
-Conflicts: trigger (<< 0.5.2.1)
 Description: free 3D rally racing car game
  Trigger is a free 3D rally car racing game. Fun for all the family!
  .
