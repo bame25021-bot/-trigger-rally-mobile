@@ -36,7 +36,7 @@ Space   Handbrake
 C       Change camera view
 M       Toggle map
 < >     Rotate camera when in 3rd person cam
-F12     Save a screenshot
+F12     Save a screenshot to ~/.trigger/
 
 
 Joystick support can be enabled in the
@@ -57,15 +57,11 @@ Kudos to Chuck Sites for this patch.
 
 Trigger Copyright (C) 2004-2006 Jasmine Langridge and Richard Langridge.
 
-Trigger is released under the GPL (see gpl.txt in
-source package, or http://www.gnu.org/licenses/gpl.txt ).
+Trigger is released under the GPL version 2 (see COPYING,
+or http://www.gnu.org/licenses/gpl-2.0.html ).
 
-NO WARRANTY WHATSOEVER.
-
-
-Note that this differs from previous versions, in which
-the accompanying data files were released under the
-Creative Commons ShareAlike 1.0 license.
+Some of the data files have different authors and licenses.
+Please see DATA_AUTHORS.txt for this information.
 
 
 ///////////////
@@ -147,6 +143,67 @@ Now you can run trigger, for example:
 will start trigger.
 
 
+//////////////////////
+// Content Creation //
+//////////////////////
+
+A. Car models
+-------------
+
+Trigger ships car models in both .ase and .obj formats. The historic 
+.ase models are used by default. You can easily switch to the FOSS 
+.obj textures by renaming `{car}-foss.vehicle` files to `{car}.vehicle`.
+For example, (optionally) backup `focus.vehicle`, then rename 
+`focus-foss.vehicle` to `focus.vehicle`.
+
+You can add completely new cars in the Wavefront .obj format with the
+following restrictions:
+ 
+  - Use only one material per .obj.
+  - All faces must be triangles.
+  - The material is ignored, only the texture defined by it gets loaded.
+  - All meshes, besides the wheels, need to be on a single object.
+  - Wheels are in their own files.
+ 
+When exporting from Blender, following settings work:
+
+  - "Apply Modifiers"
+  - "Include Normals"
+  - "Include Edges"
+  - "Write Materials"
+  - "Triangulate Faces"
+  - "Objects as OBJ Objects"
+ 
+To test the model, replace the file name in an existing .vehicle file inside
+
+data/vehicles/VEHICLENAME/
+
+ 
+B. Levels/maps/tracks
+---------------------
+ 
+Use any tool that saves .png or .jpg images, for example GIMP and Inkscape.
+
+You will need to create a heightmap, color map and need to assign coordinates.
+You can create optional foliage and hud-map image files.
+
+View existing .level files in data/maps or data/plugins/ to learn.
+
+Best use .png for heightmaps, as .jpg can cause artefacts, which will change
+the level geometry.
+
+C. Car textures
+---------------
+
+We used Inkscape to create the .svg files for the car textures.
+
+You might have to get the following freely licensed fonts from sites like http://www.google.com/fonts/ to be able to render the currently used .svg files to .png correctly, if you don't want to download the packages that contain them:
+  - TeX Gyre Heros
+  - Roboto
+  - Bowlby One
+  - URW Gothic L
+
+
 /////////////////////
 // Troubleshooting //
 /////////////////////
@@ -166,6 +223,16 @@ http://sourceforge.net/projects/trigger-rally/support
 /////////////////////
 // Version history //
 /////////////////////
+
+25/10/2014 - Trigger 0.6.1
+  - Add support for .obj textures
+  - Include new .obj textures (disabled by default)
+  - Add 6 new events and 23 new single races courtesy of Onsemeliot
+  - Add several new textures
+  - Replace most media content (textures, audio, fonts, etc.) with 
+    FOSS equivalents
+  - New FOSS Trigger Rally icon
+  - Many other changes (check SVN logs from about r48)
 
 08/10/2011 - Trigger 0.6.0
   - New (and old) contributed tracks and events
@@ -250,18 +317,23 @@ http://sourceforge.net/projects/trigger-rally/support
 
 
 Code                Jasmine Langridge <ja-reiko@users.sourceforge.net>
+
 Art & sfx           Richard Langridge
 
 Build system
 and Jamrules        Matze Braun <matze@braunis.de>
+
 Stereo support      Chuck Sites <chuck@cvip.uofl.edu>
+
 Mac OS X porting    Tim Douglas
                     Coleman Nitroy
+
 Fixes & distro      LavaPunk <lavapunk@gmail.com>
 support             Bernhard Kaindl
                     Stefan Potyra
                     Liviu Andronic
                     Ishmael Turner
+
 New levels          Tim Wintle
                     David Pagnier
                     Jared Buckner
@@ -273,12 +345,20 @@ New levels          Tim Wintle
                     Agnius Vasiliauskas
                     Matthias Keysermann
                     Márcio Bremm
+                    Onsemeliot
+
 Splash screens      Alex <rep65@tlen.pl>
                     Roberto D�z Gonz�ez
 
 Mirroring           Washu (irc.afternet.org #gamedev)
                     daaw.org
                     sh.nu
+
+obj model support
+and conversion      Farrer <farpro@users.sourceforge.net>
+
+Freely licensed
+art replacements    Iwan Gabovitch <qubodup@gmail.com>
 
 Many thanks to all contributors!
 

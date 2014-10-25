@@ -52,6 +52,11 @@ install:
 	for i in $(EXECUTABLE_GAME_DATA); do			\
 		chmod ugo-x debian/$(PACKAGE)/$(DATADIR)/$$i;	\
 	done
+
+	cd debian/$(PACKAGE)/$(DATADIR) && find . -name '*.level' | xargs chmod ugo-x
+	cd debian/$(PACKAGE)/$(DATADIR) && find . -name '*.png' | xargs chmod ugo-x
+	cd debian/$(PACKAGE)/$(DATADIR) && find . -name '*.jpg' | xargs chmod ugo-x
+
 	# compatibility link for trigger version 0.5.2.1-2+b1
 	dh_link $(DATADIR)/textures/dial_speed_mph.png	\
 		$(DATADIR)/textures/dial_speed.png

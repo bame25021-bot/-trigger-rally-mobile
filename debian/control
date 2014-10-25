@@ -13,7 +13,8 @@ DM-Upload-Allowed: yes
 Package: trigger-rally-data
 Architecture: all
 Depends: ${misc:Depends}
-Recommends: trigger-rally (>= 0.5.2)
+Recommends: trigger-rally (>= 0.6.1)
+Breaks: trigger-really (<< 0.6.0)
 Description: free 3D rally racing car game - data files
  Trigger is a free 3D rally car racing game. Fun for all the family! 
  You race a sequence of 6 courses, with increasing levels of difficulty.
