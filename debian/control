@@ -21,7 +21,7 @@ Vcs-Browser: http://anonscm.debian.org/viewvc/pkg-games/packages/trunk/trigger/
 
 Package: trigger-rally
 Architecture: any
-Depends: ${shlibs:Depends}, trigger-rally-data (>= 0.6.0-1), ${misc:Depends}
+Depends: ${shlibs:Depends}, trigger-rally-data (>= 0.6.1), ${misc:Depends}
 Description: free 3D rally racing car game
  Trigger is a free 3D rally car racing game. Fun for all the family!
  .
