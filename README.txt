@@ -1,12 +1,14 @@
 
 
--- Trigger v0.5.x README --
+///////////////////////////
+// Trigger v0.6.x README //
+///////////////////////////
 
 
 Thanks for downloading Trigger! I hope you enjoy
 the game. For updates, please visit:
 
-  http://www.positro.net/trigger/
+  http://trigger-rally.sourceforge.net/
 
 
 Before playing, building, or copying, please read
@@ -18,7 +20,9 @@ Look at ~/.trigger/trigger.config in your favourite text editor
 for configuration options.
 
 
--- Configuration --
+///////////////////
+// Configuration //
+///////////////////
 
 
 Defaults:
@@ -46,10 +50,12 @@ hardware and anaglyph glasses. See README-stereo.txt
 Kudos to Chuck Sites for this patch.
 
 
--- License --
+/////////////
+// License //
+/////////////
 
 
-Trigger copyright (C) 2004 Jasmine Langridge and Richard Langridge.
+Trigger Copyright (C) 2004-2006 Jasmine Langridge and Richard Langridge.
 
 Trigger is released under the GPL (see gpl.txt in
 source package, or http://www.gnu.org/licenses/gpl.txt ).
@@ -62,11 +68,10 @@ the accompanying data files were released under the
 Creative Commons ShareAlike 1.0 license.
 
 
--- Compiling --
+///////////////
+// Compiling //
+///////////////
 
-
-[Compiling is usually not necessary - try the binaries for
- your platform first!]
 
 Source dependencies:
 	Jam
@@ -85,39 +90,102 @@ Source dependencies:
 		(http://www.fmod.org/)
 		(i386-mingw32msvc is the only tested build)
 
-To build trigger:
+To build trigger open a terminal and, in the top level of
+the trigger source directory, do:
 
 ./configure
 jam
 
-You'll probably want to check ./configure --help for
-available options, although the defaults are usually
-fine. Those interested in packaging trigger will want
-to specify --datadir=...
+Thanks to Matze Braun for this excellent build system.
 
-Thanks to Matze Braun for this excellent new build system.
+To run trigger without installing, copy the trigger
+executable to the data sub-directory and run it from
+there. That is:
+
+cp ./trigger data
+./data/trigger
+
+If you are hacking on trigger and rebuilding often, you may
+find it convenient to specify the --datadir option to
+configure, then you will not need to copy the executable
+after each build. The --datadir option expects a full path.
+
+./configure --datadir=/home/$USER/projects/trigger-rally/data
+jam
+./trigger
+
+Adjust the path to suit your system. Every time the options
+to configure are changed run:
+
+jam clean
+
+before running 'jam' again. This ensures that trigger uses
+the new configure settings.
 
 
--- Troubleshooting --
+//////////////////
+// Installation //
+//////////////////
 
 
-If something goes wrong, the first thing to check is
-your settings in data/trigger.conf.
+If you wish to install trigger you'll need to specify the
+--prefix and --datadir options to configure. The prefix
+directory controls where trigger will be installed.
 
-Failing that, check back to the game website to see
-if the bug has been discovered (I may have posted a
-workaround.)
+Here is a full example, adjust the paths to suit:
 
-If it still doesn't work, please send me an email at:
+./configure --prefix=/home/$USER/local/trigger-rally \
+            --datadir=/home/$USER/local/trigger-rally/data
+jam
+jam install
+rsync -av --exclude='.svn' data/ /home/$USER/local/trigger-rally/data
 
-jaz@positro.net
+Now you can run trigger, for example:
 
-and I'll get back to you as soon as I can. I can't
-promise to be able to fix the bug however :|
+./local/trigger-rally/bin/trigger
+
+will start trigger.
 
 
--- Version history --
+/////////////////////
+// Troubleshooting //
+/////////////////////
 
+
+If something goes wrong, the you should check
+your settings in ~/.trigger/trigger.config. You can
+delete that file to reset everything to default. (It
+will be recreated next time you run Trigger.)
+
+Failing that, please visit Sourceforge to ask for help
+on the forums or file a bug on the tracker:
+
+http://sourceforge.net/projects/trigger-rally/support
+
+
+/////////////////////
+// Version history //
+/////////////////////
+
+08/10/2011 - Trigger 0.6.0
+  - New (and old) contributed tracks and events
+  - New Practice Mode
+  - Paging on the Single Races screen to show all the available tracks
+  - Option to show speedometer in KPH or MPH
+  - Option to show digital speed on the speed dial ('hybrid' style)
+  - Fading track comment and GO at race start
+  - Freezing course time when passing through a checkpoint
+  - Tweak menu colours for more contrast
+
+4/07/2010 - Trigger 0.5.3
+  - Removed splash screen delay
+  - Updated contact email address
+
+20/10/2006 - Trigger 0.5.2.1
+  - gcc 4 fixes
+  - PhysFS/OpenAL interaction fix
+  - PhysFS/SDL interaction fix
+    Thanks to Stefan Potyra for the patches!
 
 11/01/2005 - Trigger 0.5.1a,b,c
   - Fixed joystick deadzone and added a maxrange (unfortunately there's
@@ -129,7 +197,7 @@ promise to be able to fix the bug however :|
   - Switch to ARB multitex from core GL to support older cards
   - Added some code to take screenshots
 
-05/10/2004 - Trigger 0.4.5 (bumped up to 0.5.0)
+05/10/2004 - Trigger 0.5.0 (was 0.4.5)
   - Chuck Sites has contributed a stereo patch, so now we have
     quadbuffer and anaglyph stereo!
 
@@ -176,19 +244,24 @@ promise to be able to fix the bug however :|
   - Lots of coolness
 
 
--- Credits --
+/////////////
+// Credits //
+/////////////
 
 
-Code                Jasmine Langridge <jaz@positro.net>
-Art & sfx           Richard Langridge <r_langridge@wincoll.ac.uk>
+Code                Jasmine Langridge <ja-reiko@users.sourceforge.net>
+Art & sfx           Richard Langridge
 
 Build system
 and Jamrules        Matze Braun <matze@braunis.de>
 Stereo support      Chuck Sites <chuck@cvip.uofl.edu>
 Mac OS X porting    Tim Douglas
                     Coleman Nitroy
-Fixes               LavaPunk <lavapunk@gmail.com>
-                    Bernhard Kaindl
+Fixes & distro      LavaPunk <lavapunk@gmail.com>
+support             Bernhard Kaindl
+                    Stefan Potyra
+                    Liviu Andronic
+                    Ishmael Turner
 New levels          Tim Wintle
                     David Pagnier
                     Jared Buckner
@@ -196,8 +269,12 @@ New levels          Tim Wintle
                     Ivan
                     Viktor Radnai
                     Pierre-Alexis
+                    Bruno "Fuddl" Kleinert
+                    Agnius Vasiliauskas
+                    Matthias Keysermann
+                    MÃ¡rcio Bremm
 Splash screens      Alex <rep65@tlen.pl>
-                    Roberto Díez González
+                    Roberto Dï¿½z Gonzï¿½ez
 
 Mirroring           Washu (irc.afternet.org #gamedev)
                     daaw.org
@@ -208,5 +285,5 @@ Many thanks to all contributors!
 I haven't been keeping strict records of who has
 contributed what. If you've been left out, or if
 you'd like your email to be listed, please email
-me. (jaz@positro.net)
+me. (ja-reiko@users.sourceforge.net)
 
