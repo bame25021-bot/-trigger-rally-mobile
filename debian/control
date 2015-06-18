@@ -7,7 +7,7 @@ Standards-Version: 3.9.2
 Uploaders: Stefan Potyra <sistpoty@ubuntu.com>, Barry deFreese <bdefreese@debian.org>
 Vcs-Git: git://anonscm.debian.org/pkg-games/trigger-rally-data.git
 Vcs-Browser: https://anonscm.debian.org/git/pkg-games/trigger-rally-data.git
-Homepage: http://www.positro.net/trigger/
+Homepage: https://sourceforge.net/projects/trigger-rally/
 
 Package: trigger-rally-data
 Architecture: all
