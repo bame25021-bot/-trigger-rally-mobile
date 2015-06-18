@@ -5,6 +5,7 @@ trigger-rally-data (0.6.1-1) UNRELEASED; urgency=medium
   * Update to SV 3.9.6, except of removing the obsolete DM-Upload-Allowed from
     d/control no change was necessary.
   * Fix homepage in debian/control
+  * Switch debian/compat to 9
 
  -- Tobias Frost <tobi@debian.org>  Thu, 18 Jun 2015 19:49:07 +0200
 
