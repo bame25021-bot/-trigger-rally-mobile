@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<!DOCTYPE material SYSTEM "material.dtd">
+<material>
+	<parameter name="tex-diff" defaultvalue="!rgb(ffff00)" />
+	<technique>
+		<pass>
+			<teximage type="2D" name="$(tex-diff)" />
+		</pass>
+	</technique>
+</material>
