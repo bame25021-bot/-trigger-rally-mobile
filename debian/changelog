@@ -2,7 +2,8 @@ trigger-rally-data (0.6.1-1) UNRELEASED; urgency=medium
 
   * Team upload.
   * Change packaging repository to git.
-  * Remove obsolete DM-Upload-Allowed from d/control
+  * Update to SV 3.9.6, except of removing the obsolete DM-Upload-Allowed from
+    d/control no change was necessary.
   * Fix homepage in debian/control
 
  -- Tobias Frost <tobi@debian.org>  Thu, 18 Jun 2015 19:49:07 +0200
