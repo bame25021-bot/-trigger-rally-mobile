@@ -6,6 +6,13 @@ trigger-rally-data (0.6.1-1) UNRELEASED; urgency=medium
     d/control no change was necessary.
   * Fix homepage in debian/control
   * Switch debian/compat to 9
+     - Simplify d/rules using short debhelper format:
+     - Install files using d/install, removing non-existant dir fonts
+     - Make links using d/links
+     - d/dirs is not required
+     - remove compatibility link, as the affected package is only in o-o-stable
+     - make symlink from README.txt.gz to Changelog.gz -- as it contains the
+       changelog.
   * d/copyright:
      - Rewrite using machine readable format
      - Complete copyright information (Closes: #784343)
