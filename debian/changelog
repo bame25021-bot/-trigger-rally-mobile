@@ -1,4 +1,4 @@
-trigger-rally-data (0.6.1-1) UNRELEASED; urgency=medium
+trigger-rally-data (0.6.1-1) unstable; urgency=medium
 
   * Team upload.
   * Change packaging repository to git.
@@ -17,7 +17,7 @@ trigger-rally-data (0.6.1-1) UNRELEASED; urgency=medium
      - Rewrite using machine readable format
      - Complete copyright information (Closes: #784343)
 
- -- Tobias Frost <tobi@debian.org>  Thu, 18 Jun 2015 19:49:07 +0200
+ -- Tobias Frost <tobi@debian.org>  Fri, 19 Jun 2015 13:02:38 +0200
 
 trigger-rally-data (0.6.1-0.1) unstable; urgency=medium
 
