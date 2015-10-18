@@ -11,10 +11,10 @@ trigger-rally-data (0.6.1-2) unstable; urgency=medium
 
   [ Bertrand Marc ]
   * debian/control: fix Vcs-browser url.
-  * Install icons to /usr/share/pixmaps.
+  * Install icons to /usr/share/pixmaps and add links in /usr/share/icons.
   * Add myseld as uploader.
 
- -- Bertrand Marc <beberking@gmail.com>  Sun, 18 Oct 2015 17:22:59 +0200
+ -- Bertrand Marc <beberking@gmail.com>  Sun, 18 Oct 2015 18:47:37 +0200
 
 trigger-rally-data (0.6.1-1) unstable; urgency=medium
 
