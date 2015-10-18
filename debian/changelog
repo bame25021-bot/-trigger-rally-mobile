@@ -1,9 +1,10 @@
-trigger-rally (0.6.1-1) UNRELEASED; urgency=medium
+trigger-rally (0.6.2-1) UNRELEASED; urgency=medium
 
   [ Stefan Potyra ]
   * Acknowledge NMU, thanks to Tobias Frost.
 
   [ Bertrand Marc ]
+  * New upstream release.
   * Update watchfile, thanks to Tobias Frost (Closes: #789268).
 
  -- Bertrand Marc <beberking@gmail.com>  Sun, 18 Oct 2015 12:08:57 +0200
