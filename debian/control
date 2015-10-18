@@ -14,7 +14,8 @@ Build-Depends: debhelper (>= 5.0.0),
  libtinyxml-dev
 Standards-Version: 3.9.5
 Uploaders: Stefan Potyra <sistpoty@ubuntu.com>, 
- Barry deFreese <bdefreese@debian.org>
+ Barry deFreese <bdefreese@debian.org>,
+ Bertrand Marc <beberking@gmail.com>
 Homepage: http://sourceforge.net/projects/trigger-rally
 Vcs-Svn: svn://anonscm.debian.org/pkg-games/packages/trunk/trigger/
 Vcs-Browser: http://anonscm.debian.org/viewvc/pkg-games/packages/trunk/trigger/
