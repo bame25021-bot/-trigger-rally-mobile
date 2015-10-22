@@ -12,7 +12,7 @@ Build-Depends: debhelper (>= 5.0.0),
  automake (>= 1.9),
  libglew1.5-dev,
  libtinyxml-dev
-Standards-Version: 3.9.5
+Standards-Version: 3.9.6
 Uploaders: Stefan Potyra <sistpoty@ubuntu.com>, 
  Barry deFreese <bdefreese@debian.org>,
  Bertrand Marc <beberking@gmail.com>
