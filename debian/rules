@@ -75,9 +75,6 @@ install: build $(MANPAGES)
 	dh_installdirs
 	# yay, we do it by hand :)
 	cp trigger debian/$(PACKAGE)/usr/games/trigger-rally
-	# icons
-	cp debian/trigger-rally_32.xpm debian/$(PACKAGE)/usr/share/icons/hicolor/32x32/apps/trigger-rally.xpm
-	cp debian/trigger-rally_64.xpm debian/$(PACKAGE)/usr/share/icons/hicolor/64x64/apps/trigger-rally.xpm
 
 # no indep package
 binary-indep:

@@ -8,6 +8,13 @@ trigger-rally (0.6.2-1) UNRELEASED; urgency=medium
   * Update watchfile, thanks to Tobias Frost (Closes: #789268).
   * Add myself as uploader.
   * debian/rules: replace depreciated dh_clean -k with dh_prep.
+  * Use new icons (Closes: #789272):
+    + remove debian/trigger-rally*.xpm.
+    + stop copying these xpm in debian/rules.
+    + remove the associated dirs in debian/dirs.
+    + depends on trigger-rally-data (>=0.6.1-2), which ships the new icons.
+    + point trigger-rally.desktop to /usr/share/pixmaps/trigger-rally-icons.svg.
+    + remove debian/menu.
 
  -- Bertrand Marc <beberking@gmail.com>  Sun, 18 Oct 2015 12:08:57 +0200
 
