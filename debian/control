@@ -2,7 +2,9 @@ Source: trigger-rally
 Section: games
 Priority: optional
 Maintainer: Debian Games Team <pkg-games-devel@lists.alioth.debian.org>
-Build-Depends: debhelper (>= 5.0.0), 
+Build-Depends: debhelper (>= 9),
+ dh-exec,
+ autotools-dev,
  jam, 
  libopenal-dev, 
  libalut-dev, 
