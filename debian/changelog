@@ -1,4 +1,4 @@
-trigger-rally (0.6.2+dfsg-1) UNRELEASED; urgency=medium
+trigger-rally (0.6.2+dfsg-1) unstable; urgency=medium
 
   [ Stefan Potyra ]
   * Acknowledge NMU, thanks to Tobias Frost.
@@ -28,7 +28,7 @@ trigger-rally (0.6.2+dfsg-1) UNRELEASED; urgency=medium
     + add dversionmangle to debian/watch to handle +dfsg.
     + do not remove third party code from debian/rules anymore.
 
- -- Bertrand Marc <beberking@gmail.com>  Sun, 18 Oct 2015 12:08:57 +0200
+ -- Bertrand Marc <beberking@gmail.com>  Thu, 22 Oct 2015 19:20:00 +0200
 
 trigger-rally (0.6.1-0.1) unstable; urgency=medium
 
