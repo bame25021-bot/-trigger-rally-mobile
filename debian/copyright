@@ -1,122 +1,30 @@
-This package was debianized by Stefan Potyra <sistpoty@ubuntu.com> on
-Thu, 16 Feb 2006 19:53:35 +0100.
+Format: http://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: Trigger Rally
+Upstream-Contact: Jasmine Langridge <ja-reiko@users.sourceforge.net>
+Source: http://sourceforge.net/projects/trigger-rally/files/
+License: GPL-2+
+Files-Excluded: src/pengine/tiny* src/glew
 
-It was downloaded from http://www.positro.net/trigger/#downloads
+Files: *
+Copyright: 2004-2006 Jasmine Langridge and Richard Langridge.
+License: GPL-2+
 
-Copyright (C) 2004-2006 Jasmine Langridge and Richard Langridge.
+Files: debian/*
+Copyright: 2006 Stefan Potyra <sistpoty@ubuntu.com>
+           2015 Bertrand Marc <beberking@gmail.com>
+License: GPL-2+
 
-
-License:
-
-    Trigger is released under the GPL (see gpl.txt in
-    source package, or http://www.gnu.org/licenses/gpl.txt ).
-
-    NO WARRANTY WHATSOEVER.
-
-    --
-
-    This program is free software; you can redistribute it and/or modify
-    it under the terms of the GNU General Public License as published by
-    the Free Software Foundation, version 2 of the License.
-
-    This program is distributed in the hope that it will be useful,
-    but WITHOUT ANY WARRANTY; without even the implied warranty of
-    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-    GNU General Public License for more details.
-
-On Debian systems, the complete text of the GNU General Public License 
-(version 2) can be found in `/usr/share/common-licenses/GPL-2'.
-
-
-The following files have a different license:
-
-* src/pengine/tinystr.cpp
-  src/pengine/tinystr.h
-
-    www.sourceforge.net/projects/tinyxml
-    Original file by Yves Berquin.
-
-    This software is provided 'as-is', without any express or implied 
-    warranty. In no event will the authors be held liable for any 
-    damages arising from the use of this software.
-
-    Permission is granted to anyone to use this software for any 
-    purpose, including commercial applications, and to alter it and 
-    redistribute it freely, subject to the following restrictions:
-
-    1. The origin of this software must not be misrepresented; you must 
-    not claim that you wrote the original software. If you use this 
-    software in a product, an acknowledgment in the product documentation 
-    would be appreciated but is not required.
-
-    2. Altered source versions must be plainly marked as such, and
-    must not be misrepresented as being the original software.
-
-    3. This notice may not be removed or altered from any source 
-    distribution.
-
-
-* src/pengine/tinyxml.cpp
-  src/penging/tinyxml.h
-  src/pengine/tinyxmlerror.cpp
-  src/pengine/tinyxmlerror.h
-  src/pengine/tinyxmlparser.cpp
-  src/pengine/tinyxmlparser.h:
-
-    www.sourceforge.net/projects/tinyxml
-    Original code (2.0 and earlier )
-    copyright (c) 2000-2002 Lee Thomason (www.grinninglizard.com)
-
-    This software is provided 'as-is', without any express or implied
-    warranty. In no event will the authors be held liable for any
-    damages arising from the use of this software.
-
-    Permission is granted to anyone to use this software for any
-    purpose, including commercial applications, and to alter it and
-    redistribute it freely, subject to the following restrictions:
-
-    1. The origin of this software must not be misrepresented; you must
-    not claim that you wrote the original software. If you use this
-    software in a product, an acknowledgment in the product documentation
-    would be appreciated but is not required.
-
-    2. Altered source versions must be plainly marked as such, and
-    must not be misrepresented as being the original software.
-
-    3. This notice may not be removed or altered from any source
-    distribution.
-
-
-* src/glew/glew.cpp
-  src/glew/GL/glew.h
-  src/glew/GL/glxew.h
-  src/glew/GL/wglew.h:
-
-    The OpenGL Extension Wrangler Library
-    Copyright (C) 2002-2005, Milan Ikits <milan ikits[]ieee org>
-    Copyright (C) 2002-2005, Marcelo E. Magallon <mmagallo[]debian org>
-    Copyright (C) 2002, Lev Povalahev
-    All rights reserved.
-
-    Redistribution and use in source and binary forms, with or without 
-    modification, are permitted provided that the following conditions are met:
-
-    * Redistributions of source code must retain the above copyright notice, 
-      this list of conditions and the following disclaimer.
-    * Redistributions in binary form must reproduce the above copyright notice, 
-      this list of conditions and the following disclaimer in the documentation 
-      and/or other materials provided with the distribution.
-    * The name of the author may be used to endorse or promote products 
-      derived from this software without specific prior written permission.
-
-    THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" 
-    AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE 
-    IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
-    ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE 
-    LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR 
-    CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF 
-    SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
-    INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
-    CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
-    ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF
-    THE POSSIBILITY OF SUCH DAMAGE.
+License: GPL-2+
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation; either version 2 of the License, or
+ (at your option) any later version.
+ .
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
+ .
+ On Debian systems, the full text of the GNU General Public
+ License version 2 can be found in the file
+ `/usr/share/common-licenses/GPL-2'.
