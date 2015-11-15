@@ -4,25 +4,25 @@ Source: https://sourceforge.net/projects/trigger-rally/files/
 
 Files: *
 Copyright: Jasmine Langridge
-	   Richard Langridge
-	   Matthias Keysermann
-	   Agnius Vasiliauskas
-	   David Pagnier
-	   Bruno "Fuddl" Kleinert
-	   Jared Buckner
-	   Laxminarayan G Kamath A
-	   Marcio Bremm
-	   Matthias Keysermann
-	   Viktor Radnai
-	   Tim Wintle
-	   Andreas Rosdal
-	   Ishmael Turner
-	   Iwan 'qubodup' Gabovitch
-	   Onsemeliot <onsemeliot@riseup.net>
-	   URW++
-	   Liviu Andronic
-	   Mysteryem
-	   Farrer
+       Richard Langridge
+       Matthias Keysermann
+       Agnius Vasiliauskas
+       David Pagnier
+       Bruno "Fuddl" Kleinert
+       Jared Buckner
+       Laxminarayan G Kamath A
+       Marcio Bremm
+       Matthias Keysermann
+       Viktor Radnai
+       Tim Wintle
+       Andreas Rosdal
+       Ishmael Turner
+       Iwan 'qubodup' Gabovitch
+       Onsemeliot <onsemeliot@riseup.net>
+       URW++
+       Liviu Andronic
+       Mysteryem
+       Farrer
 License: GPL-2+
 Comment: The subdir data has been stripped from the path in the tarball.
 License-Grant:
@@ -40,11 +40,11 @@ Files: sounds/gear.wav
   sounds/wind.wav
   sounds/gravel.wav
 Copyright: kougloff
-	   Iwan Gabovitch
-	   Liviu Andronic
-	   yughues
-	   Quargzon
-	   cognito perceptu
+       Iwan Gabovitch
+       Liviu Andronic
+       yughues
+       Quargzon
+       cognito perceptu
 License-Grant:
  Author and licence info for files under data/ directory.
  GPL = GNU General Public License v2 or later ( http://www.gnu.org/licenses/gpl.txt )
@@ -59,7 +59,7 @@ License: non-copyrightable
 
 Files: debian/*
 Copyright: 2006-2015 Stefan Potyra <sistpoty@ubuntu.com>
-	   2015 Tobias Frost <tobi@debian.org>
+       2015 Tobias Frost <tobi@debian.org>
 License: GPL-2+
 
 License: GPL-2+
