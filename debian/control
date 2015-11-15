@@ -5,22 +5,22 @@ Maintainer: Debian Games Team <pkg-games-devel@lists.alioth.debian.org>
 Build-Depends: debhelper (>= 9),
  dh-exec,
  autotools-dev,
- jam, 
- libopenal-dev, 
- libalut-dev, 
- libphysfs-dev, 
- libsdl-image1.2-dev, 
- docbook-to-man, 
+ jam,
+ libopenal-dev,
+ libalut-dev,
+ libphysfs-dev,
+ libsdl-image1.2-dev,
+ docbook-to-man,
  automake (>= 1.9),
- libglew1.5-dev,
+ libglew-dev,
  libtinyxml-dev
 Standards-Version: 3.9.6
-Uploaders: Stefan Potyra <sistpoty@ubuntu.com>, 
+Uploaders: Stefan Potyra <sistpoty@ubuntu.com>,
  Barry deFreese <bdefreese@debian.org>,
  Bertrand Marc <beberking@gmail.com>
 Homepage: http://sourceforge.net/projects/trigger-rally
 Vcs-Svn: svn://anonscm.debian.org/pkg-games/packages/trunk/trigger/
-Vcs-Browser: http://anonscm.debian.org/viewvc/pkg-games/packages/trunk/trigger/
+Vcs-Browser: https://anonscm.debian.org/viewvc/pkg-games/packages/trunk/trigger/
 
 Package: trigger-rally
 Architecture: any
@@ -35,5 +35,5 @@ Description: free 3D rally racing car game
  rings in sequence. You win a race if you reach the last location in time.
  .
  Trigger is highly customisable, and it's easy to add new levels and vehicles.
- . 
+ .
  System Requirements consist of an OpenGL accelerated video card.

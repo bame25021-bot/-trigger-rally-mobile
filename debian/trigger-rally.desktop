@@ -12,3 +12,4 @@ StartupNotify=false
 Type=Application
 TryExec=/usr/games/trigger-rally
 Categories=Game;ActionGame;
+Keywords=rally;cars;racing;tracks;

@@ -28,7 +28,14 @@ trigger-rally (0.6.2+dfsg-1) unstable; urgency=medium
     + add dversionmangle to debian/watch to handle +dfsg.
     + do not remove third party code from debian/rules anymore.
 
- -- Bertrand Marc <beberking@gmail.com>  Thu, 22 Oct 2015 19:20:00 +0200
+  [ Markus Koschany ]
+  * Vcs-Browser: Use https.
+  * Switch from virtual libglew1.5-dev to libglew-dev build-dependency.
+  * Update dh_auto_clean override and ensure trigger-rally can be built twice
+    in a row.
+  * Add keywords to desktop file.
+
+ -- Bertrand Marc <beberking@gmail.com>  Sun, 15 Nov 2015 15:23:16 +0100
 
 trigger-rally (0.6.1-0.1) unstable; urgency=medium
 
