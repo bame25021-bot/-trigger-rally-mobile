@@ -158,7 +158,10 @@ PSSAudio::PSSAudio(PApp &parentApp) : PSubsystem(parentApp)
 {
 	PUtil::outLog() << "Initialising audio subsystem [OpenAL]" << std::endl;
 	
-	alutInit(0, null);
+	if (alutInit(0, null) != AL_TRUE) {
+		throw MakePException("ALUT:alutInit() error: " 
+                                  +  alutGetErrorString(alutGetError()));
+	}
 }
 
 PSSAudio::~PSSAudio()
@@ -180,9 +183,8 @@ PAudioSample::PAudioSample (const std::string &filename, bool positional3D)
 		PUtil::outLog() << "Loading sample \"" << filename << "\"" << std::endl;
 	
 	unload();
-	
+	/* load contents from file into memory using physfs functions */
 	name = filename;
-	
 	PHYSFS_file *pfile = PHYSFS_openRead(filename.c_str());
 	
 	if (!pfile) {
@@ -195,26 +197,20 @@ PAudioSample::PAudioSample (const std::string &filename, bool positional3D)
 	
 	PHYSFS_read(pfile, wavbuffer, filesize, 1);
 	PHYSFS_close(pfile);
-	
-	ALenum format;
-	ALvoid *data = null;
-	ALsizei size, freq;
-	ALboolean loop;
-	
-	alutLoadWAVMemory((ALbyte *)wavbuffer, &format, &data, &size, &freq, &loop);
-	
+
+	/* create the alut buffer from memory contents */
+	this->buffer = alutCreateBufferFromFileImage(
+				 reinterpret_cast<const ALvoid *>(wavbuffer),
+				 filesize);
+
+	/* clean up */
 	delete [] wavbuffer;
-	
-	if (!data) {
-		unload();
-		throw MakePException ("Sample load failed");
+
+	/* check if loading was successful */
+	if (AL_NONE == this->buffer) {
+		throw MakePException("Sample load failed:" 
+			           + alutGetErrorString(alutGetError()));
 	}
-	
-	alGenBuffers(1, &buffer);
-	
-	alBufferData(buffer, format, data, size, freq);
-	
-	alutUnloadWAV(format, data, size, freq);
 }
 
 void PAudioSample::unload()

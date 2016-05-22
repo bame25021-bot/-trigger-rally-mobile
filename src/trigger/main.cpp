@@ -39,7 +39,7 @@ void MainApp::load()
 	
 	loadscreencount = 3;
 	
-	splashtimeout = 4.0f;
+	splashtimeout = 2.0f;
 	
 	// Check that controls are available where requested
 	// (can't be done in config because joy info not available)
@@ -817,6 +817,7 @@ void MainApp::tickStateGame(float delta)
 	mat44f cammat;
 	
 	switch (cameraview_mod) {
+    default:   
 	case 0:	{
 		quatf temp2;
 		temp2.fromZAngle(forwangle + camera_user_angle);

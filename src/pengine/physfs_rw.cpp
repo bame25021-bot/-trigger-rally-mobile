@@ -30,7 +30,14 @@ int physfs_seek(SDL_RWops *context, int offset, int whence)
 		break;
 	}
 	
-	PHYSFS_seek(pfile, target);
+    int result = PHYSFS_seek(pfile, target);
+    if (! result) {
+        throw MakePException("Error seeking: " + PHYSFS_getLastError());
+    }
+    
+    return PHYSFS_tell(pfile);
+	
+    PHYSFS_seek(pfile, target);
 	
 	return curpos;
 }

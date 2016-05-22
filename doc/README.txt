@@ -1,6 +1,8 @@
 
 
--- Trigger v0.5.x README --
+///////////////////////////
+// Trigger v0.5.x README //
+///////////////////////////
 
 
 Thanks for downloading Trigger! I hope you enjoy
@@ -18,7 +20,9 @@ Look at ~/.trigger/trigger.config in your favourite text editor
 for configuration options.
 
 
--- Configuration --
+///////////////////
+// Configuration //
+///////////////////
 
 
 Defaults:
@@ -46,10 +50,12 @@ hardware and anaglyph glasses. See README-stereo.txt
 Kudos to Chuck Sites for this patch.
 
 
--- License --
+/////////////
+// License //
+/////////////
 
 
-Trigger copyright (C) 2004 Jasmine Langridge and Richard Langridge.
+Trigger Copyright (C) 2004-2006 Jasmine Langridge and Richard Langridge.
 
 Trigger is released under the GPL (see gpl.txt in
 source package, or http://www.gnu.org/licenses/gpl.txt ).
@@ -62,11 +68,10 @@ the accompanying data files were released under the
 Creative Commons ShareAlike 1.0 license.
 
 
--- Compiling --
+///////////////
+// Compiling //
+///////////////
 
-
-[Compiling is usually not necessary - try the binaries for
- your platform first!]
 
 Source dependencies:
 	Jam
@@ -98,7 +103,9 @@ to specify --datadir=...
 Thanks to Matze Braun for this excellent new build system.
 
 
--- Troubleshooting --
+/////////////////////
+// Troubleshooting //
+/////////////////////
 
 
 If something goes wrong, the first thing to check is
@@ -116,8 +123,16 @@ and I'll get back to you as soon as I can. I can't
 promise to be able to fix the bug however :|
 
 
--- Version history --
+/////////////////////
+// Version history //
+/////////////////////
 
+
+20/10/2006 - Trigger 0.5.2.1
+  - gcc 4 fixes
+  - PhysFS/OpenAL interaction fix
+  - PhysFS/SDL interaction fix
+    Thanks to Stefan Potyra for the patches!
 
 11/01/2005 - Trigger 0.5.1a,b,c
   - Fixed joystick deadzone and added a maxrange (unfortunately there's
@@ -176,7 +191,9 @@ promise to be able to fix the bug however :|
   - Lots of coolness
 
 
--- Credits --
+/////////////
+// Credits //
+/////////////
 
 
 Code                Jasmine Langridge <jaz@positro.net>
@@ -187,8 +204,9 @@ and Jamrules        Matze Braun <matze@braunis.de>
 Stereo support      Chuck Sites <chuck@cvip.uofl.edu>
 Mac OS X porting    Tim Douglas
                     Coleman Nitroy
-Fixes               LavaPunk <lavapunk@gmail.com>
-                    Bernhard Kaindl
+Fixes & distro      LavaPunk <lavapunk@gmail.com>
+support             Bernhard Kaindl
+                    Stefan Potyra
 New levels          Tim Wintle
                     David Pagnier
                     Jared Buckner
@@ -197,7 +215,7 @@ New levels          Tim Wintle
                     Viktor Radnai
                     Pierre-Alexis
 Splash screens      Alex <rep65@tlen.pl>
-                    Roberto Díez González
+                    Roberto Dï¿½z Gonzï¿½ez
 
 Mirroring           Washu (irc.afternet.org #gamedev)
                     daaw.org

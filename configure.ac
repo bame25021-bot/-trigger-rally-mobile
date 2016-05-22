@@ -97,11 +97,11 @@ case $host_os in
 	# assume UNIX system
 	*)
 	
-	AX_FINDLIB([AUDIOLIB], [OpenAL], [OpenAL],
+	AX_FINDLIB([AUDIOLIB], [Alut], [Alut],
 		AX_LANG_PROGRAM([#include <AL/alut.h>], [alutInit(0,0);]),
-		[], [-lopenal],
+		[], [-lopenal -lalut],
 		[],
-		[AC_MSG_ERROR([Please install OpenAL])])
+		[AC_MSG_ERROR([Please install FreeALUT/OpenAL])])
 	
 	;;
 	
