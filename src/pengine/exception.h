@@ -1,7 +1,7 @@
 
 // exception.h [pengine]
 
-// Copyright 2004-2006 Jasmine Langridge, jaz at positro.net
+// Copyright 2004-2006 Jasmine Langridge, jas@jareiko.net
 // License: GPL version 2 (see included gpl.txt)
 
 
@@ -9,17 +9,17 @@
 class PException : public std::exception
 {
 public:
-	PException (const std::string &text) : text_ (text) { }
-	
-	~PException () throw () { }
-	
-	const char *what () const throw ()
-	{
-		return text_.c_str ();
-	}
-	
+  PException (const std::string &text) : text_ (text) { }
+  
+  ~PException () throw () { }
+  
+  const char *what () const throw ()
+  {
+    return text_.c_str ();
+  }
+  
 private:
-	std::string text_;
+  std::string text_;
 };
 
 
