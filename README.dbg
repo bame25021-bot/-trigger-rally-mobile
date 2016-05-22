@@ -1,0 +1,11 @@
+
+trigger-dbg is a debug x86 linux binary to help diagnose crashes.
+
+To use, type "gdb trigger-dbg" at the shell prompt, then "r" (run) at the gdb prompt.
+
+In the event of a crash, you can then type "bt" (backtrace) to get useful
+debugging information.
+
+
+11/03/05 - jkl
+
