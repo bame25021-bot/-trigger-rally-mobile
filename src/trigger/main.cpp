@@ -1184,6 +1184,7 @@ void MainApp::joyButtonEvent(int which, int button, bool down)
   }
 }
 
+#ifndef WIN32
 
 int main(int argc, char *argv[])
 {
@@ -1196,5 +1197,26 @@ int main(int argc, char *argv[])
   return ret;
 }
 
+#else
 
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+
+int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow)
+{
+    UNREFERENCED_PARAMETER(hInstance);
+    UNREFERENCED_PARAMETER(hPrevInstance);
+    UNREFERENCED_PARAMETER(lpCmdLine);
+    UNREFERENCED_PARAMETER(nCmdShow);
+
+  MainApp *game = new MainApp("Trigger", ".trigger");
+
+  int ret = game->run(0, nullptr);
+
+  delete game;
+
+  return ret;
+}
+
+#endif
 
