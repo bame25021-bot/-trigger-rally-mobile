@@ -17,7 +17,7 @@ Build-Depends: debhelper (>= 9),
 Standards-Version: 3.9.6
 Uploaders: Stefan Potyra <sistpoty@ubuntu.com>,
  Barry deFreese <bdefreese@debian.org>,
- Bertrand Marc <beberking@gmail.com>
+ Bertrand Marc <bmarc@debian.org>
 Homepage: http://sourceforge.net/projects/trigger-rally
 Vcs-Git: https://anonscm.debian.org/git/pkg-games/trigger-rally.git
 Vcs-Browser: https://anonscm.debian.org/cgit/pkg-games/trigger-rally.git
