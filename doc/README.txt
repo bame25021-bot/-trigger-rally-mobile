@@ -35,6 +35,11 @@ Right   Steer right
 Space   Handbrake
 C       Change camera view
 M       Toggle map
+N       Toggle user interface
+K       Toggle checkpoints
+R       Recover car
+Q       Recover car at previous checkpoint
+P       Pause race
 < >     Rotate camera when in 3rd person cam
 F12     Save a screenshot to ~/.trigger/
 
@@ -62,85 +67,6 @@ or http://www.gnu.org/licenses/gpl-2.0.html ).
 
 Some of the data files have different authors and licenses.
 Please see DATA_AUTHORS.txt for this information.
-
-
-///////////////
-// Compiling //
-///////////////
-
-
-Source dependencies:
-	Jam
-		(http://www.perforce.com/jam/jam.html)
-	PhysFS
-		(http://icculus.org/physfs/)
-	SDL
-		(http://www.libsdl.org/)
-	SDL_image
-		(http://www.libsdl.org/projects/SDL_image/)
-	
-	OpenAL on linux platform
-		(http://www.openal.org/)
-	
-	FMOD on windows platform
-		(http://www.fmod.org/)
-		(i386-mingw32msvc is the only tested build)
-
-To build trigger open a terminal and, in the top level of
-the trigger source directory, do:
-
-./configure
-jam
-
-Thanks to Matze Braun for this excellent build system.
-
-To run trigger without installing, copy the trigger
-executable to the data sub-directory and run it from
-there. That is:
-
-cp ./trigger data
-./data/trigger
-
-If you are hacking on trigger and rebuilding often, you may
-find it convenient to specify the --datadir option to
-configure, then you will not need to copy the executable
-after each build. The --datadir option expects a full path.
-
-./configure --datadir=/home/$USER/projects/trigger-rally/data
-jam
-./trigger
-
-Adjust the path to suit your system. Every time the options
-to configure are changed run:
-
-jam clean
-
-before running 'jam' again. This ensures that trigger uses
-the new configure settings.
-
-
-//////////////////
-// Installation //
-//////////////////
-
-
-If you wish to install trigger you'll need to specify the
---prefix and --datadir options to configure. The prefix
-directory controls where trigger will be installed.
-
-Here is a full example, adjust the paths to suit:
-
-./configure --prefix=/home/$USER/local/trigger-rally \
-            --datadir=/home/$USER/local/trigger-rally/data
-jam
-jam install
-rsync -av --exclude='.svn' data/ /home/$USER/local/trigger-rally/data
-
-Now you can run trigger, for example:
-
-./local/trigger-rally/bin/trigger
-
-will start trigger.
 
 
 //////////////////////
@@ -223,6 +149,26 @@ http://sourceforge.net/projects/trigger-rally/support
 /////////////////////
 // Version history //
 /////////////////////
+
+23/04/2016 - Trigger 0.6.4
+  - Added recording of best times
+  - Added unlocking of vehicles and events
+  - Optimized game data for smaller size and faster loading
+  - Added "Pause" key (default `P`)
+  - Added "Recover At Checkpoint" key (default `Q`)
+  - Added multiple laps option for map creators
+  - Added time penalty for offroad driving
+  - Improved the "AB" codriver voice
+  - Fixed sound bug in the Windows version
+  - Changed default resolution to native fullscreen
+
+30/01/2016 - Trigger 0.6.3
+  - Improve menu and in-race OSD
+  - Add codriver for 75% of maps
+  - Tweak terrain physics
+  - Add many new maps
+  - Change vehicle skins and presets
+  - Made various minor code improvements
 
 05/05/2015 - Trigger 0.6.2
   - Fix several Windows bugs and compilation issues
