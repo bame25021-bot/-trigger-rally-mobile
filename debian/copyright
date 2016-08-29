@@ -2,7 +2,7 @@ Format: http://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: Trigger Rally
 Upstream-Contact: Jasmine Langridge <ja-reiko@users.sourceforge.net>
 Source: http://sourceforge.net/projects/trigger-rally/files/
-Files-Excluded: src/pengine/tiny* src/glew
+Files-Excluded: src/Tiny* src/include/tiny*
 
 Files: *
 Copyright: 2004-2006 Jasmine Langridge and Richard Langridge.
