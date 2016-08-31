@@ -4,8 +4,9 @@
 # Uncomment this to turn on verbose mode.
 #export DH_VERBOSE=1
 
-# location of datafiles
-DATADIR=/usr/share/games/trigger-rally
+DATAPACKAGE=trigger-rally-data
+DATADIR=usr/share/games/trigger-rally
+
 # what manpages to build?
 MANPAGES=debian/trigger-rally.6
 
@@ -30,5 +31,4 @@ override_dh_auto_clean:
 	if [ -f Jamconfig ]; then jam distclean; fi
 	$(RM) $(MANPAGES)
 	dh_auto_clean
-
 
