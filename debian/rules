@@ -7,28 +7,23 @@
 DATAPACKAGE=trigger-rally-data
 DATADIR=usr/share/games/trigger-rally
 
+# define user-set variables:
+export prefix=/usr
+
 # what manpages to build?
 MANPAGES=debian/trigger-rally.6
 
 %:
-	dh $@ --with autotools-dev
+	dh $@ -D src/
 
 # rule to build manpages
 $(MANPAGES): $(addsuffix .sgml,$(MANPAGES))
 	docbook-to-man $< > $@
 
-override_dh_auto_configure:
-	./autogen.sh
-	dh_auto_configure -- --datadir=$(DATADIR)
-
-override_dh_auto_build:
-	jam
-
 override_dh_installman: $(MANPAGES)
 	dh_installman $(MANPAGES)
 
 override_dh_auto_clean:
-	if [ -f Jamconfig ]; then jam distclean; fi
 	$(RM) $(MANPAGES)
-	dh_auto_clean
+	dh_auto_clean $@
 
