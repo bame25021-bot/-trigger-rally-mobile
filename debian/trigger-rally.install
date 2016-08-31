@@ -1,3 +1,2 @@
-#! /usr/bin/dh-exec
 debian/trigger-rally.desktop /usr/share/applications
-trigger => /usr/games/trigger-rally
+usr/games/trigger-rally

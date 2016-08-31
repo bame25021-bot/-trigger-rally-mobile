@@ -1,8 +1,3 @@
-events/     usr/share/games/trigger-rally
-maps/       usr/share/games/trigger-rally
-plugins/    usr/share/games/trigger-rally
-sounds/     usr/share/games/trigger-rally
-textures/   usr/share/games/trigger-rally
-trigger.config.defs etc
-vehicles/   usr/share/games/trigger-rally
-icon/*      usr/share/pixmaps/
+bin/trigger-rally.config.defs etc
+data/icon/*      usr/share/pixmaps/
+usr/share/games/trigger-rally/data.zip
