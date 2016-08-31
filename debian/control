@@ -43,13 +43,15 @@ Replaces: trigger-really-data (<< 0.6.4~)
 Breaks: trigger-really-data (<< 0.6.4~)
 Description: free 3D rally racing car game - data files
  Trigger is a free 3D rally car racing game. Fun for all the family!
- You race a sequence of 6 courses, with increasing levels of difficulty.
+ .
+ Trigger comes with a number of challenges where you have to race several
+ tracks to finish each challenge.
+ .
+ When racing a track, you have to reach several locations marked by pulsating
+ rings in sequence. You win a race if you reach the last location in time.
  .
  Trigger is highly customisable, and it's easy to add new levels and vehicles.
  .
- System Requirements:
-   * 400 MHz CPU
-   * 64 MB Ram
-   * good OpenGL hardware accellerated video card (NVidia Geforce or better)
+ System Requirements consist of an OpenGL accelerated video card.
  .
  This package contains the data-files.
