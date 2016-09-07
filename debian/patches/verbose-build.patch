@@ -1,0 +1,20 @@
+Description: BLHC tool can't read non-verbose build logs
+Author: Gianfranco Costamagna <locutusofborg@debian.org>
+
+--- trigger-rally-0.6.4+dfsg.orig/src/GNUmakefile
++++ trigger-rally-0.6.4+dfsg/src/GNUmakefile
+@@ -125,7 +125,7 @@ $(TR_EXEFILE): $(OBJFILES)
+ 		printf "\t%s\n" $$file; \
+ 		done;
+ 	@printf "\t-> %s\n" $@
+-	@$(CXX) -o $@ $(OBJFILES) $(LDFLAGS)
++	$(CXX) -o $@ $(OBJFILES) $(LDFLAGS)
+ 	@printf "strip\t%s\n" $@
+ 	@strip $@
+ 
+@@ -155,4 +155,4 @@ clean:
+ #
+ %.o: %.cpp GNUmakefile
+ 	@printf "%s\t%s -> %s\n" $(CXX) $< $@
+-	@$(CXX) $(CXXFLAGS) $(CPPFLAGS) -MMD -MP -c $< -o $@
++	$(CXX) $(CXXFLAGS) $(CPPFLAGS) -MMD -MP -c $< -o $@
