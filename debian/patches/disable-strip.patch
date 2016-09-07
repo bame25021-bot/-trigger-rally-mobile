@@ -1,0 +1,17 @@
+Description: We already strip our binaries, stripping them before means
+ we can't have dbg packages
+Author: Gianfranco Costamagna <locutusofborg@debian.org>
+
+--- trigger-rally-0.6.4+dfsg.orig/src/GNUmakefile
++++ trigger-rally-0.6.4+dfsg/src/GNUmakefile
+@@ -126,8 +126,8 @@ $(TR_EXEFILE): $(OBJFILES)
+ 		done;
+ 	@printf "\t-> %s\n" $@
+ 	$(CXX) -o $@ $(OBJFILES) $(LDFLAGS)
+-	@printf "strip\t%s\n" $@
+-	@strip $@
++	#@printf "strip\t%s\n" $@
++	#@strip $@
+ 
+ #
+ # removes object files, dependency files, executable and
