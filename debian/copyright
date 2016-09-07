@@ -8,6 +8,18 @@ Files: *
 Copyright: 2004-2006 Jasmine Langridge and Richard Langridge.
 License: GPL-2+
 
+Files: src/PEngine/audio.cpp
+       src/include/codriver.h
+       src/include/hiscore1.h
+       src/include/terrainmap.h
+       src/include/terrainmap.h
+       src/include/exception.h
+       src/Trigger/render.cpp
+Copyright: 2015-2016 Andrei Bondor, ab396356@users.sourceforge.net
+           2004-2006 Jasmine Langridge and Richard Langridge.
+           2015 Onsemeliot onsemeliot@gmail.com
+License: GPL-2+
+
 Files: data/data.zip
 Copyright: Jasmine Langridge
        Richard Langridge
