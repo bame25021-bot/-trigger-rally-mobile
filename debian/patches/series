@@ -1,3 +1,4 @@
 fix_build_gcc5.patch
 20_system_tinyxml.patch
-fix_cfgdefaults.patch
+813-config-path.patch
+811-flags.patch
