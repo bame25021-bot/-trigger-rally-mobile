@@ -10,6 +10,7 @@ trigger-rally (0.6.4+dfsg-1) UNRELEASED; urgency=medium
     - cherry-pick upstream changes to use the Debian config path and the
       *FLAGS from environment.
   * Update copyright file
+  * Add patches to disable strip of binaries and to enable verbose builds.
 
  -- Bertrand Marc <beberking@gmail.com>  Sun, 22 May 2016 14:14:24 +0200
 
