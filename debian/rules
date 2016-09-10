@@ -8,7 +8,7 @@ DATAPACKAGE=trigger-rally-data
 DATADIR=usr/share/games/trigger-rally
 
 # override the upstream values, they break non amd64 and i386 builds
-export OPTIMS=
+export OPTIMS
 
 # define user-set variables:
 export prefix=/usr
