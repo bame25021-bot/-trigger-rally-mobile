@@ -1,10 +1,22 @@
 trigger-rally (0.6.4+dfsg-1) unstable; urgency=medium
 
   [ Bertrand Marc ]
+  * Update debian/watch and excluded files in debian/copyright to match the new
+    upstream tarball.
+  * New upstream release.
+  * Build both the game and the data in the same source package.
+  * Update debian/rules and debian/trigger-rally*.install to match the new
+    upstream tree and the new buildsystem.
+  * Remove build-dependency on dh-exec, autotools-dev, jam and automake.
   * Moved the package to Git.
+  * Remove patch to use the system glew, not necessary anymore.
+  * Update patch to use system tinyxml.
+  * Add a patch from upstream to fix build with GCC 5+.
+  * Standards-version: 3.9.8.
   * debian/rules: do not delete configure and Jamconfig.in in the clean
     target, it prevents building with the new git setup.
-  * Override OPTIMS variable.
+  * Fix field-name typo in debian/copyright.
+  * Use my @debian.org address in the uploaders field and in debian/copyright.
 
   [ Gianfranco Costamagna ]
   * debian/patches/813-config-path.patch, 811-flags.patch:
@@ -12,8 +24,9 @@ trigger-rally (0.6.4+dfsg-1) unstable; urgency=medium
       *FLAGS from environment.
   * Update copyright file
   * Add patches to disable strip of binaries and to enable verbose builds.
+  * Override OPTIMS variable.
 
- -- Bertrand Marc <beberking@gmail.com>  Sun, 22 May 2016 14:14:24 +0200
+ -- Bertrand Marc <bmarc@debian.org>  Sat, 10 Sep 2016 15:54:53 +0200
 
 trigger-rally (0.6.2+dfsg-1) unstable; urgency=medium
 
