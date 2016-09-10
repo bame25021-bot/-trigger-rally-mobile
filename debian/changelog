@@ -1,9 +1,10 @@
-trigger-rally (0.6.4+dfsg-1) UNRELEASED; urgency=medium
+trigger-rally (0.6.4+dfsg-1) unstable; urgency=medium
 
   [ Bertrand Marc ]
   * Moved the package to Git.
   * debian/rules: do not delete configure and Jamconfig.in in the clean
     target, it prevents building with the new git setup.
+  * Override OPTIMS variable.
 
   [ Gianfranco Costamagna ]
   * debian/patches/813-config-path.patch, 811-flags.patch:
