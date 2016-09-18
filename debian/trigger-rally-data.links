@@ -1,5 +1,4 @@
 etc/trigger-rally.config.defs usr/share/games/trigger-rally/trigger-rally.config.defs
-usr/share/doc/trigger-rally-data/README.txt.gz usr/share/doc/trigger-rally-data/changelog.gz
 usr/share/pixmaps/trigger-22.png        /usr/share/icons/hicolor/22x22/apps/trigger-rally.png
 usr/share/pixmaps/trigger-24.png        /usr/share/icons/hicolor/24x24/apps/trigger-rally.png
 usr/share/pixmaps/trigger-32.png        /usr/share/icons/hicolor/32x32/apps/trigger-rally.png
