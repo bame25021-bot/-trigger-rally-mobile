@@ -1,3 +1,15 @@
+trigger-rally (0.6.4+dfsg-2) unstable; urgency=medium
+
+  * Remove link to README.txt.gz in debian/trigger-rally-data.links
+    (Closes: #838007).
+  * Properly remove obsolete conffile /etc/trigger.config.defs
+    (Closes: #838008).
+  * Modify debian/patches/verbose-build.patch to remove printf that BLHC does
+    not understand.
+  * Refresh debian/patches/disable-strip.patch.
+
+ -- Bertrand Marc <bmarc@debian.org>  Sun, 18 Sep 2016 17:51:46 +0200
+
 trigger-rally (0.6.4+dfsg-1) unstable; urgency=medium
 
   [ Bertrand Marc ]
