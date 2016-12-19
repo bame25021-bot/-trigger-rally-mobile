@@ -2,6 +2,7 @@ Author and licence info for files under data/ directory.
 
 GPL = GNU General Public License v2 or later ( http://www.gnu.org/licenses/gpl.txt )
 CC0 (PD) = Creative Commons Zero 1.0 Universal Public Domain Dedication ( http://creativecommons.org/publicdomain/zero/1.0/ )
+CCBY 3.0 = Creative Commons Attribution 3.0 Unported ( http://creativecommons.org/licenses/by/3.0/ )
 
 DATA OPTIMIZATION NOTICE:
 	Starting from version 0.6.4, the released game data is optimized for smaller size and faster loading.
@@ -83,6 +84,11 @@ Andrei Bondor
 	
 Andrei Bondor, Onsemeliot
 	textures/CodriverSigns/abon/* (CC0, PD)
+	
+Bleed - http://remusprites.carbonmade.com
+	textures/veg/brown-tree.png (CCBY 3.0), source: http://opengameart.org/content/tree-collection-v26-bleeds-game-art
+	textures/veg/fine-tree.png (CCBY 3.0), source: http://opengameart.org/content/tree-collection-v26-bleeds-game-art
+	
 
 Bruno "Fuddl" Kleinert, Andrei Bondor, Onsemeliot
 	plugins/map-banana.zip (unlicensed)
@@ -135,7 +141,10 @@ Iwan 'qubodup' Gabovitch, Onsemeliot
 	
 Jared Buckner, Onsemeliot
 	plugins/map-delta.zip (GPL)
-	
+
+Keistutis, Onsemeliot
+	textures/veg/bush-low.png (CC0) https://openclipart.org/detail/202745/bush
+
 kougloff, Iwan Gabovitch, Liviu Andronic
 	sounds/gear.wav (CC0, PD) source: http://www.freesound.org/people/kougloff/sounds/117558/
 
@@ -274,6 +283,7 @@ Onsemeliot
 	events/coy/undergrowth/mm.png (GPL)
 	events/coy/undergrowth/ss.png (GPL)
 	events/coy/undergrowth/t.png (GPL)
+	events/flood (GPL)
 	events/highstakes/crossing/c.png (GPL)
 	events/highstakes/crossing/f.png (GPL)
 	events/highstakes/crossing/h.png (GPL)
@@ -441,6 +451,7 @@ Onsemeliot
 	events/triggercup/warmup/mm.png (GPL)
 	events/triggercup/warmup/ss.png (GPL)
 	events/triggercup/warmup/t.png (GPL)
+	events/tight (GPL)
 	events/weird/china/c.png (GPL)
 	events/weird/china/h.png (GPL)
 	events/weird/china/mm.png (GPL)
@@ -521,6 +532,7 @@ Onsemeliot
 	maps/between/m.png (GPL)
 	maps/between/mm.png (GPL)
 	maps/between/ss.png (GPL)
+	maps/bitethedust/ (GPL)
 	maps/blunt/c.png (GPL)
 	maps/blunt/f.png (GPL)
 	maps/blunt/h.png (GPL)
@@ -546,7 +558,7 @@ Onsemeliot
 	maps/cracks/ss.png (GPL)
 	maps/crossmountain/mm.png (GPL)
 	maps/crossmountain/ss.png (GPL)
-	maps/darkbushes/* (GPL)
+	maps/darkbushes (GPL)
 	maps/deltarevised/c.png (GPL)
 	maps/deltarevised/f.png (GPL)
 	maps/deltarevised/h.png (GPL)
@@ -561,8 +573,8 @@ Onsemeliot
 	maps/dry/h.png (GPL)
 	maps/dry/mm.png (GPL)
 	maps/dry/ss.png (GPL)
-	maps/duned/* (GPL)
-	maps/dusty/* (GPL)
+	maps/duned (GPL)
+	maps/dusty (GPL)
 	maps/edge/c.png (GPL)
 	maps/edge/f.png (GPL)
 	maps/edge/h.png (GPL)
@@ -571,6 +583,7 @@ Onsemeliot
 	maps/edge/ss.png (GPL)
 	maps/eversnake/mm.png (GPL)
 	maps/eversnake/ss.png (GPL)
+	maps/fineline (GPL)
 	maps/forced/c.png (GPL)
 	maps/forced/f.png (GPL)
 	maps/forced/h.png (GPL)
@@ -616,6 +629,7 @@ Onsemeliot
 	maps/highland/mm.png (GPL)
 	maps/highland/ss.png (GPL)
 	maps/holiday (GPL)
+	maps/humid (GPL)
 	maps/iced/c.png (GPL)
 	maps/iced/h.png (GPL)
 	maps/iced/mm.png (GPL)
@@ -633,6 +647,8 @@ Onsemeliot
 	maps/kraut/h.png (GPL)
 	maps/kraut/mm.png (GPL)
 	maps/kraut/ss.png (GPL)
+	maps/lazyhills (GPL)
+	maps/leaves (GPL)
 	maps/littleisland/c.png (GPL)
 	maps/littleisland/f.png (GPL)
 	maps/littleisland/h.png (GPL)
@@ -652,6 +668,7 @@ Onsemeliot
 	maps/mudbath/m.png (GPL)
 	maps/mudbath/mm.png (GPL)
 	maps/mudbath/ss.png (GPL)
+	maps/narrowvalley/* (GPL)
 	maps/northern/c.png (GPL)
 	maps/northern/f.png (GPL)
 	maps/northern/h.png (GPL)
@@ -659,6 +676,7 @@ Onsemeliot
 	maps/northern/mm.png (GPL)
 	maps/northern/ss.png (GPL)
 	maps/northern/t.png (GPL)
+	maps/offgrid (GPL)
 	maps/offroad/c.jpg (GPL)
 	maps/offroad/f.png (GPL)
 	maps/offroad/h.png (GPL)
@@ -704,6 +722,7 @@ Onsemeliot
 	maps/quintessence/m.png (GPL)
 	maps/quintessence/mm.png (GPL)
 	maps/quintessence/ss.png (GPL)
+	maps/raw/ (GPL)
 	maps/redrock/c.png (GPL)
 	maps/redrock/f.png (GPL)
 	maps/redrock/h.png (GPL)
@@ -719,12 +738,15 @@ Onsemeliot
 	maps/ripe/h.png (GPL)
 	maps/ripe/ss.png (GPL)
 	maps/ripe/t.png (GPL)
+	maps/rural (GPL)
 	maps/rugged/c.png (GPL)
 	maps/rugged/h.png (GPL)
 	maps/rugged/mm.png (GPL)
 	maps/rugged/ss.png (GPL)
+	maps/sandstorm (GPL)
 	maps/serpentine/mm.png (GPL)
 	maps/serpentine/ss.png (GPL)
+	maps/shallow (GPL)
 	maps/smallswirl/mm.png (GPL)
 	maps/smallswirl/ss.png (GPL)
 	maps/snowlevel/mm.png (GPL)
@@ -766,6 +788,8 @@ Onsemeliot
 	maps/tropic/h.png (GPL)
 	maps/tropic/mm.png (GPL)
 	maps/tropic/ss.png (GPL)
+	maps/treeline (GPL)
+	maps/ulterior (GPL)
 	maps/unleashed/c.png (GPL)
 	maps/unleashed/f.png (GPL)
 	maps/unleashed/h.png (GPL)
@@ -809,14 +833,15 @@ Onsemeliot
 	maps/zone/m.png (GPL)
 	maps/zone/mm.png (GPL)
 	maps/zone/ss.png (GPL)
-	sounds/codriver/paula/*  (GPL)
-	sounds/codriver/tim/* (GPL)
+	sounds/codriver/paula  (GPL)
+	sounds/codriver/tim (GPL)
 	textures/button_next.png (CC0, PD)
 	textures/button_prev.png (CC0, PD)
 	textures/CodriverSigns/glossy/* (CC0, PD)
 	textures/CodriverSigns/plain/* (CC0, PD)
 	textures/CodriverSigns/white/* (CC0, PD)
 	textures/life_helmet.png (CC0, PD), source: https://openclipart.org/detail/172011/racing-helmet
+	textures/roadsigns/ (CC0, PD), raw material from: https://openclipart.org/search/?query=roadsigns
 	textures/sky/cloudy.png (GPL)
 	textures/sky/dark-blue.png (GPL)
 	textures/sky/dark-clouds.png (GPL)
@@ -841,12 +866,14 @@ Onsemeliot
 	textures/veg/mais.png (CC0, PD), source: http://opengameart.org/content/corn-resp-maize
 	textures/veg/olive-bush.png (CC0, PD)
 	textures/veg/palm-tree.png (CC0, PD)
+	textures/veg/palm-tree2.png (CC0, PD)
 	textures/veg/pear-tree.png (CC0, PD)
 	textures/veg/post.png (CC0, PD)
 	textures/veg/red-tree.png (CC0, PD)
 	textures/veg/snowy-tree.png (CC0, PD)
 	textures/veg/spruce.png (CC0, PD), source: https://openclipart.org/detail/227626/spruce
 	textures/veg/thick-leafes.png (CC0, PD)
+	textures/veg/thorn-bush.png (CC0, PD)
 	textures/veg/wide-tree.png (CC0, PD)
 	textures/water/black-water.png (CC0, PD)
 	textures/water/dark-ice-water.png (CC0, PD)
@@ -947,6 +974,9 @@ Onsemeliot, Andrei Bondor
 	maps/xerxes/xerxes.level (GPL)
 	maps/yearzero/yearzero.level (GPL)
 	maps/zone/zone.level (GPL)
+
+Rambo Tribble, Onsemeliot
+	textures/veg/fir.png (CC0) https://openclipart.org/detail/181473/douglas-fir
 	
 Pulp, Onsemeliot
 	plugins/map-pulp.zip (unlicenced)
