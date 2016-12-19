@@ -9,7 +9,7 @@ Build-Depends: debhelper (>= 10),
  libsdl2-image-dev,
  docbook-to-man,
  libglew-dev,
- libtinyxml-dev
+ libtinyxml2-dev
 Standards-Version: 3.9.8
 Uploaders: Stefan Potyra <sistpoty@ubuntu.com>,
  Barry deFreese <bdefreese@debian.org>,
