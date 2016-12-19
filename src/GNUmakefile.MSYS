@@ -1,5 +1,5 @@
 #
-# Trigger Rally GNUmakefile.MSYS for Dev-C++/MSYS users
+# Trigger Rally GNUmakefile.MSYS for MSYS2 users
 #
 # This is a watered-down version of the "real" GNUmakefile and it
 # doesn't support the `install` and `uninstall` targets.
@@ -10,9 +10,9 @@
 
 # standard GNU and custom variables
 DISTNAME        := trigger-rally
-DISTVER         := 0.6.4
+DISTVER         := 0.6.5
 DISTDIR         := $(DISTNAME)-$(DISTVER)
-DISTARC         := $(DISTDIR).zip
+DISTARC         := $(DISTDIR)-win32.zip
 TR_BINDIR       := ../bin
 TR_EXENAME      := trigger-rally.exe
 TR_EXEFILE      := $(TR_BINDIR)/$(TR_EXENAME)
@@ -22,11 +22,11 @@ TR_DLLFILES     :=                  \
     $(TR_BINDIR)/libjpeg-9.dll      \
     $(TR_BINDIR)/libphysfs.dll      \
     $(TR_BINDIR)/libpng16-16.dll    \
-    $(TR_BINDIR)/SDL.dll            \
-    $(TR_BINDIR)/SDL_image.dll      \
+    $(TR_BINDIR)/SDL2.dll           \
+    $(TR_BINDIR)/SDL2_image.dll     \
     $(TR_BINDIR)/zlib1.dll
-FMODAPIDIR      := /c/Program Files/FMOD SoundSystem/FMOD Studio API Windows/api/lowlevel
-PROJDIRS        := PEngine PSim TinyXML Trigger
+FMODAPIDIR      := /c/Program Files (x86)/FMOD SoundSystem/FMOD Studio API Windows/api/lowlevel
+PROJDIRS        := PEngine PSim TinyXML2 Trigger
 SRCFILES        := $(shell find $(PROJDIRS) -type f -name "*.cpp")
 OBJFILES        := $(patsubst %.cpp, %.o, $(SRCFILES))
 DEPFILES        := $(patsubst %.cpp, %.d, $(SRCFILES))
@@ -35,15 +35,16 @@ OPTIMS          ?= -march=native -mtune=native -Ofast
 MODENV          ?= -m32
 DMACROS         := -DNDEBUG -DWIN32 -DPACKAGE_VERSION=\"$(DISTVER)\"
 INCDIRS         :=                  \
-    -I"./include"                   \
-    -I"/local/include"              \
-    -I"$(FMODAPIDIR)/inc"
+    -I'./include'                   \
+    -I'/usr/local/include'          \
+    -I'$(FMODAPIDIR)/inc'
 LIBDIRS         :=                  \
-    -L"/local/lib"                  \
-    -L"$(FMODAPIDIR)/lib"
-CXXFLAGS        := -std=c++11 $(MODENV) $(WARNINGS) $(OPTIMS) $(DMACROS) $(INCDIRS)
-EXTRA_LIBS      := -lopengl32 -lglu32 -lglew32 -lSDL -lSDL_image -lphysfs -lfmod
-LDFLAGS         := $(MODENV) $(LIBDIRS) $(EXTRA_LIBS)
+    -L'/usr/local/lib'              \
+    -L'$(FMODAPIDIR)/lib'
+CXXFLAGS        += -std=c++11 $(MODENV) $(WARNINGS) $(OPTIMS)
+CPPFLAGS        += $(DMACROS) $(INCDIRS)
+EXTRA_LIBS      := -lmingw32 -lSDL2main -lopengl32 -lglu32 -lglew32 -lSDL2 -lSDL2_image -lphysfs -lfmod
+LDFLAGS         += $(MODENV) $(LIBDIRS) $(EXTRA_LIBS)
 
 #
 # phony targets, whose names aren't names of resulting files
@@ -69,9 +70,14 @@ build: printvars $(TR_EXEFILE) copydlls
 #
 printvars:
 	@printf "\ncurrent values of user-set variables:\n"
-	@printf "\tOPTIMS   ?= %s\n" "$(OPTIMS)"
-	@printf "\tMODENV   ?= %s\n" "$(MODENV)"
-	@printf "\tWARNINGS ?= %s\n" "$(WARNINGS)"
+	@printf "\tOPTIMS       ?= %s\n" "$(OPTIMS)"
+	@printf "\tMODENV       ?= %s\n" "$(MODENV)"
+	@printf "\tWARNINGS     ?= %s\n" "$(WARNINGS)"
+	@printf "\n"
+	@printf "resulting values of build variables:\n"
+	@printf "\tCXXFLAGS     += %s\n" "$(CXXFLAGS)"
+	@printf "\tCPPFLAGS     += %s\n" "$(CPPFLAGS)"
+	@printf "\tLDFLAGS      += %s\n" "$(LDFLAGS)"
 	@printf "\n"
 
 #
@@ -145,7 +151,7 @@ winclean:
 #
 %.o: %.cpp GNUmakefile.MSYS
 	@printf "%s\t%s -> %s\n" $(CXX) $< $@
-	@$(CXX) $(CXXFLAGS) -MMD -MP -c $< -o $@
+	@$(CXX) $(CXXFLAGS) $(CPPFLAGS) -MMD -MP -c $< -o $@
 
 #
 # the following targets handle the copying of .DLL files to the binary directory
@@ -160,22 +166,22 @@ $(TR_BINDIR)/fmod.dll:
 	@cp --verbose "$(FMODAPIDIR)/lib/fmod.dll" $(TR_BINDIR)
 
 $(TR_BINDIR)/glew32.dll:
-	@cp --verbose /local/bin/glew32.dll $(TR_BINDIR)
+	@cp --verbose /usr/local/bin/glew32.dll $(TR_BINDIR)
 
 $(TR_BINDIR)/libjpeg-9.dll:
-	@cp --verbose /local/bin/libjpeg-9.dll $(TR_BINDIR)
+	@cp --verbose /usr/local/bin/libjpeg-9.dll $(TR_BINDIR)
 
 $(TR_BINDIR)/libphysfs.dll:
-	@cp --verbose /local/bin/libphysfs.dll $(TR_BINDIR)
+	@cp --verbose /usr/local/bin/libphysfs.dll $(TR_BINDIR)
 
 $(TR_BINDIR)/libpng16-16.dll:
-	@cp --verbose /local/bin/libpng16-16.dll $(TR_BINDIR)
+	@cp --verbose /usr/local/bin/libpng16-16.dll $(TR_BINDIR)
 
-$(TR_BINDIR)/SDL.dll:
-	@cp --verbose /local/bin/SDL.dll $(TR_BINDIR)
+$(TR_BINDIR)/SDL2.dll:
+	@cp --verbose /usr/local/bin/SDL2.dll $(TR_BINDIR)
 
-$(TR_BINDIR)/SDL_image.dll:
-	@cp --verbose /local/bin/SDL_image.dll $(TR_BINDIR)
+$(TR_BINDIR)/SDL2_image.dll:
+	@cp --verbose /usr/local/bin/SDL2_image.dll $(TR_BINDIR)
 
 $(TR_BINDIR)/zlib1.dll:
-	@cp --verbose /local/bin/zlib1.dll $(TR_BINDIR)
+	@cp --verbose /usr/local/bin/zlib1.dll $(TR_BINDIR)
