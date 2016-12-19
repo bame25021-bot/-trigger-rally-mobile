@@ -1,3 +1,11 @@
+trigger-rally (0.6.5+dfsg-1) unstable; urgency=medium
+
+  * Team upload.
+  * New upstream version 0.6.5+dfsg.
+  * Switch to compat level 10.
+
+ -- Markus Koschany <apo@debian.org>  Mon, 19 Dec 2016 14:19:05 +0100
+
 trigger-rally (0.6.4+dfsg-2) unstable; urgency=medium
 
   * Remove link to README.txt.gz in debian/trigger-rally-data.links
