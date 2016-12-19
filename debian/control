@@ -6,7 +6,7 @@ Build-Depends: debhelper (>= 10),
  libopenal-dev,
  libalut-dev,
  libphysfs-dev,
- libsdl-image1.2-dev,
+ libsdl2-image-dev,
  docbook-to-man,
  libglew-dev,
  libtinyxml-dev
