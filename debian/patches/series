@@ -1,4 +1,3 @@
-20_system_tinyxml.patch
 813-config-path.patch
 811-flags.patch
 verbose-build.patch
