@@ -23,7 +23,7 @@ MANPAGES=debian/trigger-rally.6
 $(MANPAGES): $(addsuffix .sgml,$(MANPAGES))
 	docbook-to-man $< > $@
 
-override_dh_installman: $(MANPAGES)
+override_dh_installman-arch: $(MANPAGES)
 	dh_installman $(MANPAGES)
 
 override_dh_auto_clean:
