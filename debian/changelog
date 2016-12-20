@@ -1,3 +1,12 @@
+trigger-rally (0.6.5+dfsg-2) unstable; urgency=medium
+
+  * Team upload.
+  * debian/rules: Install manpages only with the architecture-dependent
+    dh_installman target. Thanks to Ben Longbons for the report.
+    This error was exposed by building source-only packages. (Closes: #848824)
+
+ -- Markus Koschany <apo@debian.org>  Tue, 20 Dec 2016 01:00:50 +0100
+
 trigger-rally (0.6.5+dfsg-1) unstable; urgency=medium
 
   * Team upload.
