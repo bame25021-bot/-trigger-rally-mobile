@@ -6,7 +6,7 @@
   <!-- Please adjust the date whenever revising the manpage. -->
   <!ENTITY dhdate      "<date>Februar 16, 2006</date>">
   <!ENTITY dhsection   "<manvolnum>6</manvolnum>">
-  <!ENTITY dhemail     "<email>&lt;sistpoty@ubuntu.com&gt;</email>">
+  <!ENTITY dhemail     "<email>&lt;stefan@potyra.de&gt;</email>">
   <!ENTITY dhusername  "Stefan Potyra">
   <!ENTITY dhucpackage "<refentrytitle>TRIGGER</refentrytitle>">
   <!ENTITY dhpackage   "trigger">

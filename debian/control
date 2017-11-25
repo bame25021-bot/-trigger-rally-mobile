@@ -11,7 +11,7 @@ Build-Depends: debhelper (>= 10),
  libglew-dev,
  libtinyxml2-dev
 Standards-Version: 3.9.8
-Uploaders: Stefan Potyra <sistpoty@ubuntu.com>,
+Uploaders: Stefan Potyra <stefan@potyra.de>,
  Barry deFreese <bdefreese@debian.org>,
  Bertrand Marc <bmarc@debian.org>
 Homepage: http://sourceforge.net/projects/trigger-rally
