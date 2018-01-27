@@ -1,3 +1,4 @@
 verbose-build.patch
 disable-strip.patch
 20_system_tinyxml.patch
+libxml2-6.0.0.patch

@@ -1,0 +1,31 @@
+Description: Fix FTBFS with tinyxml2 6.0.0. 
+   It looks like "GetErrorStr1" and "GetErrorStr2" were replaced by "ErrorStr"
+   Fix inspired by https://bitbucket.org/osrf/gazebo/commits/be154a72c765abd6d9517c04cd46c96870edf5c2?at=gazebo8
+Author: Peter Michael Green <plugwash@debian.org>
+
+Index: trigger-rally-0.6.5+dfsg/src/PEngine/util.cpp
+===================================================================
+--- trigger-rally-0.6.5+dfsg.orig/src/PEngine/util.cpp
++++ trigger-rally-0.6.5+dfsg/src/PEngine/util.cpp
+@@ -231,7 +231,7 @@ XMLElement *PUtil::loadRootElement(XMLDo
+   XMLElement *rootelem = doc.FirstChildElement(rootName);
+   if (!rootelem) {
+     PUtil::outLog() << "Load failed: TinyXML error" << std::endl;
+-    PUtil::outLog() << "TinyXML: " << doc.GetErrorStr1() << ", " << doc.GetErrorStr2() << std::endl;
++    PUtil::outLog() << "TinyXML: " << doc.ErrorStr() << std::endl;
+     return nullptr;
+   }
+ 
+Index: trigger-rally-0.6.5+dfsg/src/Trigger/main.cpp
+===================================================================
+--- trigger-rally-0.6.5+dfsg.orig/src/Trigger/main.cpp
++++ trigger-rally-0.6.5+dfsg/src/Trigger/main.cpp
+@@ -498,7 +498,7 @@ void MainApp::loadConfig()
+   XMLElement *rootelem = PUtil::loadRootElement(xmlfile, cfgfilename, "config");
+   if (!rootelem) {
+     PUtil::outLog() << "Error: Couldn't load configuration file" << std::endl;
+-    PUtil::outLog() << "TinyXML: " << xmlfile.GetErrorStr1() << ", " << xmlfile.GetErrorStr2() << std::endl;
++    PUtil::outLog() << "TinyXML: " << xmlfile.ErrorStr() << std::endl;
+     PUtil::outLog() << "Your data paths are probably not set up correctly" << std::endl;
+     throw MakePException ("Boink");
+   }
