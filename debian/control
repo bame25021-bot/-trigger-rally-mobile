@@ -10,7 +10,7 @@ Build-Depends: debhelper (>= 11),
  docbook-to-man,
  libglew-dev,
  libtinyxml2-dev
-Standards-Version: 3.9.8
+Standards-Version: 4.1.3
 Uploaders: Stefan Potyra <stefan@potyra.de>,
  Barry deFreese <bdefreese@debian.org>,
  Bertrand Marc <bmarc@debian.org>
