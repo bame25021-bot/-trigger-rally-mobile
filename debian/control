@@ -15,9 +15,8 @@ Uploaders: Stefan Potyra <stefan@potyra.de>,
  Barry deFreese <bdefreese@debian.org>,
  Bertrand Marc <bmarc@debian.org>
 Homepage: http://sourceforge.net/projects/trigger-rally
-Vcs-Git: https://anonscm.debian.org/git/pkg-games/trigger-rally.git
-Vcs-Browser: https://anonscm.debian.org/cgit/pkg-games/trigger-rally.git
-
+Vcs-Git: https://salsa.debian.org/games-team/trigger-rally.git
+Vcs-Browser: https://salsa.debian.org/games-team/trigger-rally
 
 Package: trigger-rally
 Architecture: any
