@@ -1,5 +1,2 @@
-version=3
-
-#http://www.positro.net/trigger/download.php trigger-0\.(.*)-src\.tar\.bz2
-#http://files.scapecaster.com/posit/trigger-(\d+\..+)-src\.tar\.bz2
-opts=dversionmangle=s/\+dfsg// http://sf.net/trigger-rally/trigger-rally-(\d\S*)\.(?:tgz|tbz|txz|(?:tar\.(?:gz|bz2|xz)))
+version=4
+opts=dversionmangle=auto http://sf.net/@PACKAGE@/@PACKAGE@@ANY_VERSION@(?:\.(?:tar\.xz|tar\.bz2|tar\.gz|tgz|tbz|txz))
