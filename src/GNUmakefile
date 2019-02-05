@@ -4,7 +4,7 @@
 
 # standard GNU and custom variables
 DISTNAME        := trigger-rally
-DISTVER         := 0.6.5
+DISTVER         := 0.6.6
 DISTDIR         := $(DISTNAME)-$(DISTVER)
 DISTARC         := $(DISTDIR).tar.gz
 TR_EXENAME      := trigger-rally
@@ -17,17 +17,17 @@ TR_CFGFILE      := $(TR_BINDIR)/$(TR_CFGNAME)
 TR_DATAFILES    := $(shell cd $(TR_DATADIR); find * -type f)
 TR_DOCFILES     := $(shell cd $(TR_DOCDIR); find * -type f)
 PROJDIRS        := PEngine PSim TinyXML2 Trigger
-SRCFILES        := $(shell find $(PROJDIRS) -type f -name "*.cpp")
+SRCFILES        := $(sort $(shell find $(PROJDIRS) -type f -name "*.cpp"))
 OBJFILES        := $(patsubst %.cpp, %.o, $(SRCFILES))
 DEPFILES        := $(patsubst %.cpp, %.d, $(SRCFILES))
 WARNINGS        ?= -Wall -Wextra -pedantic
 OPTIMS          ?= -march=native -mtune=native -Ofast
 DMACROS         := -DNDEBUG -DUNIX -DPACKAGE_VERSION=\"$(DISTVER)\"
 INCDIRS         := -I'./include'
-CXXFLAGS        += -std=c++11 $(WARNINGS) $(OPTIMS)
-CPPFLAGS        += $(DMACROS) $(INCDIRS)
+CXXFLAGS        ?= -std=c++11 $(WARNINGS) $(OPTIMS)
+CPPFLAGS        ?= $(DMACROS) $(INCDIRS)
 EXTRA_LIBS      := -lSDL2main -lGL -lGLU -lGLEW -lSDL2 -lSDL2_image -lphysfs -lopenal -lalut -lpthread
-LDFLAGS         += $(EXTRA_LIBS)
+LDFLAGS         ?= $(EXTRA_LIBS)
 INSTALL_PROGRAM := install --mode=0755
 INSTALL_DATA    := install --mode=0644
 
@@ -70,9 +70,9 @@ printvars:
 	@printf "\tWARNINGS     ?= %s\n" "$(WARNINGS)"
 	@printf "\n"
 	@printf "resulting values of build variables:\n"
-	@printf "\tCXXFLAGS     += %s\n" "$(CXXFLAGS)"
-	@printf "\tCPPFLAGS     += %s\n" "$(CPPFLAGS)"
-	@printf "\tLDFLAGS      += %s\n" "$(LDFLAGS)"
+	@printf "\tCXXFLAGS     ?= %s\n" "$(CXXFLAGS)"
+	@printf "\tCPPFLAGS     ?= %s\n" "$(CPPFLAGS)"
+	@printf "\tLDFLAGS      ?= %s\n" "$(LDFLAGS)"
 	@printf "\n"
 
 # installs the software (executable, data files and documentation)
@@ -82,10 +82,10 @@ install: installdirs build
 	@$(INSTALL_DATA) "$(TR_CFGFILE)" "$(DESTDIR)$(bindir)"
 	@for file in $(TR_DATAFILES); do \
 		$(INSTALL_DATA) -D "$(TR_DATADIR)/$$file" "$(DESTDIR)$(datadir)/$(DISTNAME)/$$file"; \
-		done;
+		done
 	@for file in $(TR_DOCFILES); do \
 		$(INSTALL_DATA) -D "$(TR_DOCDIR)/$$file" "$(DESTDIR)$(docdir)/$$file"; \
-		done;
+		done
 	@printf "install [%s] end\n\n" "$(DISTNAME)"
 
 # deletes the software (executable, data files and documentation)
@@ -123,7 +123,7 @@ $(TR_EXEFILE): $(OBJFILES)
 	@printf "%s" $(CXX)
 	@for file in $(OBJFILES); do \
 		printf "\t%s\n" $$file; \
-		done;
+		done
 	@printf "\t-> %s\n" $@
 	@$(CXX) -o $@ $(OBJFILES) $(LDFLAGS)
 	@printf "strip\t%s\n" $@

@@ -4,7 +4,10 @@
 // Copyright 2004-2006 Jasmine Langridge, jas@jareiko.net
 // License: GPL version 2 (see included gpl.txt)
 
+#ifndef VMATHH
+#define VMATHH
 
+#include <cstdlib>
 #include <math.h>
 
 
@@ -290,8 +293,10 @@ public:
   }
 };
 
-// this plane class is of form (x,y,z) . normal + offset = 0
-// ie, increasing offset moves plane backwards along its normal
+/// @brief class storing a plane
+/// @details this plane class is of form (x,y,z) . normal + offset = 0
+///          ie, increasing offset moves plane backwards along its normal
+///
 template<class T>
 class plane
 {
@@ -313,6 +318,9 @@ public:
   }
 };
 
+///
+/// @brief class storing a 4x4 matrix
+///
 template<class T>
 class mat44
 {
@@ -431,6 +439,9 @@ public:
 };
 
 
+///
+/// @brief class storing a quaternion
+///
 template <class T>
 class quat {
 public:
@@ -653,4 +664,4 @@ template<class T> inline T intersect_plane_ray(const plane<T> &pln, const vec3<T
 }
 
 
-
+#endif

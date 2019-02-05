@@ -6,6 +6,7 @@
 
 
 #include "pengine.h"
+#include "physfs_utils.h"
 
 #ifdef WIN32
 #define WIN32_LEAN_AND_MEAN
@@ -136,7 +137,7 @@ int PApp::run(int argc, char *argv[])
   
   if (PHYSFS_init((argc >= 1) ? argv[0] : nullptr) == 0) {
     PUtil::outLog() << "PhysFS failed to initialise" << std::endl;
-    PUtil::outLog() << "PhysFS: " << PHYSFS_getLastError() << std::endl;
+    PUtil::outLog() << "PhysFS: " << physfs_getErrorString() << std::endl;
     return 1;
   }
   
@@ -145,60 +146,31 @@ int PApp::run(int argc, char *argv[])
   {
     std::string lsdbuff;
     
-    lsdbuff = (std::string)PHYSFS_getUserDir();
+    lsdbuff = physfs_getDir();
     
-    // this is a hack because PhysFS doesn't appear to live
-    // up to its claim of creating the WriteDir if necessary.
-    // set write dir to home, create ~/.whatever, then change
-    // over to that dir.
-    
-#if 1
-    PUtil::outLog() << "Set writable user directory to \"" << lsdbuff << "\"" << std::endl;
+    PUtil::outLog() << "Setting writable user directory to \"" << lsdbuff << "\"" << std::endl;
     
     if (PHYSFS_setWriteDir(lsdbuff.c_str()) == 0) {
       PUtil::outLog() << "Failed to set PhysFS writable directory to \"" << lsdbuff << "\"" << std::endl
-          << "PhysFS: " << PHYSFS_getLastError() << std::endl;
-    }
-    
-    if (PHYSFS_mkdir(appname.c_str()) == 0) {
-      PUtil::outLog() << "Failed to create directory \"" << appname << "\"" << std::endl
-          << "PhysFS: " << PHYSFS_getLastError() << std::endl;
-    }
-#endif
-    
-    lsdbuff += appname;
-    
-    PUtil::outLog() << "Reset writable user directory to \"" << lsdbuff << "\"" << std::endl;
-    
-    if (PHYSFS_setWriteDir(lsdbuff.c_str()) == 0) {
-      PUtil::outLog() << "Failed to set PhysFS writable directory to \"" << lsdbuff << "\"" << std::endl
-          << "PhysFS: " << PHYSFS_getLastError() << std::endl;
+          << "PhysFS: " << physfs_getErrorString() << std::endl;
     }
     
     if (PHYSFS_mkdir("/players") == 0)
     {
         PUtil::outLog() << "Failed to create directory \"/players\"" << std::endl
-            << "PhysFS: " << PHYSFS_getLastError() << std::endl;
+            << "PhysFS: " << physfs_getErrorString() << std::endl;
     }
-    
-    // Adding "." to the search path seems to add more trouble than it's worth
-#if 0
-    if (PHYSFS_addToSearchPath(".", 1) == 0) {
-      PUtil::outLog() << "Failed to add PhysFS search directory \".\"" << std::endl
-          << "PhysFS: " << PHYSFS_getLastError() << std::endl;
-    }
-#endif
     
     std::string basedir = PHYSFS_getBaseDir();
     PUtil::outLog() << "Application base directory \"" << basedir << '\"' << std::endl;
-    if (PHYSFS_addToSearchPath(basedir.c_str(), 1) == 0) {
+    if (PHYSFS_mount(basedir.c_str(), NULL, 1) == 0) {
       PUtil::outLog() << "Failed to add PhysFS search directory \"" << basedir << "\"" << std::endl
-          << "PhysFS: " << PHYSFS_getLastError() << std::endl;
+          << "PhysFS: " << physfs_getErrorString() << std::endl;
     }
     
-    if (PHYSFS_addToSearchPath(lsdbuff.c_str(), 1) == 0) {
+    if (PHYSFS_mount(lsdbuff.c_str(), NULL, 1) == 0) {
       PUtil::outLog() << "Failed to add PhysFS search directory \"" << lsdbuff << "\"" << std::endl
-          << "PhysFS: " << PHYSFS_getLastError() << std::endl;
+          << "PhysFS: " << physfs_getErrorString() << std::endl;
     }
 
     // we run MainApp::config() here in order to add data dirs to PhysFS search path
@@ -211,7 +183,9 @@ int PApp::run(int argc, char *argv[])
         PUtil::outLog() << "Config failed: " << e.what() << std::endl;
         
         if (PHYSFS_deinit() == 0)
-            PUtil::outLog() << "PhysFS: " << PHYSFS_getLastError() << std::endl;
+        {
+            PUtil::outLog() << "PhysFS: " << physfs_getErrorString() << std::endl;
+        }
 
         return 1;
     }
@@ -220,20 +194,20 @@ int PApp::run(int argc, char *argv[])
     std::list<std::string> zipfiles = PUtil::findFiles("", ".zip");
     
     for (std::list<std::string>::iterator i = zipfiles.begin();
-      i != zipfiles.end(); i++) {
+      i != zipfiles.end(); ++i) {
       
       const char *realpath = PHYSFS_getRealDir(i->c_str());
       
       if (realpath) {
         std::string fullpath = (std::string)realpath + *i;
         
-        if (PHYSFS_addToSearchPath(fullpath.c_str(), 1) == 0) {
+        if (PHYSFS_mount(fullpath.c_str(), NULL, 1) == 0) {
           PUtil::outLog() << "Failed to add archive \"" << fullpath << "\"" << std::endl
-              << "PhysFS: " << PHYSFS_getLastError() << std::endl;
+              << "PhysFS: " << physfs_getErrorString() << std::endl;
         }
       } else {
         PUtil::outLog() << "Failed to find path of archive \"" << *i << "\"" << std::endl
-            << "PhysFS: " << PHYSFS_getLastError() << std::endl;
+            << "PhysFS: " << physfs_getErrorString() << std::endl;
       }
     }
   }
@@ -331,7 +305,7 @@ int PApp::run(int argc, char *argv[])
     PUtil::outLog() << "Try changing your video settings in trigger-rally.config" << std::endl;
     SDL_Quit();
     if (PHYSFS_deinit() == 0) {
-      PUtil::outLog() << "PhysFS: " << PHYSFS_getLastError() << std::endl;
+      PUtil::outLog() << "PhysFS: " << physfs_getErrorString() << std::endl;
     }
     return 1;
   }
@@ -346,8 +320,9 @@ int PApp::run(int argc, char *argv[])
         SDL_Quit();
 
         if (PHYSFS_deinit() == 0)
-            PUtil::outLog() << "PhysFS: " << PHYSFS_getLastError() << std::endl;
-
+		{
+            PUtil::outLog() << "PhysFS: " << physfs_getErrorString() << std::endl;
+		}
         return 1;
     }
   
@@ -367,7 +342,7 @@ int PApp::run(int argc, char *argv[])
       SDL_DestroyWindow(screen);
       SDL_Quit();
       if (PHYSFS_deinit() == 0) {
-        PUtil::outLog() << "PhysFS: " << PHYSFS_getLastError() << std::endl;
+        PUtil::outLog() << "PhysFS: " << physfs_getErrorString() << std::endl;
       }
       return 1;
     }
@@ -404,7 +379,7 @@ int PApp::run(int argc, char *argv[])
     SDL_DestroyWindow(screen);
     SDL_Quit();
     if (PHYSFS_deinit() == 0) {
-      PUtil::outLog() << "PhysFS: " << PHYSFS_getLastError() << std::endl;
+      PUtil::outLog() << "PhysFS: " << physfs_getErrorString() << std::endl;
     }
     return 1;
   }
@@ -466,7 +441,7 @@ int PApp::run(int argc, char *argv[])
 
     if (PHYSFS_deinit() == 0)
     {
-      PUtil::outLog () << "PhysFS: " << PHYSFS_getLastError() << std::endl;
+      PUtil::outLog () << "PhysFS: " << physfs_getErrorString() << std::endl;
     }
 
     return 1;
@@ -492,7 +467,7 @@ int PApp::run(int argc, char *argv[])
     SDL_Quit();
 
     if (PHYSFS_deinit() == 0) {
-      PUtil::outLog() << "PhysFS: " << PHYSFS_getLastError() << std::endl;
+      PUtil::outLog() << "PhysFS: " << physfs_getErrorString() << std::endl;
     }
 
     return 1;
@@ -730,12 +705,12 @@ int PApp::run(int argc, char *argv[])
         PUtil::outLog() << "Writing screenshot \"" << filename << "\"" << std::endl;
         PHYSFS_file* pfile = PHYSFS_openWrite(filename);
         if (pfile) {
-          PHYSFS_write(pfile, buff, sizeof (char), strlen(buff));
-          PHYSFS_write(pfile, data1, sizeof (char), cx*cy*3);
+          physfs_write(pfile, buff, sizeof(char), strlen(buff));
+          physfs_write(pfile, data1, sizeof(char), cx*cy*3);
           PHYSFS_close(pfile);
         } else {
           PUtil::outLog() << "Screenshot write failed" << std::endl;
-          PUtil::outLog() << "PhysFS: " << PHYSFS_getLastError() << std::endl;
+          PUtil::outLog() << "PhysFS: " << physfs_getErrorString() << std::endl;
         }
         delete[] data1;
         screenshot_requested = false;
@@ -768,7 +743,7 @@ int PApp::run(int argc, char *argv[])
   best_times.savePlayer();
   
   if (PHYSFS_deinit() == 0) {
-    PUtil::outLog() << "PhysFS: " << PHYSFS_getLastError() << std::endl;
+    PUtil::outLog() << "PhysFS: " << physfs_getErrorString() << std::endl;
   }
   
   PUtil::outLog() << "Shutdown complete" << std::endl;
@@ -788,7 +763,7 @@ void PApp::drawModel(PModel &model)
 {
   for (std::vector<PMesh>::iterator mesh = model.mesh.begin();
     mesh != model.mesh.end();
-    mesh++) {
+    ++mesh) {
     if (!mesh->effect)
       mesh->effect = getSSEffect().loadEffect(mesh->fxname);
 
