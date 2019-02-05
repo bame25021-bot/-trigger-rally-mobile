@@ -9,7 +9,7 @@
 
 # standard GNU and custom variables
 DISTNAME        := trigger-rally
-DISTVER         := 0.6.5
+DISTVER         := 0.6.6
 DISTDIR         := $(DISTNAME)-$(DISTVER)
 DISTARC         := $(DISTDIR)-win64.zip
 TR_BINDIR       := ../bin
@@ -26,7 +26,7 @@ TR_DLLFILES     :=                  \
     $(TR_BINDIR)/zlib1.dll
 FMODAPIDIR      := /c/Program Files (x86)/FMOD SoundSystem/FMOD Studio API Windows/api/lowlevel
 PROJDIRS        := PEngine PSim TinyXML2 Trigger
-SRCFILES        := $(shell find $(PROJDIRS) -type f -name "*.cpp")
+SRCFILES        := $(sort $(shell find $(PROJDIRS) -type f -name "*.cpp"))
 OBJFILES        := $(patsubst %.cpp, %.o, $(SRCFILES))
 DEPFILES        := $(patsubst %.cpp, %.d, $(SRCFILES))
 WARNINGS        ?= -Wall -Wextra -pedantic
@@ -40,10 +40,10 @@ INCDIRS         :=                  \
 LIBDIRS         :=                  \
     -L'/usr/local/lib'              \
     -L'$(FMODAPIDIR)/lib'
-CXXFLAGS        += -std=c++11 $(MODENV) $(WARNINGS) $(OPTIMS)
-CPPFLAGS        += $(DMACROS) $(INCDIRS)
+CXXFLAGS        ?= -std=c++11 $(MODENV) $(WARNINGS) $(OPTIMS)
+CPPFLAGS        ?= $(DMACROS) $(INCDIRS)
 EXTRA_LIBS      := -lmingw32 -lSDL2main -lopengl32 -lglu32 -lglew32 -lSDL2 -lSDL2_image -lphysfs -lfmod64
-LDFLAGS         += $(MODENV) $(LIBDIRS) $(EXTRA_LIBS)
+LDFLAGS         ?= -static-libgcc -static-libstdc++ $(MODENV) $(LIBDIRS) $(EXTRA_LIBS) -Wl,-Bstatic -lwinpthread
 
 #
 # phony targets, whose names aren't names of resulting files
@@ -74,9 +74,9 @@ printvars:
 	@printf "\tWARNINGS     ?= %s\n" "$(WARNINGS)"
 	@printf "\n"
 	@printf "resulting values of build variables:\n"
-	@printf "\tCXXFLAGS     += %s\n" "$(CXXFLAGS)"
-	@printf "\tCPPFLAGS     += %s\n" "$(CPPFLAGS)"
-	@printf "\tLDFLAGS      += %s\n" "$(LDFLAGS)"
+	@printf "\tCXXFLAGS     ?= %s\n" "$(CXXFLAGS)"
+	@printf "\tCPPFLAGS     ?= %s\n" "$(CPPFLAGS)"
+	@printf "\tLDFLAGS      ?= %s\n" "$(LDFLAGS)"
 	@printf "\n"
 
 #
@@ -106,7 +106,7 @@ $(TR_EXEFILE): $(OBJFILES)
 	@printf "%s" $(CXX)
 	@for file in $(OBJFILES); do \
 		printf "\t%s\n" $$file; \
-		done;
+		done
 	@printf "\t-> %s\n" $@
 	@$(CXX) -o $@ $(OBJFILES) $(LDFLAGS)
 	@printf "strip\t%s\n" $@

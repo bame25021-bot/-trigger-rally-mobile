@@ -710,7 +710,7 @@ public:
     ///  in the terrain.
     /// @note The height component Z is ignored.
     /// @todo Should remove paranoid clampings?
-    /// @todo Should actually measure performance of float vs int.
+    /// @todo Should actually measure performance of float vs int. (int should be intrinsecally faster)
     /// @param [in] pos   Position in the terrain.
     /// @returns Terrain type.
     ///
@@ -767,6 +767,9 @@ public:
         return PUtil::decideRoadSurface(temp);
     }
 
+  ///
+  /// @brief get the information about a contact point (its coordinates and normal) with the ground
+  ///
   void getContactInfo(ContactInfo &tci) {
     float x = tci.pos.x * scale_hz_inv;
     int xi = (int)x;

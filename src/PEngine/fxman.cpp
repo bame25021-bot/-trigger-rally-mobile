@@ -6,10 +6,10 @@
 
 
 #include "pengine.h"
+#include "physfs_utils.h"
 
-
+// @todo: what these two global things are?
 fx_renderstate_s def_rs;
-
 
 int max_tex_units;
 
@@ -64,7 +64,7 @@ PEffect *PSSEffect::loadEffect(const std::string &name)
   return fx;
 }
 
-
+// ???
 #define con_printf(...)
 
 
@@ -99,9 +99,10 @@ PEffect::PEffect(const std::string &filename)
 /*! Load an OBJ's MTL file as the effect definition.
  * \note: It just create a default PEffect using the material first texture,
  *        ignoring all material real things (unused by the renderer, btw) */
+#define BUF_SIZE 1024
 void PEffect::loadMTL(const std::string &filename)
 {
-   char buff[1000];             /**< File buffer */
+   char buff[BUF_SIZE];             /**< File buffer */
    PHYSFS_file* pfile;          /**< The real .obj file */
    std::string tok;             /**< Readed token from line */
    std::string value;           /**< Readed value from line */
@@ -121,13 +122,13 @@ void PEffect::loadMTL(const std::string &filename)
    if(pfile == nullptr)
    {
       con_printf("Cannot find effect file \"%s\"\n",filename);
-      throw MakePException ("PhysFS: " + PHYSFS_getLastError());
+      throw MakePException ("PhysFS: " + physfs_getErrorString());
    }
 
    name = filename;
    
    /* Loop throught all file */
-   while(PUtil::fgets2(buff,1000,pfile))
+   while(PUtil::fgets2(buff,BUF_SIZE,pfile))
    {
       if(PUtil::getToken(buff, tok, value))
       {
@@ -176,331 +177,648 @@ void PEffect::loadMTL(const std::string &filename)
    /* Done! */
    PHYSFS_close(pfile);
 }
+#undef BUF_SIZE
 
 void PEffect::loadFX(const std::string &filename)
 {
-  if (PUtil::isDebugLevel(DEBUGLEVEL_TEST))
-    PUtil::outLog() << "Loading fx shader \"" << filename << "\"" << std::endl;
+	if (PUtil::isDebugLevel(DEBUGLEVEL_TEST))
+		PUtil::outLog() << "Loading fx shader \"" << filename << "\"" << std::endl;
 
-  unload();
+	// unload eventual previous loaded effect
+	unload();
 
-  //FILE *file = fopen(filename.c_str(),"rb");
-  PHYSFS_file *pfile = PHYSFS_openRead(filename.c_str());
-  if (pfile == nullptr) {
-    con_printf("Cannot find effect file \"%s\"\n",filename);
-    throw MakePException ("PhysFS: " + PHYSFS_getLastError());
-  }
-  
-  name = filename;
+	// open file
+	PHYSFS_file *pfile = PHYSFS_openRead(filename.c_str());
+	if (pfile == nullptr)
+	{
+		con_printf("Cannot find effect file \"%s\"\n",filename);
+		throw MakePException ("PhysFS: " + physfs_getErrorString());
+	}
+	
+	// set the name
+	name = filename;
 
-  int leng = PHYSFS_fileLength(pfile);
-
-  char *source = new char [leng+1];
-  
-  PHYSFS_read(pfile, source, sizeof (char), leng);
-  PHYSFS_close(pfile);
-
-  source[leng] = '\0';
-
+	// we'll create a string storing the whole file
+	int leng = PHYSFS_fileLength(pfile);
+	char *source = new char[leng+1];
+	physfs_read(pfile, source, sizeof(char), leng);
+	source[leng] = '\0';
+	
+	// close file since we have everything in char *source
+	PHYSFS_close(pfile);
 
 #define SKIPWHITESPACE \
-  while (*scan == ' ' || *scan == '\t' || *scan == '\n' || *scan == '\r') { \
-    if (*scan == '\n') linec++; \
-    scan++; \
-  }
+{ \
+	while (*scan == ' ' || *scan == '\t' || *scan == '\n' || *scan == '\r') { \
+		if (*scan == '\n') linec++; \
+		scan++; \
+	} \
+}
 
 #define READTOKEN \
-  token = buff1; \
-  if (*scan == '\"') { \
-    scan++; \
-    while ((*scan) && (*scan != '\"')) { \
-      *(token++) = *(scan++); \
-    } *token = '\0'; token = buff1; scan++; \
-  } else { \
-    while ((*scan >= 'a' && *scan <= 'z') || \
-    (*scan >= 'A' && *scan <= 'Z') || \
-    (*scan >= '0' && *scan <= '9') || \
-    (*scan == '_')) { \
-      *(token++) = *(scan++); \
-    } *token = '\0'; token = buff1; \
-  }
+{ \
+	token = buff1; \
+	if (*scan == '\"') { \
+		scan++; \
+		while ((*scan) && (*scan != '\"')) { \
+			*(token++) = *(scan++); \
+		} *token = '\0'; token = buff1; scan++; \
+	} else { \
+		while ((*scan >= 'a' && *scan <= 'z') || \
+			(*scan >= 'A' && *scan <= 'Z') || \
+			(*scan >= '0' && *scan <= '9') || \
+			(*scan == '_')) { \
+			*(token++) = *(scan++); \
+		} *token = '\0'; token = buff1; \
+	} \
+}
 
 #define READNUMERICALTOKEN \
-  token = buff1; \
-  while ((*scan >= '0' && *scan <= '9') || \
-  (*scan == '-' || *scan == '.')) { \
-    *(token++) = *(scan++); \
-  } *token = '\0'; token = buff1;
+{ \
+	token = buff1; \
+	while ((*scan >= '0' && *scan <= '9') || \
+	(*scan == '-' || *scan == '.')) \
+	{ \
+		*(token++) = *(scan++); \
+	} \
+	*token = '\0'; \
+	token = buff1; \
+}
 
-  char buff1[512];
-  char *scan = (char*)source;
-  char *token;
-  char detail[512] = "parse error";
+#define FAILURE \
+{ \
+	parseerror = true; \
+	break; \
+}
 
-  int linec = 1;
-  bool parseerror = false;
-
-  while (1) {
-    SKIPWHITESPACE; if (!*scan) break;
-
-    READTOKEN; if (!*scan) { parseerror = true; break; }
-
-    if (!strcmp(token, "texture")) {
-      tex.push_back(fx_texture_s());
-      fx_texture_s *curtex = &tex.back();
-      
-      curtex->texobject = nullptr;
-
-      SKIPWHITESPACE; if (!*scan) { parseerror = true; break; }
-
-      READTOKEN; if (!*scan) { parseerror = true; break; }
-      curtex->name = token;
-
-      SKIPWHITESPACE; if (!*scan) { parseerror = true; break; }
-      if (*scan != '{') { parseerror = true; break; }
-      scan++;
-
-      while (1) {
-        SKIPWHITESPACE; if (!*scan) { parseerror = true; break; }
-        if (*scan == '}') { scan++; break; }
-
-        READTOKEN; if (!*scan) { parseerror = true; break; }
-
-        // type = [ TEX_2D | TEX_3D | TEX_CUBE ];
-        if (!strcmp(token, "type")) {
-          SKIPWHITESPACE; if (!*scan) { parseerror = true; break; }
-          if (*scan != '=') { parseerror = true; break; }
-          scan++;
-          SKIPWHITESPACE; if (!*scan) { parseerror = true; break; }
-          READTOKEN; if (!*scan) { parseerror = true; break; }
-          if (!strcmp(token,"TEX_2D")) curtex->type = GL_TEXTURE_2D;
-          else if (!strcmp(token,"TEX_3D")) curtex->type = GL_TEXTURE_3D;
-          else if (!strcmp(token,"TEX_CUBE")) curtex->type = GL_TEXTURE_CUBE_MAP;
-          else { parseerror = true; break; }
-          SKIPWHITESPACE; if (!*scan) { parseerror = true; break; }
-          if (*scan != ';') { parseerror = true; break; }
-          scan++;
-        } else
-        // src = "blah.png";
-        if (!strcmp(token, "src")) {
-          SKIPWHITESPACE; if (!*scan) { parseerror = true; break; }
-          if (*scan != '=') { parseerror = true; break; }
-          scan++;
-          SKIPWHITESPACE; if (!*scan) { parseerror = true; break; }
-          READTOKEN; if (!*scan) { parseerror = true; break; }
-          curtex->filename = PUtil::assemblePath(token, filename);
-          SKIPWHITESPACE; if (!*scan) { parseerror = true; break; }
-          if (*scan != ';') { parseerror = true; break; }
-          scan++;
-        } else {
-          parseerror = true; break;
-        }
-      }
-    } else
-    if (!strcmp(token, "technique")) {
-      tech.push_back(fx_technique_s());
-      fx_technique_s *curtech = &tech.back();
-      
-      SKIPWHITESPACE; if (!*scan) { parseerror = true; break; }
-
-      READTOKEN; if (!*scan) { parseerror = true; break; }
-      curtech->name = token;
-
-      SKIPWHITESPACE; if (!*scan) { parseerror = true; break; }
-      if (*scan != '{') { parseerror = true; break; }
-      scan++;
-
-      while (1) {
-        SKIPWHITESPACE; if (!*scan) { parseerror = true; break; }
-        if (*scan == '}') { scan++; break; }
-
-        READTOKEN; if (!*scan) { parseerror = true; break; }
-        
-        if (!strcmp(token, "pass")) {
-          curtech->pass.push_back(fx_pass_s());
-          fx_pass_s *curpass = &curtech->pass.back();
-          fx_renderstate_s *currs = &curpass->rs;
-          // set default render state for pass
-#if 0
-          if (curtech->pass.size() > 1)
-            *currs = curtech->pass[curtech->pass.size()-2].rs;
-          else
-            *currs = def_rs;
-#else
-          *currs = def_rs;
-#endif
-
-          SKIPWHITESPACE; if (!*scan) { parseerror = true; break; }
-          if (*scan != '{') { parseerror = true; break; }
-          scan++;
-
-          while (1) {
-            SKIPWHITESPACE; if (!*scan) { parseerror = true; break; }
-            if (*scan == '}') { scan++; break; }
-
-            READTOKEN; if (!*scan) { parseerror = true; break; }
-
-            // depthtest = [ true | false ];
-            if (!strcmp(token, "depthtest")) {
-              //con_printf("depthtest\n");
-              SKIPWHITESPACE; if (!*scan) { parseerror = true; break; }
-              if (*scan != '=') { parseerror = true; break; }
-              scan++;
-              SKIPWHITESPACE; if (!*scan) { parseerror = true; break; }
-              READTOKEN; if (!*scan) { parseerror = true; break; }
-              if (0);
-              else if (!strcmp(token,"true")) currs->depthtest = true;
-              else if (!strcmp(token,"false")) currs->depthtest = false;
-              else { parseerror = true; break; }
-              SKIPWHITESPACE; if (!*scan) { parseerror = true; break; }
-              if (*scan != ';') { parseerror = true; break; }
-              scan++;
-            } else
-            // alphatest = { FUNC, value };
-            if (!strcmp(token, "alphatest")) {
-              //con_printf("alphatest\n");
-              SKIPWHITESPACE; if (!*scan) { parseerror = true; break; }
-              if (*scan != '=') { parseerror = true; break; }
-              scan++;
-              SKIPWHITESPACE; if (!*scan) { parseerror = true; break; }
-              if (*scan != '{') { parseerror = true; break; }
-              scan++;
-              SKIPWHITESPACE; if (!*scan) { parseerror = true; break; }
-              READTOKEN; if (!*scan) { parseerror = true; break; }
-              if (0);
-              else if (!strcmp(token,"LESS")) currs->alphatest.func = GL_LESS;
-              else if (!strcmp(token,"EQUAL")) currs->alphatest.func = GL_EQUAL;
-              else if (!strcmp(token,"LEQUAL")) currs->alphatest.func = GL_LEQUAL;
-              else if (!strcmp(token,"GREATER")) currs->alphatest.func = GL_GREATER;
-              else if (!strcmp(token,"NOTEQUAL")) currs->alphatest.func = GL_NOTEQUAL;
-              else if (!strcmp(token,"GEQUAL")) currs->alphatest.func = GL_GEQUAL;
-              else if (!strcmp(token,"ALWAYS")) currs->alphatest.func = GL_ALWAYS;
-              else { strcpy(detail,"invalid alphatest func"); parseerror = true; break; }
-              SKIPWHITESPACE; if (!*scan) { parseerror = true; break; }
-              if (*scan != ',') { parseerror = true; break; }
-              scan++;
-              SKIPWHITESPACE; if (!*scan) { parseerror = true; break; }
-              READNUMERICALTOKEN; if (!*scan) { parseerror = true; break; }
-              currs->alphatest.ref = atof(token);
-              SKIPWHITESPACE; if (!*scan) { parseerror = true; break; }
-              if (*scan != '}') { parseerror = true; break; }
-              scan++;
-              SKIPWHITESPACE; if (!*scan) { parseerror = true; break; }
-              if (*scan != ';') { parseerror = true; break; }
-              scan++;
-            } else
-            // cullface
-            if (!strcmp(token, "cullface")) {
-              //con_printf("cullface\n");
-              SKIPWHITESPACE; if (!*scan) { parseerror = true; break; }
-              if (*scan != '=') { parseerror = true; break; }
-              scan++;
-              SKIPWHITESPACE; if (!*scan) { parseerror = true; break; }
-              READTOKEN; if (!*scan) { parseerror = true; break; }
-              if (0);
-              else if (!strcmp(token,"NONE")) currs->cullface = CULLFACE_NONE;
-              else if (!strcmp(token,"CW")) currs->cullface = CULLFACE_CW;
-              else if (!strcmp(token,"CCW")) currs->cullface = CULLFACE_CCW;
-              else { strcpy(detail,"invalid cullface mode"); parseerror = true; break; }
-              SKIPWHITESPACE; if (!*scan) { parseerror = true; break; }
-              if (*scan != ';') { parseerror = true; break; }
-              scan++;
-            } else
-            // blendmode
-            if (!strcmp(token, "blendmode")) {
-              SKIPWHITESPACE; if (!*scan) { parseerror = true; break; }
-              if (*scan != '=') { parseerror = true; break; }
-              scan++;
-              SKIPWHITESPACE; if (!*scan) { parseerror = true; break; }
-              READTOKEN; if (!*scan) { parseerror = true; break; }
-              if (0);
-              else if (!strcmp(token,"NONE")) currs->blendmode = BLEND_NONE;
-              else if (!strcmp(token,"ADD")) currs->blendmode = BLEND_ADD;
-              else if (!strcmp(token,"MULTIPLY")) currs->blendmode = BLEND_MULTIPLY;
-              else if (!strcmp(token,"ALPHA")) currs->blendmode = BLEND_ALPHA;
-              else if (!strcmp(token,"PREMULTALPHA")) currs->blendmode = BLEND_PREMULTALPHA;
-              else { strcpy(detail,"invalid blendmode mode"); parseerror = true; break; }
-              SKIPWHITESPACE; if (!*scan) { parseerror = true; break; }
-              if (*scan != ';') { parseerror = true; break; }
-              scan++;
-            } else
-            // texunit0 = <texture>;
-            if (!strcmp(token, "texunit0")) {
-              //con_printf("texunit0\n");
-              SKIPWHITESPACE; if (!*scan) { parseerror = true; break; }
-              if (*scan != '=') { parseerror = true; break; }
-              scan++;
-              SKIPWHITESPACE; if (!*scan) { parseerror = true; break; }
-              READTOKEN; if (!*scan) { parseerror = true; break; }
-              unsigned int iter;
-              for (iter=0; iter<tex.size(); iter++) {
-                if (!strcmp(token, tex[iter].name.c_str())) break;
-              }
-              if (iter == tex.size()) {
-                sprintf(detail,"texture name \"%s\" not found",token);
-                parseerror = true;
-                break;
-              }
-              currs->texunit[0].texindex = iter;
-              SKIPWHITESPACE; if (!*scan) { parseerror = true; break; }
-              if (*scan != ';') { parseerror = true; break; }
-              scan++;
-            } else
-            if (!strcmp(token, "lighting")) {
-              SKIPWHITESPACE; if (!*scan) { parseerror = true; break; }
-              if (*scan != '=') { parseerror = true; break; }
-              scan++;
-              SKIPWHITESPACE; if (!*scan) { parseerror = true; break; }
-              READTOKEN; if (!*scan) { parseerror = true; break; }
-              if (0);
-              else if (!strcmp(token,"true")) currs->lighting = true;
-              else if (!strcmp(token,"false")) currs->lighting = false;
-              else { parseerror = true; break; }
-              SKIPWHITESPACE; if (!*scan) { parseerror = true; break; }
-              if (*scan != ';') { parseerror = true; break; }
-              scan++;
-            } else
-            if (!strcmp(token, "lightmodeltwoside")) {
-              SKIPWHITESPACE; if (!*scan) { parseerror = true; break; }
-              if (*scan != '=') { parseerror = true; break; }
-              scan++;
-              SKIPWHITESPACE; if (!*scan) { parseerror = true; break; }
-              READTOKEN; if (!*scan) { parseerror = true; break; }
-              if (0);
-              else if (!strcmp(token,"true")) currs->lightmodeltwoside = true;
-              else if (!strcmp(token,"false")) currs->lightmodeltwoside = false;
-              else { parseerror = true; break; }
-              SKIPWHITESPACE; if (!*scan) { parseerror = true; break; }
-              if (*scan != ';') { parseerror = true; break; }
-              scan++;
-            } else
-            {
-              strcpy(detail,"invalid render state");
-              parseerror = true; break;
-            }
-          }
-        } else {
-          parseerror = true; break;
-        }
-        if (parseerror) break;
-      }
-    } else {
-      parseerror = true; break;
-    }
-    if (parseerror) break;
-  }
-
-  delete [] source;
-
-  if (parseerror) {
-    con_printf("\"%s\": error at line %i : %s\n",name.c_str(),linec,detail);
-    //*scan = '\0';
-    //con_printf("[%s]\n",source);
-    unload();
-    throw MakePException (name + ": error at line " + PUtil::formatInt (linec) + " : " + detail);
-  }
+	char buff1[512];
   
-  con_printf("Load complete\n");
+	char *token;
+
+	// In case of failures, stores short descriptive string
+	std::string detail("parse error");
+  
+	int linec = 1;
+	bool parseerror = false;
+
+	// this is the pointer to the char in source that's to be read next
+	char* scan = source;
+	
+	while (1)
+	{
+		SKIPWHITESPACE;
+		if (!*scan)
+			break;
+
+		READTOKEN;
+		if (!*scan)
+			FAILURE;
+
+		if (!strcmp(token, "texture"))
+		{
+			tex.push_back(fx_texture_s());
+			fx_texture_s *curtex = &tex.back();
+      
+			curtex->texobject = nullptr;
+
+			SKIPWHITESPACE;
+			if (!*scan)
+				FAILURE;
+
+			READTOKEN;
+			if (!*scan)
+				FAILURE;
+			
+			curtex->name = token;
+
+			SKIPWHITESPACE;
+			if (!*scan)
+			{
+				parseerror = true;
+				break;
+			}
+			if (*scan != '{')
+				FAILURE;
+			
+			scan++;
+
+			while (1)
+			{
+				SKIPWHITESPACE;
+				if (!*scan)
+				FAILURE;
+			
+				if (*scan == '}')
+				{
+					scan++;
+					break;
+				}
+
+				READTOKEN;
+				if (!*scan)
+					FAILURE;
+			
+
+				// type = [ TEX_2D | TEX_3D | TEX_CUBE ];
+				if (!strcmp(token, "type"))
+				{
+					SKIPWHITESPACE;
+					if (!*scan)
+						FAILURE;
+			
+					if (*scan != '=')
+						FAILURE;
+			
+					scan++;
+					SKIPWHITESPACE;
+					if (!*scan)
+						FAILURE;
+			
+					READTOKEN;
+					if (!*scan)
+						FAILURE;
+			
+					if (!strcmp(token,"TEX_2D"))
+						curtex->type = GL_TEXTURE_2D;
+					else if (!strcmp(token,"TEX_3D"))
+						curtex->type = GL_TEXTURE_3D;
+					else if (!strcmp(token,"TEX_CUBE"))
+						curtex->type = GL_TEXTURE_CUBE_MAP;
+					else
+					{
+						parseerror = true;
+						break;
+					}
+					SKIPWHITESPACE;
+					if (!*scan)
+						FAILURE;
+			
+					if (*scan != ';')
+						FAILURE;
+			
+					scan++;
+				}
+				// src = "blah.png";
+				else if (!strcmp(token, "src"))
+				{
+					SKIPWHITESPACE;
+					if (!*scan)
+						FAILURE;
+			
+					if (*scan != '=')
+						FAILURE;
+			
+					scan++;
+					SKIPWHITESPACE;
+					if (!*scan)
+						FAILURE;
+			
+					READTOKEN;
+					if (!*scan)
+						FAILURE;
+			
+					curtex->filename = PUtil::assemblePath(token, filename);
+					SKIPWHITESPACE;
+					if (!*scan)
+						FAILURE;
+			
+					if (*scan != ';')
+						FAILURE;
+			
+					scan++;
+				}
+				else
+					FAILURE;
+			}
+		}
+		else if (!strcmp(token, "technique"))
+		{
+			tech.push_back(fx_technique_s());
+			fx_technique_s *curtech = &tech.back();
+      
+			SKIPWHITESPACE;
+			if (!*scan)
+				FAILURE;
+			
+
+			READTOKEN;
+			if (!*scan)
+				FAILURE;
+			
+			curtech->name = token;
+
+			SKIPWHITESPACE;
+			if (!*scan)
+				FAILURE;
+			
+			if (*scan != '{')
+				FAILURE;
+			
+			scan++;
+
+			while (1)
+			{
+				SKIPWHITESPACE;
+				if (!*scan)
+					FAILURE;
+			
+				if (*scan == '}')
+					FAILURE;
+			
+
+				READTOKEN;
+				if (!*scan)
+					FAILURE;
+			
+        
+				if (!strcmp(token, "pass"))
+				{
+					curtech->pass.push_back(fx_pass_s());
+					fx_pass_s *curpass = &curtech->pass.back();
+					fx_renderstate_s *currs = &curpass->rs;
+					// set default render state for pass
+					#if 0
+					if (curtech->pass.size() > 1)
+						*currs = curtech->pass[curtech->pass.size()-2].rs;
+					else
+						*currs = def_rs;
+					#else
+						*currs = def_rs;
+					#endif
+
+					SKIPWHITESPACE;
+					if (!*scan)
+						FAILURE;
+			
+					if (*scan != '{')
+						FAILURE;
+			
+					scan++;
+
+					while (1)
+					{
+						SKIPWHITESPACE;
+						if (!*scan)
+							FAILURE;
+			
+						if (*scan == '}')
+							FAILURE;
+			
+
+						READTOKEN;
+						if (!*scan)
+							FAILURE;
+			
+
+						// depthtest = [ true | false ];
+						if (!strcmp(token, "depthtest"))
+						{
+							//con_printf("depthtest\n");
+							SKIPWHITESPACE;
+							if (!*scan)
+								FAILURE;
+			
+							if (*scan != '=')
+								FAILURE;
+			
+							scan++;
+							SKIPWHITESPACE;
+							if (!*scan)
+								FAILURE;
+			
+							READTOKEN;
+							if (!*scan)
+								FAILURE;
+			
+							if (0);
+							else if (!strcmp(token,"true"))
+								currs->depthtest = true;
+							else if (!strcmp(token,"false"))
+								currs->depthtest = false;
+							else
+								FAILURE;
+			
+							SKIPWHITESPACE;
+							if (!*scan)
+								FAILURE;
+			
+							if (*scan != ';')
+								FAILURE;
+			
+							scan++;
+						}
+						// alphatest = { FUNC, value };
+						else if (!strcmp(token, "alphatest"))
+						{
+							//con_printf("alphatest\n");
+							SKIPWHITESPACE;
+							if (!*scan)
+								FAILURE;
+			
+							if (*scan != '=')
+								FAILURE;
+			
+							scan++;
+							SKIPWHITESPACE;
+							if (!*scan)
+								FAILURE
+			
+							if (*scan != '{')
+								FAILURE
+			
+							scan++;
+							SKIPWHITESPACE;
+							if (!*scan)
+								FAILURE
+			
+							READTOKEN;
+							if (!*scan)
+								FAILURE
+			
+							if (0);
+							else if (!strcmp(token,"LESS"))
+								currs->alphatest.func = GL_LESS;
+							else if (!strcmp(token,"EQUAL"))
+								currs->alphatest.func = GL_EQUAL;
+							else if (!strcmp(token,"LEQUAL"))
+								currs->alphatest.func = GL_LEQUAL;
+							else if (!strcmp(token,"GREATER"))
+								currs->alphatest.func = GL_GREATER;
+							else if (!strcmp(token,"NOTEQUAL"))
+								currs->alphatest.func = GL_NOTEQUAL;
+							else if (!strcmp(token,"GEQUAL"))
+								currs->alphatest.func = GL_GEQUAL;
+							else if (!strcmp(token,"ALWAYS"))
+								currs->alphatest.func = GL_ALWAYS;
+							else
+							{
+								detail = "invalid alphatest func";
+								FAILURE
+							}
+							SKIPWHITESPACE;
+							if (!*scan)
+								FAILURE;
+			
+							if (*scan != ',')
+								FAILURE;
+			
+							scan++;
+							SKIPWHITESPACE;
+							if (!*scan)
+								FAILURE;
+			
+							READNUMERICALTOKEN;
+							if (!*scan)
+								FAILURE;
+			
+							currs->alphatest.ref = atof(token);
+							SKIPWHITESPACE;
+							if (!*scan)
+								FAILURE;
+			
+							if (*scan != '}')
+								FAILURE;
+				
+							scan++;
+							SKIPWHITESPACE;
+							if (!*scan)
+								FAILURE;
+			
+							if (*scan != ';')
+								FAILURE;
+			
+							scan++;
+						}
+						// cullface
+						else if (!strcmp(token, "cullface"))
+						{
+							//con_printf("cullface\n");
+							SKIPWHITESPACE;
+							if (!*scan)
+								FAILURE;
+			
+							if (*scan != '=')
+								FAILURE;
+			
+							scan++;
+							SKIPWHITESPACE;
+							if (!*scan)
+								FAILURE;
+			
+							READTOKEN;
+							if (!*scan)
+								FAILURE;
+			
+							if (0);
+							else if (!strcmp(token,"NONE"))
+								currs->cullface = CULLFACE_NONE;
+							else if (!strcmp(token,"CW"))
+								currs->cullface = CULLFACE_CW;
+							else if (!strcmp(token,"CCW"))
+								currs->cullface = CULLFACE_CCW;
+							else
+							{
+								detail = "invalid cullface mode";
+								FAILURE
+							}
+							SKIPWHITESPACE;
+							if (!*scan)
+								FAILURE;
+			
+							if (*scan != ';')
+								FAILURE;
+			
+							scan++;
+						}
+						// blendmode
+						else if (!strcmp(token, "blendmode"))
+						{
+							SKIPWHITESPACE;
+							if (!*scan)
+								FAILURE;
+			
+							if (*scan != '=')
+								FAILURE;
+			
+							scan++;
+							SKIPWHITESPACE;
+							if (!*scan)
+								FAILURE;
+
+							READTOKEN;
+							if (!*scan)
+								FAILURE;
+			
+							if (0);
+							else if (!strcmp(token,"NONE"))
+								currs->blendmode = BLEND_NONE;
+							else if (!strcmp(token,"ADD"))
+								currs->blendmode = BLEND_ADD;
+							else if (!strcmp(token,"MULTIPLY"))
+								currs->blendmode = BLEND_MULTIPLY;
+							else if (!strcmp(token,"ALPHA"))
+								currs->blendmode = BLEND_ALPHA;
+							else if (!strcmp(token,"PREMULTALPHA"))
+								currs->blendmode = BLEND_PREMULTALPHA;
+							else
+							{
+								detail = "invalid blendmode mode";
+								FAILURE
+							}
+							SKIPWHITESPACE;
+							if (!*scan)
+								FAILURE;
+			
+							if (*scan != ';')
+								FAILURE;
+			
+							scan++;
+						}
+						// texunit0 = <texture>;
+						else if (!strcmp(token, "texunit0"))
+						{
+							//con_printf("texunit0\n");
+							SKIPWHITESPACE;
+							if (!*scan)
+								FAILURE;
+			
+							if (*scan != '=')
+								FAILURE;
+			
+							scan++;
+							SKIPWHITESPACE;
+							if (!*scan)
+								FAILURE;
+			
+							READTOKEN;
+							if (!*scan)
+								FAILURE;
+			
+							unsigned int iter;
+							for (iter=0; iter<tex.size(); iter++)
+							{
+								if (!strcmp(token, tex[iter].name.c_str()))
+									break;
+							}
+							if (iter == tex.size())
+							{
+								detail = std::string("texture name ") + token + " not found";
+								parseerror = true;
+								break;
+							}
+							currs->texunit[0].texindex = iter;
+							SKIPWHITESPACE;
+							if (!*scan)
+								FAILURE;
+			
+							if (*scan != ';')
+								FAILURE;
+			
+							scan++;
+						}
+						else if (!strcmp(token, "lighting"))
+						{
+							SKIPWHITESPACE;
+							if (!*scan)
+								FAILURE;
+			
+							if (*scan != '=')
+								FAILURE;
+			
+							scan++;
+							SKIPWHITESPACE;
+							if (!*scan)
+								FAILURE;
+			
+							READTOKEN;
+							if (!*scan)
+								FAILURE;
+			
+							if (0);
+							else if (!strcmp(token,"true"))
+								currs->lighting = true;
+							else if (!strcmp(token,"false"))
+								currs->lighting = false;
+							else
+								FAILURE;
+			
+							SKIPWHITESPACE;
+							if (!*scan)
+								FAILURE;
+			
+							if (*scan != ';')
+								FAILURE;
+			
+							scan++;
+						}
+						else if (!strcmp(token, "lightmodeltwoside"))
+						{
+							SKIPWHITESPACE;
+							if (!*scan)
+								FAILURE;
+			
+							if (*scan != '=')
+								FAILURE;
+			
+							scan++;
+							SKIPWHITESPACE;
+							if (!*scan)
+								FAILURE;
+			
+							READTOKEN;
+							if (!*scan)
+								FAILURE;
+			
+							if (0);
+							else if (!strcmp(token,"true"))
+								currs->lightmodeltwoside = true;
+							else if (!strcmp(token,"false"))
+								currs->lightmodeltwoside = false;
+							else
+								FAILURE;
+			
+							SKIPWHITESPACE;
+							if (!*scan)
+								FAILURE;
+			
+							if (*scan != ';')
+								FAILURE;
+			
+							scan++;
+						}
+						else
+						{
+							detail = "invalid render state";
+							FAILURE
+						}
+					}
+				}
+				else
+					FAILURE;
+			
+				if (parseerror)
+					break;
+			}
+		}
+		else
+			FAILURE;
+		
+		if (parseerror)
+			break;
+	}
+
+	delete [] source;
+
+	if (parseerror)
+	{
+		con_printf("\"%s\": error at line %i : %s\n",name.c_str(),linec,detail);
+		//*scan = '\0';
+		//con_printf("[%s]\n",source);
+		unload();
+		throw MakePException (name + ": error at line " + PUtil::formatInt (linec) + " : " + detail);
+	}
+  
+	con_printf("Load complete\n");
 }
 
 int PEffect::getNumTechniques()
