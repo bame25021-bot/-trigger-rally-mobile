@@ -1,8 +1,10 @@
 Description: BLHC tool can't read non-verbose build logs
 Author: Gianfranco Costamagna <locutusofborg@debian.org>
 
---- a/src/GNUmakefile
-+++ b/src/GNUmakefile
+Index: trigger-rally/src/GNUmakefile
+===================================================================
+--- trigger-rally.orig/src/GNUmakefile	2019-02-05 19:36:20.230775701 +0100
++++ trigger-rally/src/GNUmakefile	2019-02-05 19:37:26.133775351 +0100
 @@ -120,12 +120,7 @@
  
  # links the object files into the executable, which it then strips
@@ -10,7 +12,7 @@ Author: Gianfranco Costamagna <locutusofborg@debian.org>
 -	@printf "%s" $(CXX)
 -	@for file in $(OBJFILES); do \
 -		printf "\t%s\n" $$file; \
--		done;
+-		done
 -	@printf "\t-> %s\n" $@
 -	@$(CXX) -o $@ $(OBJFILES) $(LDFLAGS)
 +	$(CXX) -o $@ $(OBJFILES) $(LDFLAGS)

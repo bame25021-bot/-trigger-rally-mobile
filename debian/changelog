@@ -1,3 +1,15 @@
+trigger-rally (0.6.6+dfsg-1) UNRELEASED; urgency=medium
+
+  * New upstream release.
+  * Refreshed Debian patches
+    + verbose-build.patch
+    + 20_system_tinyxml.patch
+    + libxml2-6.0.0.patch
+  * Dropped fix_conflicting_glext.patch. Applied upstream.
+  * Added debian/patches/fix-upstream-makefile.patch.
+
+ -- Bruno Kleinert <fuddl@debian.org>  Tue, 05 Feb 2019 19:40:49 +0100
+
 trigger-rally (0.6.5+dfsg-4) unstable; urgency=medium
 
   * debian/control: update Vcs-git and Vcs-browser to point to salsa.debian.org.
