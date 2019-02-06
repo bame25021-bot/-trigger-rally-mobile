@@ -5,27 +5,27 @@ Author: Peter Michael Green <plugwash@debian.org>
 
 Index: trigger-rally/src/PEngine/util.cpp
 ===================================================================
---- trigger-rally.orig/src/PEngine/util.cpp	2019-02-05 19:47:43.408128429 +0100
-+++ trigger-rally/src/PEngine/util.cpp	2019-02-05 19:47:43.404128492 +0100
+--- trigger-rally.orig/src/PEngine/util.cpp	2019-02-05 20:31:31.114118559 +0100
++++ trigger-rally/src/PEngine/util.cpp	2019-02-05 20:32:24.345263868 +0100
 @@ -232,7 +232,7 @@
    XMLElement *rootelem = doc.FirstChildElement(rootName);
    if (!rootelem) {
      PUtil::outLog() << "Load failed: TinyXML error" << std::endl;
 -    PUtil::outLog() << "TinyXML: " << doc.GetErrorStr1() << ", " << doc.GetErrorStr2() << std::endl;
-+    PUtil::outLog() << "TinyXML: " << doc.ErrorStr() << std::endl;
++    PUtil::outLog() << "TinyXML: " << doc.Error() << std::endl;
      return nullptr;
    }
  
 Index: trigger-rally/src/Trigger/main.cpp
 ===================================================================
---- trigger-rally.orig/src/Trigger/main.cpp	2019-02-05 19:47:43.408128429 +0100
-+++ trigger-rally/src/Trigger/main.cpp	2019-02-05 19:47:43.404128492 +0100
+--- trigger-rally.orig/src/Trigger/main.cpp	2019-02-05 20:31:31.114118559 +0100
++++ trigger-rally/src/Trigger/main.cpp	2019-02-05 20:33:33.900146666 +0100
 @@ -500,7 +500,7 @@
    XMLElement *rootelem = PUtil::loadRootElement(xmlfile, cfgfilename, "config");
    if (!rootelem) {
      PUtil::outLog() << "Error: Couldn't load configuration file" << std::endl;
 -    PUtil::outLog() << "TinyXML: " << xmlfile.GetErrorStr1() << ", " << xmlfile.GetErrorStr2() << std::endl;
-+    PUtil::outLog() << "TinyXML: " << xmlfile.ErrorStr() << std::endl;
++    PUtil::outLog() << "TinyXML: " << xmlfile.Error() << std::endl;
      PUtil::outLog() << "Your data paths are probably not set up correctly" << std::endl;
      throw MakePException ("Boink");
    }
