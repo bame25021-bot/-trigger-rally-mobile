@@ -1,7 +1,7 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: Trigger Rally
-Upstream-Contact: Jasmine Langridge <ja-reiko@users.sourceforge.net>
-Source: http://sourceforge.net/projects/trigger-rally/files/
+Upstream-Contact: Onsemeliot <onsemeliot@gmail.com>
+Source: https://sourceforge.net/projects/trigger-rally/files/
 Files-Excluded: src/Tiny* src/include/tiny*
 
 Files: *
@@ -9,15 +9,22 @@ Copyright: 2004-2006 Jasmine Langridge and Richard Langridge.
 License: GPL-2+
 
 Files: src/PEngine/audio.cpp
+       src/PEngine/physfs_rw.cpp
        src/include/codriver.h
+       src/include/engine.h
        src/include/hiscore1.h
+       src/include/main.h
+       src/include/physfs_utils.h
        src/include/terrainmap.h
        src/include/terrainmap.h
        src/include/exception.h
+       src/PSim/engine.cpp
+       src/PSim/vehicle.cpp
        src/Trigger/render.cpp
 Copyright: 2015-2016 Andrei Bondor, ab396356@users.sourceforge.net
-           2004-2006 Jasmine Langridge and Richard Langridge.
+           2004-2006 Jasmine Langridge and Richard Langridge
            2015 Onsemeliot onsemeliot@gmail.com
+           2017-2018 Emanuele Sorce, emanuele.sorce@hotmail.com
 License: GPL-2+
 
 Files: data/data.zip
