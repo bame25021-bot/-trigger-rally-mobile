@@ -4,7 +4,7 @@ trigger-rally (0.6.6+dfsg-1) UNRELEASED; urgency=medium
   * Refreshed Debian patches
     + verbose-build.patch
     + 20_system_tinyxml.patch
-    + libxml2-6.0.0.patch
+    + libxml2-6.0.0.patch and rename it to libtinyxml2-7.0.0.patch
   * Dropped fix_conflicting_glext.patch. Applied upstream.
   * Added debian/patches/fix-upstream-makefile.patch.
   * Do not install SVG icon into directory pixmaps but directory scalable.
