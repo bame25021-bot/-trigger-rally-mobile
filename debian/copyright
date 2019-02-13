@@ -29,25 +29,25 @@ License: GPL-2+
 
 Files: data/data.zip
 Copyright: Jasmine Langridge
-       Richard Langridge
-       Matthias Keysermann
-       Agnius Vasiliauskas
-       David Pagnier
-       Jared Buckner
-       Laxminarayan G Kamath A
-       Marcio Bremm
-       Matthias Keysermann
-       Viktor Radnai
-       Tim Wintle
-       Andreas Rosdal
-       Ishmael Turner
-       Iwan 'qubodup' Gabovitch
-       Onsemeliot <onsemeliot@riseup.net>
-       URW++
-       Liviu Andronic
-       Mysteryem
-       Farrer
-       moijin001
+           Richard Langridge
+           Matthias Keysermann
+           Agnius Vasiliauskas
+           David Pagnier
+           Jared Buckner
+           Laxminarayan G Kamath A
+           Marcio Bremm
+           Matthias Keysermann
+           Viktor Radnai
+           Tim Wintle
+           Andreas Rosdal
+           Ishmael Turner
+           Iwan 'qubodup' Gabovitch
+           Onsemeliot <onsemeliot@riseup.net>
+           URW++
+           Liviu Andronic
+           Mysteryem
+           Farrer
+           moijin001
 License: GPL-2+
 License-Grant:
  Author and licence info for files under data/ directory.
@@ -55,76 +55,76 @@ License-Grant:
  CC0 (PD) = Creative Commons Zero 1.0 Universal Public Domain Dedication ( http://creativecommons.org/publicdomain/zero/1.0/ )
 
 Files: data/data.zip/sounds/gear.wav
-  data/data.zip/sounds/bang.wav
-  data/data.zip/textures/life_helmet.png
-  data/data.zip/textures/dial_gear.png
-  data/data.zip/textures/veg/grass-sprite.png
-  data/data.zip/textures/veg/palmy.png
-  data/data.zip/textures/noise.png
-  data/data.zip/sounds/wind.wav
-  data/data.zip/sounds/gravel.wav
-  data/data.zip/textures/veg/bush-low.png
-  data/data.zip/textures/veg/snowy-spruce.png
-  data/data.zip/textures/button_next.png
-  data/data.zip/textures/button_prev.png
-  data/data.zip/textures/CodriverSigns/glossy/*
-  data/data.zip/textures/CodriverSigns/plain/*
-  data/data.zip/textures/CodriverSigns/white/*
-  data/data.zip/textures/roadsigns/*
-  data/data.zip/textures/veg/berry-bush.png
-  data/data.zip/textures/veg/birch.png
-  data/data.zip/textures/veg/bland-birch.png
-  data/data.zip/textures/veg/bush-ash.png
-  data/data.zip/textures/veg/bush-dry.png
-  data/data.zip/textures/veg/bush.png
-  data/data.zip/textures/veg/crooked-tree1.png
-  data/data.zip/textures/veg/crooked-tree2.png
-  data/data.zip/textures/veg/crooked-tree3.png
-  data/data.zip/textures/veg/crooked-tree4.png
-  data/data.zip/textures/veg/dry-grass.png
-  data/data.zip/textures/veg/dry-slim-bush1.png
-  data/data.zip/textures/veg/dry-slim-bush2.png
-  data/data.zip/textures/veg/dusty-bush.png
-  data/data.zip/textures/veg/first-branch.png
-  data/data.zip/textures/veg/grain.png
-  data/data.zip/textures/veg/grass2.png
-  data/data.zip/textures/veg/horse-chestnut-tree.png
-  data/data.zip/textures/veg/ivy.png
-  data/data.zip/textures/veg/mais.png
-  data/data.zip/textures/veg/olive-bush.png
-  data/data.zip/textures/veg/palm-tree.png
-  data/data.zip/textures/veg/palm-tree2.png
-  data/data.zip/textures/veg/pear-tree.png
-  data/data.zip/textures/veg/post.png
-  data/data.zip/textures/veg/purple-leaf-plum.png
-  data/data.zip/textures/veg/red-tree.png
-  data/data.zip/textures/veg/snowy-tree.png
-  data/data.zip/textures/veg/spruce.png
-  data/data.zip/textures/veg/thick-leafes.png
-  data/data.zip/textures/veg/thin-bush.png
-  data/data.zip/textures/veg/thorn-bush.png
-  data/data.zip/textures/veg/wide-tree.png
-  data/data.zip/textures/water/black-water.png
-  data/data.zip/textures/water/dark-ice-water.png
-  data/data.zip/textures/water/dark-water.png
-  data/data.zip/textures/water/default.png
-  data/data.zip/textures/water/ice-water.png
-  data/data.zip/textures/water/muddy-water.png
-  data/data.zip/textures/water/pool-water.png
-  data/data.zip/textures/veg/fir.png
-  data/data.zip/textures/veg/herbs.png
-  data/data.zip/textures/veg/grass.png
+       data/data.zip/sounds/bang.wav
+       data/data.zip/textures/life_helmet.png
+       data/data.zip/textures/dial_gear.png
+       data/data.zip/textures/veg/grass-sprite.png
+       data/data.zip/textures/veg/palmy.png
+       data/data.zip/textures/noise.png
+       data/data.zip/sounds/wind.wav
+       data/data.zip/sounds/gravel.wav
+       data/data.zip/textures/veg/bush-low.png
+       data/data.zip/textures/veg/snowy-spruce.png
+       data/data.zip/textures/button_next.png
+       data/data.zip/textures/button_prev.png
+       data/data.zip/textures/CodriverSigns/glossy/*
+       data/data.zip/textures/CodriverSigns/plain/*
+       data/data.zip/textures/CodriverSigns/white/*
+       data/data.zip/textures/roadsigns/*
+       data/data.zip/textures/veg/berry-bush.png
+       data/data.zip/textures/veg/birch.png
+       data/data.zip/textures/veg/bland-birch.png
+       data/data.zip/textures/veg/bush-ash.png
+       data/data.zip/textures/veg/bush-dry.png
+       data/data.zip/textures/veg/bush.png
+       data/data.zip/textures/veg/crooked-tree1.png
+       data/data.zip/textures/veg/crooked-tree2.png
+       data/data.zip/textures/veg/crooked-tree3.png
+       data/data.zip/textures/veg/crooked-tree4.png
+       data/data.zip/textures/veg/dry-grass.png
+       data/data.zip/textures/veg/dry-slim-bush1.png
+       data/data.zip/textures/veg/dry-slim-bush2.png
+       data/data.zip/textures/veg/dusty-bush.png
+       data/data.zip/textures/veg/first-branch.png
+       data/data.zip/textures/veg/grain.png
+       data/data.zip/textures/veg/grass2.png
+       data/data.zip/textures/veg/horse-chestnut-tree.png
+       data/data.zip/textures/veg/ivy.png
+       data/data.zip/textures/veg/mais.png
+       data/data.zip/textures/veg/olive-bush.png
+       data/data.zip/textures/veg/palm-tree.png
+       data/data.zip/textures/veg/palm-tree2.png
+       data/data.zip/textures/veg/pear-tree.png
+       data/data.zip/textures/veg/post.png
+       data/data.zip/textures/veg/purple-leaf-plum.png
+       data/data.zip/textures/veg/red-tree.png
+       data/data.zip/textures/veg/snowy-tree.png
+       data/data.zip/textures/veg/spruce.png
+       data/data.zip/textures/veg/thick-leafes.png
+       data/data.zip/textures/veg/thin-bush.png
+       data/data.zip/textures/veg/thorn-bush.png
+       data/data.zip/textures/veg/wide-tree.png
+       data/data.zip/textures/water/black-water.png
+       data/data.zip/textures/water/dark-ice-water.png
+       data/data.zip/textures/water/dark-water.png
+       data/data.zip/textures/water/default.png
+       data/data.zip/textures/water/ice-water.png
+       data/data.zip/textures/water/muddy-water.png
+       data/data.zip/textures/water/pool-water.png
+       data/data.zip/textures/veg/fir.png
+       data/data.zip/textures/veg/herbs.png
+       data/data.zip/textures/veg/grass.png
 Copyright: kougloff
-       Iwan Gabovitch
-       Liviu Andronic
-       yughues
-       Quargzon
-       cognito perceptu
-       Keistutis
-       Mehihe
-       Onsemeliot
-       Rambo Tribble
-       rubberduck
+           Iwan Gabovitch
+           Liviu Andronic
+           yughues
+           Quargzon
+           cognito perceptu
+           Keistutis
+           Mehihe
+           Onsemeliot
+           Rambo Tribble
+           rubberduck
 License-Grant:
  Author and licence info for files under data/ directory.
  GPL = GNU General Public License v2 or later ( http://www.gnu.org/licenses/gpl.txt )
@@ -132,16 +132,16 @@ License-Grant:
 License: CC0
 
 Files: data/data.zip/textures/veg/brown-tree.png
-	data/data.zip/textures/veg/green-tree.png
-	data/data.zip/textures/veg/green-tree2.png
-	data/data.zip/textures/veg/fine-tree.png
-	data/data.zip/textures/veg/needle.png
-	data/data.zip/textures/veg/palm3.png
-	data/data.zip/textures/veg/palm4.png
-	data/data.zip/textures/veg/spruce-little.png
-	data/data.zip/textures/veg/thick-tree.png
-	data/data.zip/textures/veg/wide-tree2.png
-	data/data.zip/textures/veg/willow.png
+	   data/data.zip/textures/veg/green-tree.png
+	   data/data.zip/textures/veg/green-tree2.png
+	   data/data.zip/textures/veg/fine-tree.png
+	   data/data.zip/textures/veg/needle.png
+	   data/data.zip/textures/veg/palm3.png
+	   data/data.zip/textures/veg/palm4.png
+	   data/data.zip/textures/veg/spruce-little.png
+	   data/data.zip/textures/veg/thick-tree.png
+	   data/data.zip/textures/veg/wide-tree2.png
+	   data/data.zip/textures/veg/willow.png
 Copyright: Bleed, http://remusprites.carbonmade.com
 License: CC BY 3.0
 
