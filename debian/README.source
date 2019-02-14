@@ -1,0 +1,5 @@
+To build the .orig.tar.gz for the Debian source package, the directory
+
+  data/plugins/
+
+is removed as it contains elements of unknown license.

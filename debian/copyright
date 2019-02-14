@@ -2,7 +2,6 @@ Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: Trigger Rally
 Upstream-Contact: Onsemeliot <onsemeliot@gmail.com>
 Source: https://sourceforge.net/projects/trigger-rally/files/
-Files-Excluded: src/Tiny* src/include/tiny*
 
 Files: *
 Copyright: 2004-2006 Jasmine Langridge and Richard Langridge.
@@ -26,6 +25,12 @@ Copyright: 2015-2016 Andrei Bondor, ab396356@users.sourceforge.net
            2015 Onsemeliot onsemeliot@gmail.com
            2017-2018 Emanuele Sorce, emanuele.sorce@hotmail.com
 License: GPL-2+
+
+Files: src/include/tinyxml2.h
+       src/TinyXML2/tinyxml2.cpp
+Copyright: Lee Thomason <leethomason@gmail.com>
+License: zlib/libpng
+Comment: This code copy of TinyXML2 is not used for the binary packages.
 
 Files: data/data.zip
 Copyright: Jasmine Langridge
@@ -132,18 +137,18 @@ License-Grant:
 License: CC0
 
 Files: data/data.zip/textures/veg/brown-tree.png
-	   data/data.zip/textures/veg/green-tree.png
-	   data/data.zip/textures/veg/green-tree2.png
-	   data/data.zip/textures/veg/fine-tree.png
-	   data/data.zip/textures/veg/needle.png
-	   data/data.zip/textures/veg/palm3.png
-	   data/data.zip/textures/veg/palm4.png
-	   data/data.zip/textures/veg/spruce-little.png
-	   data/data.zip/textures/veg/thick-tree.png
-	   data/data.zip/textures/veg/wide-tree2.png
-	   data/data.zip/textures/veg/willow.png
+       data/data.zip/textures/veg/green-tree.png
+       data/data.zip/textures/veg/green-tree2.png
+       data/data.zip/textures/veg/fine-tree.png
+       data/data.zip/textures/veg/needle.png
+       data/data.zip/textures/veg/palm3.png
+       data/data.zip/textures/veg/palm4.png
+       data/data.zip/textures/veg/spruce-little.png
+       data/data.zip/textures/veg/thick-tree.png
+       data/data.zip/textures/veg/wide-tree2.png
+       data/data.zip/textures/veg/willow.png
 Copyright: Bleed, http://remusprites.carbonmade.com
-License: CC BY 3.0
+License: CC-BY-3.0
 
 Files: data/icon/trigger-rally-icons.svg
 Copyright: 2004-2006 Jasmine Langridge and Richard Langridge.
@@ -623,7 +628,7 @@ License: CC-BY-SA-3.0
     included in the License; this License is not intended to restrict the
     license of any rights under applicable law.
 
-License: CC BY 3.0
+License: CC-BY-3.0
  THE WORK (AS DEFINED BELOW) IS PROVIDED UNDER THE TERMS OF THIS CREATIVE
  COMMONS PUBLIC LICENSE ("CCPL" OR "LICENSE"). THE WORK IS PROTECTED BY
  COPYRIGHT AND/OR OTHER APPLICABLE LAW. ANY USE OF THE WORK OTHER THAN AS
@@ -927,3 +932,23 @@ License: CC BY 3.0
      guidelines, as may be published on its website or otherwise made
      available upon request from time to time. For the avoidance of doubt,
      this trademark restriction does not form part of this License.
+
+License: zlib/libpng
+ This software is provided 'as-is', without any express or implied
+ warranty. In no event will the authors be held liable for any
+ damages arising from the use of this software.
+ .
+ Permission is granted to anyone to use this software for any
+ purpose, including commercial applications, and to alter it and
+ redistribute it freely, subject to the following restrictions:
+ .
+ 1. The origin of this software must not be misrepresented; you must
+ not claim that you wrote the original software. If you use this
+ software in a product, an acknowledgment in the product documentation
+ would be appreciated but is not required.
+ .
+ 2. Altered source versions must be plainly marked as such, and
+ must not be misrepresented as being the original software.
+ .
+ 3. This notice may not be removed or altered from any source
+ distribution.
