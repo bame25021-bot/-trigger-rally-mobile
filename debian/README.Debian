@@ -1,9 +1,6 @@
 Note on installing plugins:
 
-If you want to install any plugins, like new levels, it's sufficient
-to copy the zip files into your ~/.trigger directory.
+To install Trigger Rally plugins, e.g., maps, events, copy the zip files into
+your ${HOME}/.local/share/trigger-rally directory.
 
-For a system wide installation, please copy plugins to
-/usr/share/games/trigger/plugins.
-
- -- Stefan Potyra <stefan@potyra.de>  Wed, 26 Jul 2006 17:04:18 +0200
+ -- Bruno Kleinert <fuddl@debian.org>  Sun, 17 Feb 2019 19:55:17 +0100

@@ -1,15 +1,15 @@
 [Desktop Entry]
-Name=Trigger
-GenericName=Trigger
+Name=Trigger Rally
 Icon=trigger-rally
 Comment=3D rally racing car game
-Comment[de_DE]=3D Rally-Autorennen
+Comment[de]=3D Rally-Autorennen
 Comment[fr_FR]=un jeu de rally en 3D
 Comment[ro_RO]=Un joc în 3D cu curse de raliu
-Exec=trigger-rally
+Exec=/usr/games/trigger-rally
 Terminal=false
 StartupNotify=false
 Type=Application
 TryExec=/usr/games/trigger-rally
-Categories=Game;ActionGame;
-Keywords=rally;cars;racing;tracks;
+Categories=Game;ArcadeGame;
+Keywords=racing;tracks;
+Keywords[de]=Rennstrecke;

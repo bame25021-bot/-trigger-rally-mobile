@@ -62,7 +62,7 @@
     <title>FILES</title>
     <variablelist>
       <varlistentry>
-        <term><filename>$(HOME)/.trigger-rally/trigger-rally-&lt;version&gt;.config</filename></term>
+		  <term><filename>$(HOME)/.local/share/trigger-rally/trigger-rally-&lt;version&gt;.config</filename></term>
         <listitem>
           <para>Configuration file for trigger. Among other things, screen
             resolution, keyboard controls and joystick setup is

@@ -1,3 +1,13 @@
+trigger-rally (0.6.6+dfsg-2) UNRELEASED; urgency=medium
+
+  * Team upload.
+  * Updated configuration directory path as introduced by 0.6.6:
+    + Updated manpage.
+    + Updated README.Debian
+  * Improved desktop menu entry, and removed redundancy.
+
+ -- Bruno Kleinert <fuddl@debian.org>  Sun, 17 Feb 2019 19:47:07 +0100
+
 trigger-rally (0.6.6+dfsg-1) unstable; urgency=medium
 
   * Team upload.
