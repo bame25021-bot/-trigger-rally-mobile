@@ -1,5 +1,7 @@
-To build the .orig.tar.gz for the Debian source package, the directory
+To create the Trigger Rally .orig.tar.gz for the Debian source package, the
+directory
 
   data/plugins/
 
-is removed as it contains elements of unknown license.
+was removed from the upstream distribution. That directory contained elements
+of unknown or uncertain licenses.
