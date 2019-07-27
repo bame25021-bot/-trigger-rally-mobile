@@ -1,3 +1,9 @@
+trigger-rally (0.6.6+dfsg-3) UNRELEASED; urgency=medium
+
+  * Improved package description a little bit.
+
+ -- Bruno Kleinert <fuddl@debian.org>  Sat, 27 Jul 2019 12:14:59 +0200
+
 trigger-rally (0.6.6+dfsg-2) unstable; urgency=medium
 
   * Team upload.
