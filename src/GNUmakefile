@@ -4,7 +4,7 @@
 
 # standard GNU and custom variables
 DISTNAME        := trigger-rally
-DISTVER         := 0.6.6
+DISTVER         := 0.6.6.1
 DISTDIR         := $(DISTNAME)-$(DISTVER)
 DISTARC         := $(DISTDIR).tar.gz
 TR_EXENAME      := trigger-rally
@@ -16,7 +16,7 @@ TR_EXEFILE      := $(TR_BINDIR)/$(TR_EXENAME)
 TR_CFGFILE      := $(TR_BINDIR)/$(TR_CFGNAME)
 TR_DATAFILES    := $(shell cd $(TR_DATADIR); find * -type f)
 TR_DOCFILES     := $(shell cd $(TR_DOCDIR); find * -type f)
-PROJDIRS        := PEngine PSim TinyXML2 Trigger
+PROJDIRS        := PEngine PSim Trigger
 SRCFILES        := $(sort $(shell find $(PROJDIRS) -type f -name "*.cpp"))
 OBJFILES        := $(patsubst %.cpp, %.o, $(SRCFILES))
 DEPFILES        := $(patsubst %.cpp, %.d, $(SRCFILES))
@@ -24,10 +24,10 @@ WARNINGS        ?= -Wall -Wextra -pedantic
 OPTIMS          ?= -march=native -mtune=native -Ofast
 DMACROS         := -DNDEBUG -DUNIX -DPACKAGE_VERSION=\"$(DISTVER)\"
 INCDIRS         := -I'./include'
-CXXFLAGS        ?= -std=c++11 $(WARNINGS) $(OPTIMS)
-CPPFLAGS        ?= $(DMACROS) $(INCDIRS)
-EXTRA_LIBS      := -lSDL2main -lGL -lGLU -lGLEW -lSDL2 -lSDL2_image -lphysfs -lopenal -lalut -lpthread
-LDFLAGS         ?= $(EXTRA_LIBS)
+CXXFLAGS        += -std=c++11 $(WARNINGS) $(OPTIMS)
+CPPFLAGS        += $(DMACROS) $(INCDIRS)
+EXTRA_LIBS      := -lSDL2main -lGL -lGLU -lGLEW -lSDL2 -lSDL2_image -lphysfs -lopenal -lalut -lpthread -ltinyxml2
+LDFLAGS         += $(EXTRA_LIBS)
 INSTALL_PROGRAM := install --mode=0755
 INSTALL_DATA    := install --mode=0644
 
@@ -70,9 +70,9 @@ printvars:
 	@printf "\tWARNINGS     ?= %s\n" "$(WARNINGS)"
 	@printf "\n"
 	@printf "resulting values of build variables:\n"
-	@printf "\tCXXFLAGS     ?= %s\n" "$(CXXFLAGS)"
-	@printf "\tCPPFLAGS     ?= %s\n" "$(CPPFLAGS)"
-	@printf "\tLDFLAGS      ?= %s\n" "$(LDFLAGS)"
+	@printf "\tCXXFLAGS     += %s\n" "$(CXXFLAGS)"
+	@printf "\tCPPFLAGS     += %s\n" "$(CPPFLAGS)"
+	@printf "\tLDFLAGS      += %s\n" "$(LDFLAGS)"
 	@printf "\n"
 
 # installs the software (executable, data files and documentation)
