@@ -1,2 +1,0 @@
-# The rationale why it is 'dfsg' is in debian/README.source.
-trigger-rally source: missing-explanation-for-repacked-upstream-tarball
