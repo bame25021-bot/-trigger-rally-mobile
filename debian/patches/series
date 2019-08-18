@@ -1,4 +1,3 @@
 verbose-build.patch
 disable-strip.patch
 libtinyxml2-7.0.0.patch
-fix-upstream-makefile.patch
