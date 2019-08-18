@@ -1,9 +1,21 @@
-trigger-rally (0.6.6+dfsg-3) UNRELEASED; urgency=medium
+trigger-rally (0.6.6.1-1) unstable; urgency=medium
 
+  [ Bruno Kleinert ]
   * Improved package description a little bit.
   * Updated standards version to 4.4.0 without any required changes.
 
- -- Bruno Kleinert <fuddl@debian.org>  Sat, 27 Jul 2019 12:14:59 +0200
+  [ Bertrand Marc ]
+  * New upstream version 0.6.6.1.
+  * Remove README.source and lintian-overrides, as the plugins are not provided
+    anymore.
+  * debian/copyright:
+    + TinyXML is not embedded anymore.
+    + Update years.
+  * Remove 20_system_tinyxml.patch, as it is not embedded anymore.
+  * Update libtinyxml2-7.0.0.patch based on upstream fix.
+  * Remove fix-upstream-makefile.patch, applied upstream.
+
+ -- Bertrand Marc <bmarc@debian.org>  Sun, 18 Aug 2019 12:53:49 +0200
 
 trigger-rally (0.6.6+dfsg-2) unstable; urgency=medium
 
