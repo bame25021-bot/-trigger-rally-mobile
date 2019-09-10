@@ -1,3 +1,11 @@
+trigger-rally (0.6.6.1-2) unstable; urgency=medium
+
+  * Team upload.
+  * Re-upload as source-only to enable auto-migration for the bullseye
+    development cycle.
+
+ -- Bruno Kleinert <fuddl@debian.org>  Sat, 07 Sep 2019 05:37:44 +0200
+
 trigger-rally (0.6.6.1-1) unstable; urgency=medium
 
   [ Bruno Kleinert ]
