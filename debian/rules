@@ -26,7 +26,5 @@ $(MANPAGES): $(addsuffix .sgml,$(MANPAGES))
 override_dh_installman-arch: $(MANPAGES)
 	dh_installman $(MANPAGES)
 
-override_dh_auto_clean:
+execute_before_dh_auto_clean:
 	$(RM) $(MANPAGES)
-	dh_auto_clean $@
-
