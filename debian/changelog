@@ -1,3 +1,10 @@
+trigger-rally (0.6.6.1-4) unstable; urgency=medium
+
+  * Team upload.
+  * Switch to DebHelper 13
+
+ -- Alexandre Detiste <tchet@debian.org>  Fri, 02 May 2025 13:21:20 +0200
+
 trigger-rally (0.6.6.1-3) unstable; urgency=medium
 
   * Team upload.
