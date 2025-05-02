@@ -15,7 +15,6 @@ Files: src/PEngine/audio.cpp
        src/include/main.h
        src/include/physfs_utils.h
        src/include/terrainmap.h
-       src/include/terrainmap.h
        src/include/exception.h
        src/PSim/engine.cpp
        src/PSim/vehicle.cpp
